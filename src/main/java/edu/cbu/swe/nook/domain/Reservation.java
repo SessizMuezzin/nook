@@ -70,6 +70,15 @@ public class Reservation {
         return new Reservation(room, owner, slot, ReservationStatus.ACTIVE, now);
     }
 
+    /**
+     * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
+     */
+    public void cancel(AppUser actor, LocalDateTime now) {
+        status = ReservationStatus.CANCELLED; // rules not implemented yet
+        closedAt = now;
+        closedBy = actor.getUsername();
+    }
+
     public TimeSlot slot() {
         return new TimeSlot(startTime, endTime);
     }
