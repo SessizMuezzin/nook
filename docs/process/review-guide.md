@@ -22,11 +22,20 @@ or maintainability – a bare "LGTM" is weak evidence.
 - [ ] SRS / traceability / change log updated if behaviour changed.
 - [ ] No credentials or real personal data; only synthetic records.
 - [ ] CI is green; I ran `mvnw verify` locally (or read the CI report).
+- [ ] Rule about time: what happens after the start / after the end? (DEF-07, DEF-08)
+- [ ] Rule about one person or one room: what if two requests arrive at once? (DEF-09)
+- [ ] Does the page call a changed endpoint? Then the UI walkthrough was run (DEF-06).
+- [ ] Server text shown in the page is escaped (DEF-10).
 - [ ] One concrete comment about behaviour, tests or maintainability.
 ```
 
+## Reviews already done
+- **AI code review** of NOOK-2…NOOK-15 by an independent agent (not a member): findings and actions in
+  `reviews/ai-review-NOOK-2-to-15.md`; all bugs were fixed in NOOK-21. It does **not** replace the member
+  reviews required by the course.
+
 ## Pull requests already waiting for review
-The work items NOOK-1 … NOOK-15 were written with AI assistance on a chain of branches (each branch
+The work items NOOK-1 … NOOK-21 were written with AI assistance on a chain of branches (each branch
 starts where the previous one ends). They are opened as a **stack of pull requests**; review and merge
 them **in order** (NOOK-1 first). When a PR is merged, GitHub retargets the next one to `main`.
 Reviewer suggestion so everyone reviews code they did not write:
@@ -38,8 +47,8 @@ own PR, so the other three members review them:
 |---|---|
 | NOOK-1 – NOOK-5 (setup, time rules, booking API) | Umut Türk |
 | NOOK-6 – NOOK-10 (concurrency, cancel, end now, endpoints, availability) | Sema Çakıcı |
-| NOOK-11 – NOOK-15 (web page, Docker/CI, NFR, CR-01, CR-02) | Sinem Işık |
-| Member cycles M-2, M-3, M-4 | Muhammet Gülden (and M-1 is reviewed by Umut Türk) |
+| NOOK-11 – NOOK-16 (web page, Docker/CI, NFR, CR-01, CR-02, documents) | Sinem Işık |
+| NOOK-17 – NOOK-21 (capacity, cancel reason, closed room, own overlap, review fixes) | Umut Türk + Sema Çakıcı |
 
 A review must be a real reading of the change. If you find a problem, request changes – that is
 useful evidence (defect log, process improvement).

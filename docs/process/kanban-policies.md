@@ -43,6 +43,7 @@ An item is Done only when:
 | 1.0 | project start | rules 1–6 | course minimum |
 | 1.1 | 10 Dec 2026 | rule 7: *a change to the web page includes a run of `tools/ui_walkthrough.py` with screenshots* | DEF-01 was invisible to the API tests (improvement P-1) |
 | 1.2 | 10 Dec 2026 | rule 8: *a characterization test of a critical rule (one written after the code) gets a fault-injection check* | a passing-on-first-run test proved nothing until FI-01 (improvement P-2) |
+| 1.3 | 10 Dec 2026 | rule 3 sharpened: *full `mvnw verify` before a GREEN commit*; rule 9: *rules about time or about one person are reviewed for "after the start/end" and "two requests at once"*; independent review before each release | DEF-05; DEF-07…09 found only by independent reviews (improvement P-5) |
 
 ## Flow measures (definitions)
 - **WIP:** items in In Progress + Review at a point in time.

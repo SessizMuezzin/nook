@@ -36,4 +36,5 @@ assessment to the document or evidence that shows it.
 | Process | [Kanban policies](docs/process/kanban-policies.md) · [reviews](docs/process/review-guide.md) · [defects](docs/process/defect-log.md) · [improvements](docs/process/improvements.md) · [AI usage](docs/process/ai-usage.md) |
 | Operations | [setup guide](docs/operations/setup-guide.md) · [runbook](docs/operations/runbook.md) |
 
-Releases: `v0.1.0` (baseline), `v0.2.0` (CR-01 daily quota, CR-02 lab approval).
+Releases: `v0.1.0` (baseline), `v0.2.0` (CR-01 daily quota, CR-02 lab approval), `v0.3.0` (CR-03 capacity,
+cancel reason, closed rooms, one place at a time; CR-04 fixes from the independent reviews).

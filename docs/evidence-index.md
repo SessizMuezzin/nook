@@ -9,19 +9,20 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | | Meetings / client sessions every two weeks (screenshots) | `process/meetings.md`, Word reports |
 | | Risk register, defect log, process improvements | `process/risk-register.md`, `process/defect-log.md`, `process/improvements.md` |
 | | AI-usage statement | `process/ai-usage.md` |
-| **TDD & test quality (25 %)** | 9 RED→GREEN(→REFACTOR) cycles with raw output and commit hashes | `testing/tdd-cycles.md`, `../evidence/tdd/` |
-| | One cycle per member | `testing/member-tdd-kits.md` (M-1…M-4, done by members) |
+| **TDD & test quality (25 %)** | 16 RED→GREEN(→REFACTOR) cycles with raw output and commit hashes | `testing/tdd-cycles.md`, `../evidence/tdd/` |
+| | One cycle per member | `testing/member-tdd-kits.md` (K-5…K-8, to be done by the members; M-1…M-4 were done by the AI) |
 | | Test strategy, coverage scope, NFR results | `testing/test-strategy.md` |
 | | Fault injection (test sensitivity) | `../evidence/fault-injection/FI-01…`, `FI-02…` |
 | **Requirements & UML (15 %)** | SRS (UR/SR/NFR, form specs, decision table), scenarios | `requirements/srs.md`, `requirements/scenarios.md` |
 | | Elicitation, open questions, client brief | `requirements/elicitation.md`, `open-questions.md`, `client-brief.md` |
 | | Change requests CR-01, CR-02 with impact and regression | `requirements/change-log.md`, `../evidence/changes/` |
 | | Traceability | `requirements/traceability.md` |
-| | Independent validation | `requirements/validation-review.md` (to be done) |
+| | Independent validation | `requirements/validation-review.md` – review 1 (AI agent, 14 findings, acted on); review 2 (human) to do |
 | | UML (use case, class, 2 sequence, state), architecture, ADRs | `design/uml.md`, `design/architecture.md`, `design/adr/` |
 | **CI/CD (15 %)** | Pipeline definition | `../.github/workflows/ci.yml`, `rollback-drill.yml` |
 | | Pipeline runs: tests, coverage, image, deploy, smoke, acceptance on deployed system | GitHub → Actions (CI) |
 | | Rollback drill | GitHub → Actions → Rollback drill (CI); `operations/runbook.md` |
 | **Git & reviews (10 %)** | Branch per item, RED/GREEN commits, PRs with reviews | GitHub history; `process/git-workflow.md`, `process/review-guide.md` |
-| **Delivery (5 %)** | Setup guide + independent attempt, runbook, releases v0.1.0 / v0.2.0 | `operations/setup-guide.md`, `operations/runbook.md`, git tags |
+| | Code review of NOOK-2…15 (AI agent) and resulting fixes | `process/reviews/ai-review-NOOK-2-to-15.md`, NOOK-21 |
+| **Delivery (5 %)** | Setup guide + independent attempts (1: AI agent, 203 s, guide fixed; 2: human, to do), runbook, releases v0.1.0 / v0.2.0 / v0.3.0 | `operations/setup-guide.md`, `operations/runbook.md`, git tags |
 | **Product (5 %)** | Working page, screenshots | `screenshots/ui-1…ui-5`, `README.md` |
