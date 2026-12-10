@@ -119,6 +119,16 @@ public class Reservation {
         closedBy = actor.getUsername();
     }
 
+    /** CR-02: staff confirm a pending computer-lab booking before it starts. */
+    public void approve(AppUser staff, LocalDateTime now) {
+        // not implemented yet
+    }
+
+    /** CR-02: staff refuse a pending computer-lab booking; the slot becomes free. */
+    public void reject(AppUser staff, LocalDateTime now) {
+        // not implemented yet
+    }
+
     public TimeSlot slot() {
         return new TimeSlot(startTime, endTime);
     }
@@ -162,5 +172,13 @@ public class Reservation {
 
     public String getClosedBy() {
         return closedBy;
+    }
+
+    public String getDecidedBy() {
+        return null; // not implemented yet
+    }
+
+    public LocalDateTime getDecidedAt() {
+        return null; // not implemented yet
     }
 }
