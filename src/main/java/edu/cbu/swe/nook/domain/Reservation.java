@@ -50,6 +50,9 @@ public class Reservation {
     @Column(name = "closed_by")
     private String closedBy;
 
+    @Column(name = "closed_reason")
+    private String closedReason;
+
     @Column(name = "decided_by")
     private String decidedBy;
 
@@ -85,6 +88,14 @@ public class Reservation {
      * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
      */
     public void cancel(AppUser actor, LocalDateTime now) {
+        cancel(actor, now, null);
+    }
+
+    /**
+     * NOOK-18 / SR-21: staff cancelling a booking they do not own must give a reason (max 200 characters),
+     * which is stored with the booking. Owners need no reason.
+     */
+    public void cancel(AppUser actor, LocalDateTime now, String reason) {
         if (!holdsRoom()) {
             throw new BookingRuleViolation(ViolationCode.INVALID_STATE, "Only an active or pending booking can be cancelled.");
         }
@@ -190,6 +201,10 @@ public class Reservation {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public String getClosedReason() {
+        return closedReason;
     }
 
     public LocalDateTime getClosedAt() {
