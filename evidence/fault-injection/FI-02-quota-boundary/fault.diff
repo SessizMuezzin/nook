@@ -1,0 +1,13 @@
+diff --git a/src/main/java/edu/cbu/swe/nook/domain/BookingPolicy.java b/src/main/java/edu/cbu/swe/nook/domain/BookingPolicy.java
+index 27e707a..971523d 100644
+--- a/src/main/java/edu/cbu/swe/nook/domain/BookingPolicy.java
++++ b/src/main/java/edu/cbu/swe/nook/domain/BookingPolicy.java
+@@ -41,7 +41,7 @@ public class BookingPolicy {
+             return;
+         }
+         long requestedMinutes = Duration.between(requested.start(), requested.end()).toMinutes();
+-        if (minutesAlreadyHeld + requestedMinutes > rules.dailyQuotaMinutes()) {
++        if (minutesAlreadyHeld + requestedMinutes >= rules.dailyQuotaMinutes()) {
+             throw new BookingRuleViolation(ViolationCode.QUOTA_EXCEEDED,
+                     "A student can hold at most " + rules.dailyQuotaMinutes() / 60.0 + " hours of bookings per day; "
+                             + minutesAlreadyHeld + " minutes are already booked.");

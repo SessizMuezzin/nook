@@ -72,9 +72,8 @@ function paintSelection() {
 }
 async function confirmBooking() {
   try {
-    await api('POST', '/api/reservations', { roomCode: selection.room, start: selection.start, end: selection.end });
-    const r = await api('GET', '/api/reservations/mine').then(l => l[0]);
-    say(r && r.status === 'PENDING_APPROVAL'
+    const r = await api('POST', '/api/reservations', { roomCode: selection.room, start: selection.start, end: selection.end });
+    say(r.status === 'PENDING_APPROVAL'
       ? `Requested ${selection.room} ${hhmm(selection.start)}–${hhmm(selection.end)}. Computer labs need desk approval.`
       : `Booked ${selection.room} ${hhmm(selection.start)}–${hhmm(selection.end)}.`);
   } catch (err) { say(err.message, false); }
