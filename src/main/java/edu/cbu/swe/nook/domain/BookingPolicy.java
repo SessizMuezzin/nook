@@ -49,6 +49,12 @@ public class BookingPolicy {
     }
 
     /**
+     * NOOK-17 / SR-20: the group must fit into the room. {@code groupSize} is at least 1.
+     */
+    public void checkCapacity(Room room, int groupSize) {
+    }
+
+    /**
      * Checks when the request is made relative to the booking: not in the past and not too far ahead.
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
