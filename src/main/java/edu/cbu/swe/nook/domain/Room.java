@@ -61,6 +61,11 @@ public class Room {
         return capacity;
     }
 
+    /** Closes the room for bookings (e.g. under renovation). It disappears from the availability grid. */
+    public void deactivate() {
+        active = false;
+    }
+
     public boolean isActive() {
         return active;
     }

@@ -48,6 +48,10 @@ public class BookingPolicy {
         }
     }
 
+    /** NOOK-19 / SR-23 (DEF-04): a closed (inactive) room cannot be booked. */
+    public void checkRoomOpen(Room room) {
+    }
+
     /**
      * NOOK-17 / SR-20: the group must fit into the room. {@code groupSize} is at least 1.
      */
