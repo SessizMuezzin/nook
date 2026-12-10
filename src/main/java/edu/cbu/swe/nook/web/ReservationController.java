@@ -26,7 +26,8 @@ public class ReservationController {
 
     @PostMapping
     public ResponseEntity<ReservationView> book(@Valid @RequestBody BookingRequest request, Principal principal) {
-        ReservationView created = service.book(principal.getName(), request.roomCode(), request.start(), request.end());
+        ReservationView created = service.book(principal.getName(), request.roomCode(), request.start(), request.end(),
+                request.groupSizeOrDefault());
         return ResponseEntity.created(URI.create("/api/reservations/" + created.id())).body(created);
     }
 
