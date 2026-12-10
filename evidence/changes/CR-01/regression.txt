@@ -1,0 +1,782 @@
+# CR-01 regression run: full ./mvnw -B verify on NOOK-14-CR01-daily-quota (parent 7e10545 + quota implementation)
+# run at 2026-12-10T12:22:21Z
+
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] argLine set to "-javaagent:C:\\Users\\Sessiz Müezzin\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\Projeler\\nook\\target\\jacoco.exec"
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] skip non existing resourceDirectory C:\Projeler\nook\src\test\resources
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyBlockRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in edu.cbu.swe.nook.domain.BookingPolicyBlockRulesTest
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyDurationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.185 s -- in edu.cbu.swe.nook.domain.BookingPolicyDurationTest
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyOpeningHoursTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in edu.cbu.swe.nook.domain.BookingPolicyOpeningHoursTest
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyQuotaTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in edu.cbu.swe.nook.domain.BookingPolicyQuotaTest
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyTimingTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cbu.swe.nook.domain.BookingPolicyTimingTest
+[INFO] Running edu.cbu.swe.nook.domain.ReservationCancelTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in edu.cbu.swe.nook.domain.ReservationCancelTest
+[INFO] Running edu.cbu.swe.nook.domain.ReservationEndNowTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.cbu.swe.nook.domain.ReservationEndNowTest
+[INFO] Running edu.cbu.swe.nook.domain.TimeSlotTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cbu.swe.nook.domain.TimeSlotTest
+[INFO] Running edu.cbu.swe.nook.NookApplicationTests
+15:22:29.948 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.NookApplicationTests]: NookApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:22:30.081 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.NookApplicationTests
+15:22:30.179 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.NookApplicationTests]: NookApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:22:30.184 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.NookApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-10T15:22:30.633+03:00  INFO 33892 --- [nook] [           main] edu.cbu.swe.nook.NookApplicationTests    : Starting NookApplicationTests using Java 21.0.10 with PID 33892 (started by Sessiz Müezzin in C:\Projeler\nook)
+2026-12-10T15:22:30.634+03:00  INFO 33892 --- [nook] [           main] edu.cbu.swe.nook.NookApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T15:22:31.933+03:00  INFO 33892 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T15:22:32.021+03:00  INFO 33892 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 76 ms. Found 4 JPA repository interfaces.
+2026-12-10T15:22:33.695+03:00  INFO 33892 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T15:22:34.443+03:00  INFO 33892 --- [nook] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:nook user=SA
+2026-12-10T15:22:34.447+03:00  INFO 33892 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T15:22:34.485+03:00  INFO 33892 --- [nook] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:nook (H2 2.4)
+2026-12-10T15:22:34.650+03:00  WARN 33892 --- [nook] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-12-10T15:22:34.718+03:00  INFO 33892 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-10T15:22:34.724+03:00  INFO 33892 --- [nook] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.041s)
+2026-12-10T15:22:34.742+03:00  INFO 33892 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-10T15:22:34.831+03:00  INFO 33892 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-10T15:22:34.868+03:00  INFO 33892 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-10T15:22:34.915+03:00  INFO 33892 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed synthetic data"
+2026-12-10T15:22:34.935+03:00  INFO 33892 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.031s)
+2026-12-10T15:22:35.193+03:00  INFO 33892 --- [nook] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-10T15:22:35.389+03:00  INFO 33892 --- [nook] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-10T15:22:36.667+03:00  INFO 33892 --- [nook] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T15:22:36.929+03:00  INFO 33892 --- [nook] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:nook]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: nook/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T15:22:39.892+03:00  INFO 33892 --- [nook] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T15:22:39.978+03:00  INFO 33892 --- [nook] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T15:22:40.159+03:00  INFO 33892 --- [nook] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T15:22:42.704+03:00  INFO 33892 --- [nook] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-10T15:22:43.336+03:00  INFO 33892 --- [nook] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-10T15:22:44.451+03:00  INFO 33892 --- [nook] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T15:22:44.570+03:00  INFO 33892 --- [nook] [           main] edu.cbu.swe.nook.NookApplicationTests    : Started NookApplicationTests in 14.32 seconds (process running for 16.409)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Sessiz Müezzin\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.56 s -- in edu.cbu.swe.nook.NookApplicationTests
+[INFO] Running edu.cbu.swe.nook.service.AvailabilityStateTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in edu.cbu.swe.nook.service.AvailabilityStateTest
+[INFO] Results:
+[INFO] Tests run: 57, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Replacing main artifact C:\Projeler\nook\target\nook-0.2.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Projeler\nook\target\nook-0.2.0-SNAPSHOT.jar.original
+[INFO] argLine set to "-javaagent:C:\\Users\\Sessiz Müezzin\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=C:\\Projeler\\nook\\target\\jacoco-it.exec"
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.acceptance.BookingWorkflowAcceptanceIT
+15:22:48.729 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.BookingWorkflowAcceptanceIT]: BookingWorkflowAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:22:48.892 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.BookingWorkflowAcceptanceIT
+15:22:49.005 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.BookingWorkflowAcceptanceIT]: BookingWorkflowAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:22:49.005 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.AcceptanceTestBase]: AcceptanceTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:22:49.011 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.BookingWorkflowAcceptanceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-10T15:22:49.561+03:00  INFO 15392 --- [nook] [           main] e.c.s.n.a.BookingWorkflowAcceptanceIT    : Starting BookingWorkflowAcceptanceIT using Java 21.0.10 with PID 15392 (started by Sessiz Müezzin in C:\Projeler\nook)
+2026-12-10T15:22:49.564+03:00  INFO 15392 --- [nook] [           main] e.c.s.n.a.BookingWorkflowAcceptanceIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T15:22:51.265+03:00  INFO 15392 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T15:22:51.424+03:00  INFO 15392 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 134 ms. Found 4 JPA repository interfaces.
+2026-12-10T15:22:53.101+03:00  INFO 15392 --- [nook] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-10T15:22:53.150+03:00  INFO 15392 --- [nook] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-10T15:22:53.151+03:00  INFO 15392 --- [nook] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-10T15:22:53.349+03:00  INFO 15392 --- [nook] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3413 ms
+2026-12-10T15:22:54.304+03:00  INFO 15392 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T15:22:55.081+03:00  INFO 15392 --- [nook] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:nook user=SA
+2026-12-10T15:22:55.085+03:00  INFO 15392 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T15:22:55.121+03:00  INFO 15392 --- [nook] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:nook (H2 2.4)
+2026-12-10T15:22:55.291+03:00  WARN 15392 --- [nook] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-12-10T15:22:55.370+03:00  INFO 15392 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-10T15:22:55.377+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.044s)
+2026-12-10T15:22:55.398+03:00  INFO 15392 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-10T15:22:55.477+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-10T15:22:55.498+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-10T15:22:55.547+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed synthetic data"
+2026-12-10T15:22:55.565+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.032s)
+2026-12-10T15:22:55.811+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-10T15:22:56.015+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-10T15:22:57.474+03:00  INFO 15392 --- [nook] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T15:22:57.752+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:nook]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: nook/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T15:23:00.754+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T15:23:00.847+03:00  INFO 15392 --- [nook] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T15:23:01.031+03:00  INFO 15392 --- [nook] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T15:23:03.452+03:00  INFO 15392 --- [nook] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-10T15:23:03.848+03:00  INFO 15392 --- [nook] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-10T15:23:04.672+03:00  INFO 15392 --- [nook] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T15:23:04.827+03:00  INFO 15392 --- [nook] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 55043 (http) with context path '/'
+2026-12-10T15:23:04.840+03:00  INFO 15392 --- [nook] [           main] e.c.s.n.a.BookingWorkflowAcceptanceIT    : Started BookingWorkflowAcceptanceIT in 15.743 seconds (process running for 17.595)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Sessiz Müezzin\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-10T15:23:06.258+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T15:23:06.258+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-10T15:23:06.258+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-10T15:23:09.341+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=1 room=A-3 owner=ayse slot=2026-12-12T10:00..2026-12-12T11:30
+2026-12-10T15:23:09.903+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking cancelled id=1 by=ayse
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.81 s -- in edu.cbu.swe.nook.acceptance.BookingWorkflowAcceptanceIT
+[INFO] Running edu.cbu.swe.nook.acceptance.ConflictAcceptanceIT
+2026-12-10T15:23:10.156+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.ConflictAcceptanceIT]: ConflictAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:10.169+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.ConflictAcceptanceIT
+2026-12-10T15:23:10.172+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.ConflictAcceptanceIT]: ConflictAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:10.173+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.AcceptanceTestBase]: AcceptanceTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:10.174+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.ConflictAcceptanceIT
+2026-12-10T15:23:10.329+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=2 room=B-2 owner=ayse slot=2026-12-13T14:00..2026-12-13T15:00
+2026-12-10T15:23:10.491+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room B-2 is not available in this interval.
+2026-12-10T15:23:10.823+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=3 room=B-2 owner=mert slot=2026-12-13T15:00..2026-12-13T16:00
+2026-12-10T15:23:10.964+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking cancelled id=2 by=desk
+2026-12-10T15:23:11.105+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking cancelled id=3 by=desk
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.963 s -- in edu.cbu.swe.nook.acceptance.ConflictAcceptanceIT
+[INFO] Running edu.cbu.swe.nook.acceptance.DeskAcceptanceIT
+2026-12-10T15:23:11.118+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.DeskAcceptanceIT]: DeskAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:11.122+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.DeskAcceptanceIT
+2026-12-10T15:23:11.123+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.DeskAcceptanceIT]: DeskAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:11.123+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.AcceptanceTestBase]: AcceptanceTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:11.128+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.DeskAcceptanceIT
+2026-12-10T15:23:11.376+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] edu.cbu.swe.nook.service.AdminService    : room blocked id=1 room=B-1 by=desk slot=2026-12-14T08:00..2026-12-14T12:00
+2026-12-10T15:23:11.533+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room B-1 is not available in this interval.
+2026-12-10T15:23:12.025+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] edu.cbu.swe.nook.service.AdminService    : room block removed id=1 by=desk
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.927 s -- in edu.cbu.swe.nook.acceptance.DeskAcceptanceIT
+[INFO] Running edu.cbu.swe.nook.acceptance.PerformanceNfrAcceptanceIT
+2026-12-10T15:23:12.046+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.PerformanceNfrAcceptanceIT]: PerformanceNfrAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:12.050+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.PerformanceNfrAcceptanceIT
+2026-12-10T15:23:12.051+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.PerformanceNfrAcceptanceIT]: PerformanceNfrAcceptanceIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:12.051+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.acceptance.AcceptanceTestBase]: AcceptanceTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:23:12.056+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.acceptance.PerformanceNfrAcceptanceIT
+2026-12-10T15:23:12.205+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=4 room=A-1 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:12.360+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=5 room=A-1 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:12.509+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=6 room=A-1 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:12.659+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=7 room=A-1 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:12.812+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=8 room=A-1 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:12.955+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking created id=9 room=A-2 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:13.117+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=10 room=A-2 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:13.279+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=11 room=A-2 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:13.444+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=12 room=A-2 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:13.601+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=13 room=A-2 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:13.773+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=14 room=A-3 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:13.930+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=15 room=A-3 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:14.092+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=16 room=A-3 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:14.247+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=17 room=A-3 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:14.407+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=18 room=A-3 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:14.558+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking created id=19 room=B-1 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:14.733+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=20 room=B-1 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:14.895+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=21 room=B-1 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:15.053+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=22 room=B-1 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:15.199+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=23 room=B-1 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:15.365+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=24 room=B-2 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:15.525+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=25 room=B-2 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:15.676+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=26 room=B-2 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:15.814+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=27 room=B-2 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:15.973+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=28 room=B-2 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:16.131+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking created id=29 room=B-3 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:16.307+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=30 room=B-3 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:16.462+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=31 room=B-3 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:16.613+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=32 room=B-3 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:16.772+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=33 room=B-3 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:16.927+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=34 room=LAB-1 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:17.103+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=35 room=LAB-1 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:17.226+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=36 room=LAB-1 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:17.369+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=37 room=LAB-1 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:17.533+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=38 room=LAB-1 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:17.671+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=39 room=LAB-2 owner=desk slot=2026-12-17T08:00..2026-12-17T10:00
+2026-12-10T15:23:17.805+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=40 room=LAB-2 owner=desk slot=2026-12-17T10:00..2026-12-17T12:00
+2026-12-10T15:23:17.957+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=41 room=LAB-2 owner=desk slot=2026-12-17T12:00..2026-12-17T14:00
+2026-12-10T15:23:18.119+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=42 room=LAB-2 owner=desk slot=2026-12-17T14:00..2026-12-17T16:00
+2026-12-10T15:23:18.270+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=43 room=LAB-2 owner=desk slot=2026-12-17T16:00..2026-12-17T18:00
+2026-12-10T15:23:18.411+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=44 room=A-1 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:18.571+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=45 room=A-1 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:18.715+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking created id=46 room=A-1 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:18.864+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=47 room=A-1 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:19.026+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking created id=48 room=A-1 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:19.170+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=49 room=A-2 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:19.331+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking created id=50 room=A-2 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:19.477+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking created id=51 room=A-2 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:19.624+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking created id=52 room=A-2 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:19.766+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking created id=53 room=A-2 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:19.915+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking created id=54 room=A-3 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:20.070+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking created id=55 room=A-3 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:20.201+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking created id=56 room=A-3 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:20.363+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking created id=57 room=A-3 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:20.526+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking created id=58 room=A-3 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:20.671+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking created id=59 room=B-1 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:20.815+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking created id=60 room=B-1 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:20.962+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking created id=61 room=B-1 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:21.107+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking created id=62 room=B-1 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:21.248+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking created id=63 room=B-1 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:21.388+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking created id=64 room=B-2 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:21.529+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking created id=65 room=B-2 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:21.669+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking created id=66 room=B-2 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:21.814+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking created id=67 room=B-2 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:21.953+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking created id=68 room=B-2 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:22.099+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking created id=69 room=B-3 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:22.257+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking created id=70 room=B-3 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:22.401+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking created id=71 room=B-3 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:22.540+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking created id=72 room=B-3 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:22.696+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking created id=73 room=B-3 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:22.852+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking created id=74 room=LAB-1 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:22.995+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking created id=75 room=LAB-1 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:23.144+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=76 room=LAB-1 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:23.300+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=77 room=LAB-1 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:23.439+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=78 room=LAB-1 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:23.590+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=79 room=LAB-2 owner=desk slot=2026-12-18T08:00..2026-12-18T10:00
+2026-12-10T15:23:23.735+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=80 room=LAB-2 owner=desk slot=2026-12-18T10:00..2026-12-18T12:00
+2026-12-10T15:23:23.890+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=81 room=LAB-2 owner=desk slot=2026-12-18T12:00..2026-12-18T14:00
+2026-12-10T15:23:24.033+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=82 room=LAB-2 owner=desk slot=2026-12-18T14:00..2026-12-18T16:00
+2026-12-10T15:23:24.193+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking created id=83 room=LAB-2 owner=desk slot=2026-12-18T16:00..2026-12-18T18:00
+2026-12-10T15:23:24.334+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=84 room=A-1 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:24.478+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking created id=85 room=A-1 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:24.622+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=86 room=A-1 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:24.765+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking created id=87 room=A-1 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:24.915+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking created id=88 room=A-1 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:25.061+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking created id=89 room=A-2 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:25.210+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking created id=90 room=A-2 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:25.329+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking created id=91 room=A-2 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:25.480+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking created id=92 room=A-2 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:25.621+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking created id=93 room=A-2 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:25.761+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking created id=94 room=A-3 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:25.907+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking created id=95 room=A-3 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:26.050+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking created id=96 room=A-3 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:26.197+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking created id=97 room=A-3 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:26.344+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking created id=98 room=A-3 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:26.491+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking created id=99 room=B-1 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:26.636+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking created id=100 room=B-1 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:26.782+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking created id=101 room=B-1 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:26.925+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking created id=102 room=B-1 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:27.076+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking created id=103 room=B-1 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:27.218+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking created id=104 room=B-2 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:27.363+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking created id=105 room=B-2 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:27.509+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking created id=106 room=B-2 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:27.666+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=107 room=B-2 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:27.816+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=108 room=B-2 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:27.956+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking created id=109 room=B-3 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:28.116+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=110 room=B-3 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:28.264+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=111 room=B-3 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:28.409+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking created id=112 room=B-3 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:28.553+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking created id=113 room=B-3 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:28.713+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=114 room=LAB-1 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:28.858+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking created id=115 room=LAB-1 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:29.003+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking created id=116 room=LAB-1 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:29.147+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=117 room=LAB-1 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:29.292+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=118 room=LAB-1 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:29.442+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking created id=119 room=LAB-2 owner=desk slot=2026-12-19T08:00..2026-12-19T10:00
+2026-12-10T15:23:29.588+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=120 room=LAB-2 owner=desk slot=2026-12-19T10:00..2026-12-19T12:00
+2026-12-10T15:23:29.727+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking created id=121 room=LAB-2 owner=desk slot=2026-12-19T12:00..2026-12-19T14:00
+2026-12-10T15:23:29.878+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=122 room=LAB-2 owner=desk slot=2026-12-19T14:00..2026-12-19T16:00
+2026-12-10T15:23:30.030+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking created id=123 room=LAB-2 owner=desk slot=2026-12-19T16:00..2026-12-19T18:00
+2026-12-10T15:23:30.180+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking created id=124 room=A-1 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:30.323+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking created id=125 room=A-1 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:30.467+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking created id=126 room=A-1 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:30.619+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking created id=127 room=A-1 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:30.764+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking created id=128 room=A-1 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:30.905+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking created id=129 room=A-2 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:31.053+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking created id=130 room=A-2 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:31.194+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking created id=131 room=A-2 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:31.337+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking created id=132 room=A-2 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:31.488+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking created id=133 room=A-2 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:31.636+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking created id=134 room=A-3 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:31.792+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking created id=135 room=A-3 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:31.935+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking created id=136 room=A-3 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:32.055+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking created id=137 room=A-3 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:32.211+03:00  INFO 15392 --- [nook] [-auto-1-exec-38] e.c.swe.nook.service.ReservationService  : booking created id=138 room=A-3 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:32.345+03:00  INFO 15392 --- [nook] [-auto-1-exec-39] e.c.swe.nook.service.ReservationService  : booking created id=139 room=B-1 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:32.491+03:00  INFO 15392 --- [nook] [-auto-1-exec-40] e.c.swe.nook.service.ReservationService  : booking created id=140 room=B-1 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:32.633+03:00  INFO 15392 --- [nook] [-auto-1-exec-41] e.c.swe.nook.service.ReservationService  : booking created id=141 room=B-1 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:32.775+03:00  INFO 15392 --- [nook] [-auto-1-exec-42] e.c.swe.nook.service.ReservationService  : booking created id=142 room=B-1 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:32.913+03:00  INFO 15392 --- [nook] [-auto-1-exec-43] e.c.swe.nook.service.ReservationService  : booking created id=143 room=B-1 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:33.052+03:00  INFO 15392 --- [nook] [-auto-1-exec-46] e.c.swe.nook.service.ReservationService  : booking created id=144 room=B-2 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:33.191+03:00  INFO 15392 --- [nook] [-auto-1-exec-44] e.c.swe.nook.service.ReservationService  : booking created id=145 room=B-2 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:33.336+03:00  INFO 15392 --- [nook] [-auto-1-exec-45] e.c.swe.nook.service.ReservationService  : booking created id=146 room=B-2 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:33.480+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking created id=147 room=B-2 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:33.622+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking created id=148 room=B-2 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:33.754+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking created id=149 room=B-3 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:33.902+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking created id=150 room=B-3 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:34.045+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking created id=151 room=B-3 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:34.184+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking created id=152 room=B-3 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:34.332+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking created id=153 room=B-3 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:34.479+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking created id=154 room=LAB-1 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:34.622+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=155 room=LAB-1 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:34.761+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=156 room=LAB-1 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:34.907+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking created id=157 room=LAB-1 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:35.047+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=158 room=LAB-1 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:35.200+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=159 room=LAB-2 owner=desk slot=2026-12-20T08:00..2026-12-20T10:00
+2026-12-10T15:23:35.342+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking created id=160 room=LAB-2 owner=desk slot=2026-12-20T10:00..2026-12-20T12:00
+2026-12-10T15:23:35.484+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking created id=161 room=LAB-2 owner=desk slot=2026-12-20T12:00..2026-12-20T14:00
+2026-12-10T15:23:35.628+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking created id=162 room=LAB-2 owner=desk slot=2026-12-20T14:00..2026-12-20T16:00
+2026-12-10T15:23:35.788+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking created id=163 room=LAB-2 owner=desk slot=2026-12-20T16:00..2026-12-20T18:00
+2026-12-10T15:23:35.931+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking created id=164 room=A-1 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:36.072+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking created id=165 room=A-1 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:36.215+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking created id=166 room=A-1 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:36.356+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking created id=167 room=A-1 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:36.488+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking created id=168 room=A-1 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:36.621+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking created id=169 room=A-2 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:36.770+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking created id=170 room=A-2 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:36.914+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking created id=171 room=A-2 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:37.052+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking created id=172 room=A-2 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:37.198+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking created id=173 room=A-2 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:37.352+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking created id=174 room=A-3 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:37.492+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking created id=175 room=A-3 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:37.642+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking created id=176 room=A-3 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:37.804+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking created id=177 room=A-3 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:37.943+03:00  INFO 15392 --- [nook] [-auto-1-exec-38] e.c.swe.nook.service.ReservationService  : booking created id=178 room=A-3 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:38.097+03:00  INFO 15392 --- [nook] [-auto-1-exec-39] e.c.swe.nook.service.ReservationService  : booking created id=179 room=B-1 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:38.253+03:00  INFO 15392 --- [nook] [-auto-1-exec-40] e.c.swe.nook.service.ReservationService  : booking created id=180 room=B-1 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:38.399+03:00  INFO 15392 --- [nook] [-auto-1-exec-41] e.c.swe.nook.service.ReservationService  : booking created id=181 room=B-1 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:38.541+03:00  INFO 15392 --- [nook] [-auto-1-exec-42] e.c.swe.nook.service.ReservationService  : booking created id=182 room=B-1 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:38.686+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking created id=183 room=B-1 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:38.838+03:00  INFO 15392 --- [nook] [-auto-1-exec-43] e.c.swe.nook.service.ReservationService  : booking created id=184 room=B-2 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:38.979+03:00  INFO 15392 --- [nook] [-auto-1-exec-46] e.c.swe.nook.service.ReservationService  : booking created id=185 room=B-2 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:39.122+03:00  INFO 15392 --- [nook] [-auto-1-exec-44] e.c.swe.nook.service.ReservationService  : booking created id=186 room=B-2 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:39.267+03:00  INFO 15392 --- [nook] [-auto-1-exec-45] e.c.swe.nook.service.ReservationService  : booking created id=187 room=B-2 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:39.410+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking created id=188 room=B-2 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:39.553+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking created id=189 room=B-3 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:39.690+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking created id=190 room=B-3 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:39.829+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking created id=191 room=B-3 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:39.969+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking created id=192 room=B-3 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:40.110+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking created id=193 room=B-3 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:40.257+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking created id=194 room=LAB-1 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:40.392+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking created id=195 room=LAB-1 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:40.547+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking created id=196 room=LAB-1 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:40.684+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking created id=197 room=LAB-1 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:40.828+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking created id=198 room=LAB-1 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+2026-12-10T15:23:40.970+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking created id=199 room=LAB-2 owner=desk slot=2026-12-21T08:00..2026-12-21T10:00
+2026-12-10T15:23:41.114+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking created id=200 room=LAB-2 owner=desk slot=2026-12-21T10:00..2026-12-21T12:00
+2026-12-10T15:23:41.258+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking created id=201 room=LAB-2 owner=desk slot=2026-12-21T12:00..2026-12-21T14:00
+2026-12-10T15:23:41.401+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking created id=202 room=LAB-2 owner=desk slot=2026-12-21T14:00..2026-12-21T16:00
+2026-12-10T15:23:41.538+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking created id=203 room=LAB-2 owner=desk slot=2026-12-21T16:00..2026-12-21T18:00
+NFR-01 {"nfr":"NFR-01","environment":"embedded-h2","baseUrl":"http://localhost:55043","measuredAt":"2026-12-10T12:23:56.252045Z","bookings":200,"requests":100,
+ "p50Ms":131,"p95Ms":142,"maxMs":156,"limitP95Ms":1000,"passed":true}
+
+2026-12-10T15:23:56.386+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking cancelled id=4 by=desk
+2026-12-10T15:23:56.519+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking cancelled id=5 by=desk
+2026-12-10T15:23:56.653+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking cancelled id=6 by=desk
+2026-12-10T15:23:56.784+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking cancelled id=7 by=desk
+2026-12-10T15:23:56.910+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking cancelled id=8 by=desk
+2026-12-10T15:23:57.046+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking cancelled id=9 by=desk
+2026-12-10T15:23:57.180+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking cancelled id=10 by=desk
+2026-12-10T15:23:57.310+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking cancelled id=11 by=desk
+2026-12-10T15:23:57.431+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking cancelled id=12 by=desk
+2026-12-10T15:23:57.570+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking cancelled id=13 by=desk
+2026-12-10T15:23:57.706+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking cancelled id=14 by=desk
+2026-12-10T15:23:57.836+03:00  INFO 15392 --- [nook] [-auto-1-exec-43] e.c.swe.nook.service.ReservationService  : booking cancelled id=15 by=desk
+2026-12-10T15:23:57.972+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking cancelled id=16 by=desk
+2026-12-10T15:23:58.099+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking cancelled id=17 by=desk
+2026-12-10T15:23:58.236+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking cancelled id=18 by=desk
+2026-12-10T15:23:58.369+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking cancelled id=19 by=desk
+2026-12-10T15:23:58.496+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking cancelled id=20 by=desk
+2026-12-10T15:23:58.622+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking cancelled id=21 by=desk
+2026-12-10T15:23:58.753+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking cancelled id=22 by=desk
+2026-12-10T15:23:58.882+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking cancelled id=23 by=desk
+2026-12-10T15:23:59.011+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking cancelled id=24 by=desk
+2026-12-10T15:23:59.152+03:00  INFO 15392 --- [nook] [-auto-1-exec-49] e.c.swe.nook.service.ReservationService  : booking cancelled id=25 by=desk
+2026-12-10T15:23:59.286+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking cancelled id=26 by=desk
+2026-12-10T15:23:59.415+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking cancelled id=27 by=desk
+2026-12-10T15:23:59.544+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking cancelled id=28 by=desk
+2026-12-10T15:23:59.679+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking cancelled id=29 by=desk
+2026-12-10T15:23:59.815+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking cancelled id=30 by=desk
+2026-12-10T15:23:59.946+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking cancelled id=31 by=desk
+2026-12-10T15:24:00.084+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking cancelled id=32 by=desk
+2026-12-10T15:24:00.222+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking cancelled id=33 by=desk
+2026-12-10T15:24:00.381+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking cancelled id=34 by=desk
+2026-12-10T15:24:00.507+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking cancelled id=35 by=desk
+2026-12-10T15:24:00.639+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking cancelled id=36 by=desk
+2026-12-10T15:24:00.772+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking cancelled id=37 by=desk
+2026-12-10T15:24:00.901+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking cancelled id=38 by=desk
+2026-12-10T15:24:01.030+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking cancelled id=39 by=desk
+2026-12-10T15:24:01.164+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking cancelled id=40 by=desk
+2026-12-10T15:24:01.296+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking cancelled id=41 by=desk
+2026-12-10T15:24:01.423+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking cancelled id=42 by=desk
+2026-12-10T15:24:01.553+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking cancelled id=43 by=desk
+2026-12-10T15:24:01.682+03:00  INFO 15392 --- [nook] [-auto-1-exec-38] e.c.swe.nook.service.ReservationService  : booking cancelled id=44 by=desk
+2026-12-10T15:24:01.812+03:00  INFO 15392 --- [nook] [-auto-1-exec-40] e.c.swe.nook.service.ReservationService  : booking cancelled id=45 by=desk
+2026-12-10T15:24:01.940+03:00  INFO 15392 --- [nook] [-auto-1-exec-41] e.c.swe.nook.service.ReservationService  : booking cancelled id=46 by=desk
+2026-12-10T15:24:02.063+03:00  INFO 15392 --- [nook] [-auto-1-exec-42] e.c.swe.nook.service.ReservationService  : booking cancelled id=47 by=desk
+2026-12-10T15:24:02.193+03:00  INFO 15392 --- [nook] [-auto-1-exec-39] e.c.swe.nook.service.ReservationService  : booking cancelled id=48 by=desk
+2026-12-10T15:24:02.319+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking cancelled id=49 by=desk
+2026-12-10T15:24:02.437+03:00  INFO 15392 --- [nook] [-auto-1-exec-46] e.c.swe.nook.service.ReservationService  : booking cancelled id=50 by=desk
+2026-12-10T15:24:02.568+03:00  INFO 15392 --- [nook] [-auto-1-exec-44] e.c.swe.nook.service.ReservationService  : booking cancelled id=51 by=desk
+2026-12-10T15:24:02.695+03:00  INFO 15392 --- [nook] [-auto-1-exec-45] e.c.swe.nook.service.ReservationService  : booking cancelled id=52 by=desk
+2026-12-10T15:24:02.823+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking cancelled id=53 by=desk
+2026-12-10T15:24:02.953+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking cancelled id=54 by=desk
+2026-12-10T15:24:03.082+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking cancelled id=55 by=desk
+2026-12-10T15:24:03.211+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking cancelled id=56 by=desk
+2026-12-10T15:24:03.337+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking cancelled id=57 by=desk
+2026-12-10T15:24:03.461+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking cancelled id=58 by=desk
+2026-12-10T15:24:03.590+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking cancelled id=59 by=desk
+2026-12-10T15:24:03.719+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking cancelled id=60 by=desk
+2026-12-10T15:24:03.851+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking cancelled id=61 by=desk
+2026-12-10T15:24:03.979+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking cancelled id=62 by=desk
+2026-12-10T15:24:04.110+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking cancelled id=63 by=desk
+2026-12-10T15:24:04.239+03:00  INFO 15392 --- [nook] [-auto-1-exec-43] e.c.swe.nook.service.ReservationService  : booking cancelled id=64 by=desk
+2026-12-10T15:24:04.376+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking cancelled id=65 by=desk
+2026-12-10T15:24:04.503+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking cancelled id=66 by=desk
+2026-12-10T15:24:04.638+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking cancelled id=67 by=desk
+2026-12-10T15:24:04.767+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking cancelled id=68 by=desk
+2026-12-10T15:24:04.895+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking cancelled id=69 by=desk
+2026-12-10T15:24:05.034+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking cancelled id=70 by=desk
+2026-12-10T15:24:05.173+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking cancelled id=71 by=desk
+2026-12-10T15:24:05.304+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking cancelled id=72 by=desk
+2026-12-10T15:24:05.430+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking cancelled id=73 by=desk
+2026-12-10T15:24:05.556+03:00  INFO 15392 --- [nook] [-auto-1-exec-49] e.c.swe.nook.service.ReservationService  : booking cancelled id=74 by=desk
+2026-12-10T15:24:05.686+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking cancelled id=75 by=desk
+2026-12-10T15:24:05.813+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking cancelled id=76 by=desk
+2026-12-10T15:24:05.940+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking cancelled id=77 by=desk
+2026-12-10T15:24:06.084+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking cancelled id=78 by=desk
+2026-12-10T15:24:06.220+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking cancelled id=79 by=desk
+2026-12-10T15:24:06.348+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking cancelled id=80 by=desk
+2026-12-10T15:24:06.487+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking cancelled id=81 by=desk
+2026-12-10T15:24:06.619+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking cancelled id=82 by=desk
+2026-12-10T15:24:06.754+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking cancelled id=83 by=desk
+2026-12-10T15:24:06.880+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking cancelled id=84 by=desk
+2026-12-10T15:24:07.010+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking cancelled id=85 by=desk
+2026-12-10T15:24:07.147+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking cancelled id=86 by=desk
+2026-12-10T15:24:07.278+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking cancelled id=87 by=desk
+2026-12-10T15:24:07.407+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking cancelled id=88 by=desk
+2026-12-10T15:24:07.534+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking cancelled id=89 by=desk
+2026-12-10T15:24:07.665+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking cancelled id=90 by=desk
+2026-12-10T15:24:07.784+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking cancelled id=91 by=desk
+2026-12-10T15:24:07.915+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking cancelled id=92 by=desk
+2026-12-10T15:24:08.052+03:00  INFO 15392 --- [nook] [-auto-1-exec-38] e.c.swe.nook.service.ReservationService  : booking cancelled id=93 by=desk
+2026-12-10T15:24:08.183+03:00  INFO 15392 --- [nook] [-auto-1-exec-40] e.c.swe.nook.service.ReservationService  : booking cancelled id=94 by=desk
+2026-12-10T15:24:08.311+03:00  INFO 15392 --- [nook] [-auto-1-exec-41] e.c.swe.nook.service.ReservationService  : booking cancelled id=95 by=desk
+2026-12-10T15:24:08.443+03:00  INFO 15392 --- [nook] [-auto-1-exec-42] e.c.swe.nook.service.ReservationService  : booking cancelled id=96 by=desk
+2026-12-10T15:24:08.589+03:00  INFO 15392 --- [nook] [-auto-1-exec-39] e.c.swe.nook.service.ReservationService  : booking cancelled id=97 by=desk
+2026-12-10T15:24:08.717+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking cancelled id=98 by=desk
+2026-12-10T15:24:08.842+03:00  INFO 15392 --- [nook] [-auto-1-exec-46] e.c.swe.nook.service.ReservationService  : booking cancelled id=99 by=desk
+2026-12-10T15:24:08.969+03:00  INFO 15392 --- [nook] [-auto-1-exec-44] e.c.swe.nook.service.ReservationService  : booking cancelled id=100 by=desk
+2026-12-10T15:24:09.096+03:00  INFO 15392 --- [nook] [-auto-1-exec-45] e.c.swe.nook.service.ReservationService  : booking cancelled id=101 by=desk
+2026-12-10T15:24:09.228+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking cancelled id=102 by=desk
+2026-12-10T15:24:09.357+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking cancelled id=103 by=desk
+2026-12-10T15:24:09.486+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking cancelled id=104 by=desk
+2026-12-10T15:24:09.619+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking cancelled id=105 by=desk
+2026-12-10T15:24:09.755+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking cancelled id=106 by=desk
+2026-12-10T15:24:09.887+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking cancelled id=107 by=desk
+2026-12-10T15:24:10.018+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking cancelled id=108 by=desk
+2026-12-10T15:24:10.154+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking cancelled id=109 by=desk
+2026-12-10T15:24:10.285+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking cancelled id=110 by=desk
+2026-12-10T15:24:10.417+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking cancelled id=111 by=desk
+2026-12-10T15:24:10.549+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking cancelled id=112 by=desk
+2026-12-10T15:24:10.684+03:00  INFO 15392 --- [nook] [-auto-1-exec-43] e.c.swe.nook.service.ReservationService  : booking cancelled id=113 by=desk
+2026-12-10T15:24:10.816+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking cancelled id=114 by=desk
+2026-12-10T15:24:10.945+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking cancelled id=115 by=desk
+2026-12-10T15:24:11.075+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking cancelled id=116 by=desk
+2026-12-10T15:24:11.205+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking cancelled id=117 by=desk
+2026-12-10T15:24:11.334+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking cancelled id=118 by=desk
+2026-12-10T15:24:11.457+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking cancelled id=119 by=desk
+2026-12-10T15:24:11.588+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking cancelled id=120 by=desk
+2026-12-10T15:24:11.716+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking cancelled id=121 by=desk
+2026-12-10T15:24:11.841+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking cancelled id=122 by=desk
+2026-12-10T15:24:11.972+03:00  INFO 15392 --- [nook] [-auto-1-exec-49] e.c.swe.nook.service.ReservationService  : booking cancelled id=123 by=desk
+2026-12-10T15:24:12.098+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking cancelled id=124 by=desk
+2026-12-10T15:24:12.234+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking cancelled id=125 by=desk
+2026-12-10T15:24:12.369+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking cancelled id=126 by=desk
+2026-12-10T15:24:12.503+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking cancelled id=127 by=desk
+2026-12-10T15:24:12.637+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking cancelled id=128 by=desk
+2026-12-10T15:24:12.777+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking cancelled id=129 by=desk
+2026-12-10T15:24:12.904+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking cancelled id=130 by=desk
+2026-12-10T15:24:13.019+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking cancelled id=131 by=desk
+2026-12-10T15:24:13.158+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking cancelled id=132 by=desk
+2026-12-10T15:24:13.294+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking cancelled id=133 by=desk
+2026-12-10T15:24:13.422+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking cancelled id=134 by=desk
+2026-12-10T15:24:13.551+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking cancelled id=135 by=desk
+2026-12-10T15:24:13.677+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking cancelled id=136 by=desk
+2026-12-10T15:24:13.803+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking cancelled id=137 by=desk
+2026-12-10T15:24:13.922+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking cancelled id=138 by=desk
+2026-12-10T15:24:14.097+03:00  INFO 15392 --- [nook] [-auto-1-exec-38] e.c.swe.nook.service.ReservationService  : booking cancelled id=139 by=desk
+2026-12-10T15:24:14.237+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking cancelled id=140 by=desk
+2026-12-10T15:24:14.370+03:00  INFO 15392 --- [nook] [-auto-1-exec-46] e.c.swe.nook.service.ReservationService  : booking cancelled id=141 by=desk
+2026-12-10T15:24:14.505+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking cancelled id=142 by=desk
+2026-12-10T15:24:14.631+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking cancelled id=143 by=desk
+2026-12-10T15:24:14.755+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking cancelled id=144 by=desk
+2026-12-10T15:24:14.905+03:00  INFO 15392 --- [nook] [-auto-1-exec-45] e.c.swe.nook.service.ReservationService  : booking cancelled id=145 by=desk
+2026-12-10T15:24:15.053+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking cancelled id=146 by=desk
+2026-12-10T15:24:15.189+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking cancelled id=147 by=desk
+2026-12-10T15:24:15.316+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking cancelled id=148 by=desk
+2026-12-10T15:24:15.449+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking cancelled id=149 by=desk
+2026-12-10T15:24:15.584+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking cancelled id=150 by=desk
+2026-12-10T15:24:15.724+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking cancelled id=151 by=desk
+2026-12-10T15:24:15.866+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking cancelled id=152 by=desk
+2026-12-10T15:24:16.005+03:00  INFO 15392 --- [nook] [-auto-1-exec-44] e.c.swe.nook.service.ReservationService  : booking cancelled id=153 by=desk
+2026-12-10T15:24:16.142+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking cancelled id=154 by=desk
+2026-12-10T15:24:16.289+03:00  INFO 15392 --- [nook] [o-auto-1-exec-1] e.c.swe.nook.service.ReservationService  : booking cancelled id=155 by=desk
+2026-12-10T15:24:16.435+03:00  INFO 15392 --- [nook] [-auto-1-exec-37] e.c.swe.nook.service.ReservationService  : booking cancelled id=156 by=desk
+2026-12-10T15:24:16.569+03:00  INFO 15392 --- [nook] [-auto-1-exec-27] e.c.swe.nook.service.ReservationService  : booking cancelled id=157 by=desk
+2026-12-10T15:24:16.701+03:00  INFO 15392 --- [nook] [-auto-1-exec-42] e.c.swe.nook.service.ReservationService  : booking cancelled id=158 by=desk
+2026-12-10T15:24:16.832+03:00  INFO 15392 --- [nook] [-auto-1-exec-39] e.c.swe.nook.service.ReservationService  : booking cancelled id=159 by=desk
+2026-12-10T15:24:16.971+03:00  INFO 15392 --- [nook] [o-auto-1-exec-2] e.c.swe.nook.service.ReservationService  : booking cancelled id=160 by=desk
+2026-12-10T15:24:17.107+03:00  INFO 15392 --- [nook] [-auto-1-exec-40] e.c.swe.nook.service.ReservationService  : booking cancelled id=161 by=desk
+2026-12-10T15:24:17.241+03:00  INFO 15392 --- [nook] [-auto-1-exec-20] e.c.swe.nook.service.ReservationService  : booking cancelled id=162 by=desk
+2026-12-10T15:24:17.376+03:00  INFO 15392 --- [nook] [-auto-1-exec-29] e.c.swe.nook.service.ReservationService  : booking cancelled id=163 by=desk
+2026-12-10T15:24:17.508+03:00  INFO 15392 --- [nook] [-auto-1-exec-41] e.c.swe.nook.service.ReservationService  : booking cancelled id=164 by=desk
+2026-12-10T15:24:17.636+03:00  INFO 15392 --- [nook] [-auto-1-exec-19] e.c.swe.nook.service.ReservationService  : booking cancelled id=165 by=desk
+2026-12-10T15:24:17.774+03:00  INFO 15392 --- [nook] [-auto-1-exec-30] e.c.swe.nook.service.ReservationService  : booking cancelled id=166 by=desk
+2026-12-10T15:24:17.922+03:00  INFO 15392 --- [nook] [-auto-1-exec-17] e.c.swe.nook.service.ReservationService  : booking cancelled id=167 by=desk
+2026-12-10T15:24:18.047+03:00  INFO 15392 --- [nook] [-auto-1-exec-25] e.c.swe.nook.service.ReservationService  : booking cancelled id=168 by=desk
+2026-12-10T15:24:18.168+03:00  INFO 15392 --- [nook] [-auto-1-exec-23] e.c.swe.nook.service.ReservationService  : booking cancelled id=169 by=desk
+2026-12-10T15:24:18.303+03:00  INFO 15392 --- [nook] [-auto-1-exec-12] e.c.swe.nook.service.ReservationService  : booking cancelled id=170 by=desk
+2026-12-10T15:24:18.449+03:00  INFO 15392 --- [nook] [o-auto-1-exec-5] e.c.swe.nook.service.ReservationService  : booking cancelled id=171 by=desk
+2026-12-10T15:24:18.592+03:00  INFO 15392 --- [nook] [-auto-1-exec-49] e.c.swe.nook.service.ReservationService  : booking cancelled id=172 by=desk
+2026-12-10T15:24:18.726+03:00  INFO 15392 --- [nook] [o-auto-1-exec-7] e.c.swe.nook.service.ReservationService  : booking cancelled id=173 by=desk
+2026-12-10T15:24:18.859+03:00  INFO 15392 --- [nook] [-auto-1-exec-31] e.c.swe.nook.service.ReservationService  : booking cancelled id=174 by=desk
+2026-12-10T15:24:19.011+03:00  INFO 15392 --- [nook] [-auto-1-exec-15] e.c.swe.nook.service.ReservationService  : booking cancelled id=175 by=desk
+2026-12-10T15:24:19.137+03:00  INFO 15392 --- [nook] [-auto-1-exec-14] e.c.swe.nook.service.ReservationService  : booking cancelled id=176 by=desk
+2026-12-10T15:24:19.277+03:00  INFO 15392 --- [nook] [-auto-1-exec-33] e.c.swe.nook.service.ReservationService  : booking cancelled id=177 by=desk
+2026-12-10T15:24:19.412+03:00  INFO 15392 --- [nook] [-auto-1-exec-32] e.c.swe.nook.service.ReservationService  : booking cancelled id=178 by=desk
+2026-12-10T15:24:19.544+03:00  INFO 15392 --- [nook] [-auto-1-exec-22] e.c.swe.nook.service.ReservationService  : booking cancelled id=179 by=desk
+2026-12-10T15:24:19.681+03:00  INFO 15392 --- [nook] [-auto-1-exec-18] e.c.swe.nook.service.ReservationService  : booking cancelled id=180 by=desk
+2026-12-10T15:24:19.823+03:00  INFO 15392 --- [nook] [-auto-1-exec-10] e.c.swe.nook.service.ReservationService  : booking cancelled id=181 by=desk
+2026-12-10T15:24:19.962+03:00  INFO 15392 --- [nook] [-auto-1-exec-13] e.c.swe.nook.service.ReservationService  : booking cancelled id=182 by=desk
+2026-12-10T15:24:20.100+03:00  INFO 15392 --- [nook] [o-auto-1-exec-6] e.c.swe.nook.service.ReservationService  : booking cancelled id=183 by=desk
+2026-12-10T15:24:20.240+03:00  INFO 15392 --- [nook] [-auto-1-exec-16] e.c.swe.nook.service.ReservationService  : booking cancelled id=184 by=desk
+2026-12-10T15:24:20.376+03:00  INFO 15392 --- [nook] [o-auto-1-exec-3] e.c.swe.nook.service.ReservationService  : booking cancelled id=185 by=desk
+2026-12-10T15:24:20.497+03:00  INFO 15392 --- [nook] [-auto-1-exec-28] e.c.swe.nook.service.ReservationService  : booking cancelled id=186 by=desk
+2026-12-10T15:24:20.646+03:00  INFO 15392 --- [nook] [-auto-1-exec-43] e.c.swe.nook.service.ReservationService  : booking cancelled id=187 by=desk
+2026-12-10T15:24:20.778+03:00  INFO 15392 --- [nook] [-auto-1-exec-38] e.c.swe.nook.service.ReservationService  : booking cancelled id=188 by=desk
+2026-12-10T15:24:20.909+03:00  INFO 15392 --- [nook] [-auto-1-exec-24] e.c.swe.nook.service.ReservationService  : booking cancelled id=189 by=desk
+2026-12-10T15:24:21.040+03:00  INFO 15392 --- [nook] [-auto-1-exec-46] e.c.swe.nook.service.ReservationService  : booking cancelled id=190 by=desk
+2026-12-10T15:24:21.174+03:00  INFO 15392 --- [nook] [-auto-1-exec-48] e.c.swe.nook.service.ReservationService  : booking cancelled id=191 by=desk
+2026-12-10T15:24:21.304+03:00  INFO 15392 --- [nook] [o-auto-1-exec-9] e.c.swe.nook.service.ReservationService  : booking cancelled id=192 by=desk
+2026-12-10T15:24:21.440+03:00  INFO 15392 --- [nook] [-auto-1-exec-21] e.c.swe.nook.service.ReservationService  : booking cancelled id=193 by=desk
+2026-12-10T15:24:21.566+03:00  INFO 15392 --- [nook] [-auto-1-exec-45] e.c.swe.nook.service.ReservationService  : booking cancelled id=194 by=desk
+2026-12-10T15:24:21.698+03:00  INFO 15392 --- [nook] [-auto-1-exec-26] e.c.swe.nook.service.ReservationService  : booking cancelled id=195 by=desk
+2026-12-10T15:24:21.828+03:00  INFO 15392 --- [nook] [-auto-1-exec-11] e.c.swe.nook.service.ReservationService  : booking cancelled id=196 by=desk
+2026-12-10T15:24:21.962+03:00  INFO 15392 --- [nook] [-auto-1-exec-35] e.c.swe.nook.service.ReservationService  : booking cancelled id=197 by=desk
+2026-12-10T15:24:22.069+03:00  INFO 15392 --- [nook] [-auto-1-exec-34] e.c.swe.nook.service.ReservationService  : booking cancelled id=198 by=desk
+2026-12-10T15:24:22.165+03:00  INFO 15392 --- [nook] [-auto-1-exec-47] e.c.swe.nook.service.ReservationService  : booking cancelled id=199 by=desk
+2026-12-10T15:24:22.276+03:00  INFO 15392 --- [nook] [o-auto-1-exec-8] e.c.swe.nook.service.ReservationService  : booking cancelled id=200 by=desk
+2026-12-10T15:24:22.393+03:00  INFO 15392 --- [nook] [o-auto-1-exec-4] e.c.swe.nook.service.ReservationService  : booking cancelled id=201 by=desk
+2026-12-10T15:24:22.519+03:00  INFO 15392 --- [nook] [-auto-1-exec-44] e.c.swe.nook.service.ReservationService  : booking cancelled id=202 by=desk
+2026-12-10T15:24:22.649+03:00  INFO 15392 --- [nook] [-auto-1-exec-36] e.c.swe.nook.service.ReservationService  : booking cancelled id=203 by=desk
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 70.61 s -- in edu.cbu.swe.nook.acceptance.PerformanceNfrAcceptanceIT
+[INFO] Running edu.cbu.swe.nook.api.AdminApiIT
+2026-12-10T15:24:22.662+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.AdminApiIT]: AdminApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:22.678+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.AdminApiIT
+2026-12-10T15:24:22.678+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.AdminApiIT]: AdminApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:22.678+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:22.688+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.AdminApiIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-10T15:24:22.780+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.api.AdminApiIT          : Starting AdminApiIT using Java 21.0.10 with PID 15392 (started by Sessiz Müezzin in C:\Projeler\nook)
+2026-12-10T15:24:22.780+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.api.AdminApiIT          : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T15:24:23.301+03:00  INFO 15392 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T15:24:23.338+03:00  INFO 15392 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 4 JPA repository interfaces.
+2026-12-10T15:24:23.587+03:00  INFO 15392 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-10T15:24:23.587+03:00  INFO 15392 --- [nook] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:nook user=SA
+2026-12-10T15:24:23.587+03:00  INFO 15392 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-10T15:24:23.587+03:00  INFO 15392 --- [nook] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:nook (H2 2.4)
+2026-12-10T15:24:23.604+03:00  WARN 15392 --- [nook] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-12-10T15:24:23.616+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.007s)
+2026-12-10T15:24:23.620+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+2026-12-10T15:24:23.621+03:00  INFO 15392 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-10T15:24:23.648+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-10T15:24:23.695+03:00  INFO 15392 --- [nook] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T15:24:23.699+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:nook]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: nook/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-10T15:24:23.833+03:00  INFO 15392 --- [nook] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T15:24:23.845+03:00  INFO 15392 --- [nook] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T15:24:24.073+03:00  INFO 15392 --- [nook] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-10T15:24:24.155+03:00  INFO 15392 --- [nook] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-10T15:24:24.412+03:00  INFO 15392 --- [nook] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T15:24:24.413+03:00  INFO 15392 --- [nook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T15:24:24.419+03:00  INFO 15392 --- [nook] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T15:24:24.426+03:00  INFO 15392 --- [nook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 13 ms
+2026-12-10T15:24:24.486+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.api.AdminApiIT          : Started AdminApiIT in 1.77 seconds (process running for 97.243)
+2026-12-10T15:24:25.125+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=204 room=B-2 owner=ayse slot=2026-12-16T14:00..2026-12-16T15:00
+2026-12-10T15:24:25.393+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=205 room=B-3 owner=mert slot=2026-12-16T09:00..2026-12-16T10:00
+2026-12-10T15:24:25.506+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=206 room=B-3 owner=emre slot=2026-12-17T09:00..2026-12-17T10:00
+2026-12-10T15:24:25.638+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking cancelled id=204 by=ayse
+2026-12-10T15:24:25.943+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=207 room=A-1 owner=ayse slot=2026-12-16T10:00..2026-12-16T11:00
+2026-12-10T15:24:26.074+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room A-1 has 1 booking(s) or a block in this interval. Cancel them first.
+2026-12-10T15:24:26.218+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.service.AdminService    : room blocked id=2 room=A-1 by=desk slot=2026-12-16T08:00..2026-12-16T12:00
+2026-12-10T15:24:26.472+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.service.AdminService    : room block removed id=2 by=desk
+2026-12-10T15:24:26.602+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=208 room=A-1 owner=ayse slot=2026-12-16T09:00..2026-12-16T10:00
+2026-12-10T15:24:26.744+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.service.AdminService    : room blocked id=3 room=B-1 by=desk slot=2026-12-16T08:00..2026-12-16T22:00
+2026-12-10T15:24:26.871+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation OUTSIDE_OPENING_HOURS: Bookings must be between 08:00 and 22:00 on a single day.
+2026-12-10T15:24:27.013+03:00  INFO 15392 --- [nook] [           main] edu.cbu.swe.nook.service.AdminService    : room blocked id=4 room=A-1 by=desk slot=2026-12-16T08:00..2026-12-16T12:00
+2026-12-10T15:24:27.148+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room A-1 is not available in this interval.
+2026-12-10T15:24:27.277+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=209 room=A-1 owner=ayse slot=2026-12-16T12:00..2026-12-16T13:00
+2026-12-10T15:24:27.555+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation IN_THE_PAST: A block cannot start in the past.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.178 s -- in edu.cbu.swe.nook.api.AdminApiIT
+[INFO] Running edu.cbu.swe.nook.api.AvailabilityApiIT
+2026-12-10T15:24:27.842+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.AvailabilityApiIT]: AvailabilityApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:27.856+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.AvailabilityApiIT
+2026-12-10T15:24:27.858+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.AvailabilityApiIT]: AvailabilityApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:27.859+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:27.871+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.AvailabilityApiIT
+2026-12-10T15:24:28.359+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=210 room=A-1 owner=ayse slot=2026-12-16T10:00..2026-12-16T11:00
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.658 s -- in edu.cbu.swe.nook.api.AvailabilityApiIT
+[INFO] Running edu.cbu.swe.nook.api.ConcurrentBookingIT
+2026-12-10T15:24:28.501+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.ConcurrentBookingIT]: ConcurrentBookingIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:28.514+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.ConcurrentBookingIT
+2026-12-10T15:24:28.515+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.ConcurrentBookingIT]: ConcurrentBookingIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:28.516+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:28.527+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.ConcurrentBookingIT
+2026-12-10T15:24:28.569+03:00  INFO 15392 --- [nook] [pool-3-thread-7] e.c.swe.nook.service.ReservationService  : booking created id=211 room=A-1 owner=zeynep slot=2026-12-15T14:00..2026-12-15T16:00
+2026-12-10T15:24:28.628+03:00  INFO 15392 --- [nook] [pool-4-thread-2] e.c.swe.nook.service.ReservationService  : booking created id=212 room=A-1 owner=mert slot=2026-12-15T14:00..2026-12-15T16:00
+2026-12-10T15:24:28.682+03:00  INFO 15392 --- [nook] [pool-5-thread-4] e.c.swe.nook.service.ReservationService  : booking created id=213 room=A-1 owner=emre slot=2026-12-15T14:00..2026-12-15T16:00
+2026-12-10T15:24:28.736+03:00  INFO 15392 --- [nook] [pool-6-thread-7] e.c.swe.nook.service.ReservationService  : booking created id=214 room=A-1 owner=zeynep slot=2026-12-15T14:00..2026-12-15T16:00
+2026-12-10T15:24:28.785+03:00  INFO 15392 --- [nook] [pool-7-thread-1] e.c.swe.nook.service.ReservationService  : booking created id=215 room=A-1 owner=ayse slot=2026-12-15T14:00..2026-12-15T16:00
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.318 s -- in edu.cbu.swe.nook.api.ConcurrentBookingIT
+2026-12-10T15:24:28.841+03:00  INFO 15392 --- [nook] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-12-10T15:24:29.590+03:00  INFO 15392 --- [nook] [           main] .t.d.DockerMachineClientProviderStrategy : docker-machine executable was not found on PATH ([C:\Users\Sessiz Müezzin\bin, C:\Program Files\Git\mingw64\bin, C:\Program Files\Git\usr\local\bin, C:\Program Files\Git\usr\bin, C:\Program Files\Git\usr\bin, C:\Program Files\Git\mingw64\bin, C:\Program Files\Git\usr\bin, C:\Users\Sessiz Müezzin\bin, C:\WINDOWS\system32, C:\WINDOWS, C:\WINDOWS\System32\Wbem, C:\WINDOWS\System32\WindowsPowerShell\v1.0, C:\WINDOWS\System32\OpenSSH, C:\Program Files\nodejs, C:\Program Files\Tailscale, C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR, C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common, C:\Program Files\Git\cmd, C:\Program Files\dotnet, C:\WINDOWS\system32, C:\WINDOWS, C:\WINDOWS\System32\Wbem, C:\WINDOWS\System32\WindowsPowerShell\v1.0, C:\WINDOWS\System32\OpenSSH, C:\Program Files\nodejs, C:\Program Files\Tailscale, C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR, C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common, C:\Program Files\Git\cmd, C:\Program Files\dotnet, C:\Users\Sessiz Müezzin\AppData\Local\Programs\Python\Python312\Scripts, C:\Users\Sessiz Müezzin\AppData\Local\Programs\Python\Python312, C:\Users\Sessiz Müezzin\AppData\Local\Programs\Python\Launcher, C:\Users\Sessiz Müezzin\AppData\Local\Microsoft\WindowsApps, C:\Users\Sessiz Müezzin\AppData\Roaming\npm, C:\Program Files\Android\Android Studio\jbr\bin, C:\Users\Sessiz Müezzin\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.2-full_build\bin, C:\Users\Sessiz Müezzin\.dotnet\tools, C:\Users\Sessiz Müezzin\AppData\Local\Programs\Microsoft VS Code\bin, C:\Users\Sessiz Müezzin\.local\bin, C:\Users\Sessiz Müezzin\.dotnet\tools, C:\Users\Sessiz Müezzin\AppData\Local\Unity\bin, C:\Program Files\Git\usr\bin\vendor_perl, C:\Program Files\Git\usr\bin\core_perl])
+2026-12-10T15:24:29.591+03:00 ERROR 15392 --- [nook] [           main] o.t.d.DockerClientProviderStrategy       : Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+As no valid configuration was found, execution cannot continue.
+See https://java.testcontainers.org/on_failure.html for more details.
+[INFO] Running edu.cbu.swe.nook.api.PostgresPersistenceIT
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in edu.cbu.swe.nook.api.PostgresPersistenceIT
+[INFO] Running edu.cbu.swe.nook.api.QuotaApiIT
+2026-12-10T15:24:29.596+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.QuotaApiIT]: QuotaApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:29.608+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.QuotaApiIT
+2026-12-10T15:24:29.610+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.QuotaApiIT]: QuotaApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:29.611+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:29.623+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.QuotaApiIT
+2026-12-10T15:24:29.794+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=216 room=A-1 owner=ayse slot=2026-12-16T09:00..2026-12-16T12:00
+2026-12-10T15:24:29.926+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=217 room=B-2 owner=ayse slot=2026-12-16T14:00..2026-12-16T15:00
+2026-12-10T15:24:30.060+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation QUOTA_EXCEEDED: A student can hold at most 4.0 hours of bookings per day; 240 minutes are already booked.
+2026-12-10T15:24:30.212+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=218 room=A-1 owner=ayse slot=2026-12-16T09:00..2026-12-16T12:00
+2026-12-10T15:24:30.346+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=219 room=A-2 owner=ayse slot=2026-12-16T13:00..2026-12-16T14:00
+2026-12-10T15:24:30.475+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking cancelled id=218 by=ayse
+2026-12-10T15:24:30.604+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=220 room=A-3 owner=ayse slot=2026-12-16T15:00..2026-12-16T18:00
+2026-12-10T15:24:30.746+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=221 room=A-1 owner=ayse slot=2026-12-16T09:00..2026-12-16T12:00
+2026-12-10T15:24:30.878+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=222 room=A-2 owner=ayse slot=2026-12-16T12:00..2026-12-16T13:00
+2026-12-10T15:24:31.001+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=223 room=A-3 owner=mert slot=2026-12-16T09:00..2026-12-16T12:00
+2026-12-10T15:24:31.130+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=224 room=B-1 owner=desk slot=2026-12-16T08:00..2026-12-16T11:00
+2026-12-10T15:24:31.260+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=225 room=B-1 owner=desk slot=2026-12-16T11:00..2026-12-16T14:00
+2026-12-10T15:24:31.404+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=226 room=A-1 owner=ayse slot=2026-12-16T09:00..2026-12-16T12:00
+2026-12-10T15:24:31.537+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=227 room=A-1 owner=ayse slot=2026-12-16T13:00..2026-12-16T14:00
+2026-12-10T15:24:31.666+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=228 room=A-1 owner=ayse slot=2026-12-17T09:00..2026-12-17T12:00
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.077 s -- in edu.cbu.swe.nook.api.QuotaApiIT
+[INFO] Running edu.cbu.swe.nook.api.ReservationApiIT
+2026-12-10T15:24:31.678+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.ReservationApiIT]: ReservationApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:31.695+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.ReservationApiIT
+2026-12-10T15:24:31.697+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.ReservationApiIT]: ReservationApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:31.697+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:31.709+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.ReservationApiIT
+2026-12-10T15:24:31.853+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=229 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:31.991+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room B-2 is not available in this interval.
+2026-12-10T15:24:32.280+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation OUTSIDE_OPENING_HOURS: Bookings must be between 08:00 and 22:00 on a single day.
+2026-12-10T15:24:32.428+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=230 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:32.565+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=231 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:32.696+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=232 room=B-3 owner=mert slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:33.107+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=233 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:33.237+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=234 room=B-2 owner=mert slot=2026-12-15T15:00..2026-12-15T16:00
+2026-12-10T15:24:33.381+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=235 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:33.519+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=236 room=B-3 owner=mert slot=2026-12-15T14:00..2026-12-15T15:00
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.987 s -- in edu.cbu.swe.nook.api.ReservationApiIT
+[INFO] Running edu.cbu.swe.nook.api.ReservationLifecycleApiIT
+2026-12-10T15:24:33.664+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.ReservationLifecycleApiIT]: ReservationLifecycleApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:33.684+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.ReservationLifecycleApiIT
+2026-12-10T15:24:33.686+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.ReservationLifecycleApiIT]: ReservationLifecycleApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:33.686+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:33.696+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.ReservationLifecycleApiIT
+2026-12-10T15:24:33.832+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=237 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:33.961+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation NOT_ALLOWED: Only the owner or desk staff may change this booking.
+2026-12-10T15:24:34.234+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=238 room=A-1 owner=zeynep slot=2026-12-15T14:00..2026-12-15T16:00
+2026-12-10T15:24:34.364+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room A-1 is not available in this interval.
+2026-12-10T15:24:34.488+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking ended early id=238 by=zeynep
+2026-12-10T15:24:34.622+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=239 room=A-1 owner=emre slot=2026-12-15T15:30..2026-12-15T16:00
+2026-12-10T15:24:34.764+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=240 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:34.895+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking cancelled id=240 by=ayse
+2026-12-10T15:24:35.028+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=241 room=B-2 owner=mert slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:35.172+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=242 room=B-2 owner=ayse slot=2026-12-15T14:00..2026-12-15T15:00
+2026-12-10T15:24:35.301+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking cancelled id=242 by=desk
+2026-12-10T15:24:35.577+03:00  INFO 15392 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=243 room=A-1 owner=zeynep slot=2026-12-15T14:00..2026-12-15T16:00
+2026-12-10T15:24:35.698+03:00  INFO 15392 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ALREADY_STARTED: The booking has already started. Use 'end now' instead of cancelling.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.040 s -- in edu.cbu.swe.nook.api.ReservationLifecycleApiIT
+[INFO] Running edu.cbu.swe.nook.api.SecurityNfrIT
+2026-12-10T15:24:35.708+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.SecurityNfrIT]: SecurityNfrIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:35.724+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.SecurityNfrIT
+2026-12-10T15:24:35.726+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.SecurityNfrIT]: SecurityNfrIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:35.727+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:35.738+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.SecurityNfrIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.458 s -- in edu.cbu.swe.nook.api.SecurityNfrIT
+[INFO] Running edu.cbu.swe.nook.api.StaticPageIT
+2026-12-10T15:24:36.168+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.StaticPageIT]: StaticPageIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:36.185+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.StaticPageIT
+2026-12-10T15:24:36.185+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.StaticPageIT]: StaticPageIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:36.185+03:00  INFO 15392 --- [nook] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:24:36.198+03:00  INFO 15392 --- [nook] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.StaticPageIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in edu.cbu.swe.nook.api.StaticPageIT
+[INFO] Results:
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 1
+[INFO] Loading execution data file C:\Projeler\nook\target\jacoco-it.exec
+[INFO] Loading execution data file C:\Projeler\nook\target\jacoco.exec
+[INFO] Writing merged execution data to C:\Projeler\nook\target\jacoco-merged.exec
+[INFO] Loading execution data file C:\Projeler\nook\target\jacoco-merged.exec
+[INFO] Analyzed bundle 'nook' with 34 classes
+[INFO] Loading execution data file C:\Projeler\nook\target\jacoco-merged.exec
+[INFO] Analyzed bundle 'nook' with 34 classes
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:13 min
+[INFO] Finished at: 2026-12-10T15:24:37+03:00

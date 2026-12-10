@@ -14,6 +14,8 @@ import edu.cbu.swe.nook.persistence.RoomBlockRepository;
 import edu.cbu.swe.nook.persistence.RoomRepository;
 import edu.cbu.swe.nook.persistence.UserRepository;
 import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.EnumSet;
 import java.util.List;
@@ -57,6 +59,7 @@ public class ReservationService {
         LocalDateTime now = LocalDateTime.now(clock);
         policy.checkTimeRules(slot);
         policy.checkTiming(slot, now);
+        policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate()));
         if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()
                 || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
@@ -86,6 +89,13 @@ public class ReservationService {
     @Transactional(readOnly = true)
     public List<ReservationView> mine(String username) {
         return reservations.findByOwnerUsername(username).stream().map(ReservationView::of).toList();
+    }
+
+    private long minutesHeldOn(AppUser owner, LocalDate day) {
+        return reservations.findOwnedStartingBetween(owner.getId(), day.atStartOfDay(), day.plusDays(1).atStartOfDay(),
+                        HOLDING_STATUSES).stream()
+                .mapToLong(r -> Duration.between(r.getStartTime(), r.getEndTime()).toMinutes())
+                .sum();
     }
 
     private Reservation reservation(Long id) {

@@ -37,7 +37,15 @@ public class BookingPolicy {
      * @param minutesAlreadyHeld minutes of the owner's bookings that still hold a room on that day
      */
     public void checkDailyQuota(AppUser owner, TimeSlot requested, long minutesAlreadyHeld) {
-        // not implemented yet
+        if (owner.isStaff()) {
+            return;
+        }
+        long requestedMinutes = Duration.between(requested.start(), requested.end()).toMinutes();
+        if (minutesAlreadyHeld + requestedMinutes > rules.dailyQuotaMinutes()) {
+            throw new BookingRuleViolation(ViolationCode.QUOTA_EXCEEDED,
+                    "A student can hold at most " + rules.dailyQuotaMinutes() / 60.0 + " hours of bookings per day; "
+                            + minutesAlreadyHeld + " minutes are already booked.");
+        }
     }
 
     /**
