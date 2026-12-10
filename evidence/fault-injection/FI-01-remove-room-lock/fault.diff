@@ -1,0 +1,13 @@
+diff --git a/src/main/java/edu/cbu/swe/nook/service/ReservationService.java b/src/main/java/edu/cbu/swe/nook/service/ReservationService.java
+index be23bd6..e32c935 100644
+--- a/src/main/java/edu/cbu/swe/nook/service/ReservationService.java
++++ b/src/main/java/edu/cbu/swe/nook/service/ReservationService.java
+@@ -48,7 +48,7 @@ public class ReservationService {
+     @Transactional
+     public ReservationView book(String username, String roomCode, LocalDateTime start, LocalDateTime end) {
+         AppUser owner = user(username);
+-        Room room = rooms.findByCodeForUpdate(roomCode)
++        Room room = rooms.findByCode(roomCode)
+                 .orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
+         TimeSlot slot = new TimeSlot(start, end);
+         LocalDateTime now = LocalDateTime.now(clock);
