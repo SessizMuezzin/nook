@@ -21,6 +21,16 @@ public class BookingPolicy {
     }
 
     /**
+     * Rules for a maintenance block: a valid interval inside opening hours on the grid.
+     * Unlike bookings, blocks have no maximum duration (a room can be closed all day).
+     */
+    public void checkBlockRules(TimeSlot requested) {
+        requireValidInterval(requested);
+        requireInsideOpeningHours(requested);
+        requireOnGrid(requested);
+    }
+
+    /**
      * Checks when the request is made relative to the booking: not in the past and not too far ahead.
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */

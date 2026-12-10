@@ -10,6 +10,7 @@ import edu.cbu.swe.nook.domain.Room;
 import edu.cbu.swe.nook.domain.TimeSlot;
 import edu.cbu.swe.nook.domain.ViolationCode;
 import edu.cbu.swe.nook.persistence.ReservationRepository;
+import edu.cbu.swe.nook.persistence.RoomBlockRepository;
 import edu.cbu.swe.nook.persistence.RoomRepository;
 import edu.cbu.swe.nook.persistence.UserRepository;
 import java.time.Clock;
@@ -28,19 +29,21 @@ public class ReservationService {
     private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
 
     /** Statuses that keep a room interval occupied. */
-    static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE);
+    public static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE);
 
     private final RoomRepository rooms;
     private final UserRepository users;
     private final ReservationRepository reservations;
+    private final RoomBlockRepository blocks;
     private final BookingPolicy policy;
     private final Clock clock;
 
     public ReservationService(RoomRepository rooms, UserRepository users, ReservationRepository reservations,
-                              BookingPolicy policy, Clock clock) {
+                              RoomBlockRepository blocks, BookingPolicy policy, Clock clock) {
         this.rooms = rooms;
         this.users = users;
         this.reservations = reservations;
+        this.blocks = blocks;
         this.policy = policy;
         this.clock = clock;
     }
@@ -54,7 +57,8 @@ public class ReservationService {
         LocalDateTime now = LocalDateTime.now(clock);
         policy.checkTimeRules(slot);
         policy.checkTiming(slot, now);
-        if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()) {
+        if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()
+                || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
                     "Room " + roomCode + " is not available in this interval.");
         }
