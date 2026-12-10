@@ -67,6 +67,11 @@ public class ReservationService {
         policy.checkCapacity(room, groupSize);
         policy.checkTiming(slot, now);
         policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate()));
+        if (!owner.isStaff()
+                && !reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).isEmpty()) {
+            throw new BookingRuleViolation(ViolationCode.OVERLAPS_OWN_BOOKING,
+                    "You already have a booking that overlaps this interval.");
+        }
         if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()
                 || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
