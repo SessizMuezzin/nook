@@ -8,6 +8,7 @@ import java.security.Principal;
 import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,6 +28,16 @@ public class ReservationController {
     public ResponseEntity<ReservationView> book(@Valid @RequestBody BookingRequest request, Principal principal) {
         ReservationView created = service.book(principal.getName(), request.roomCode(), request.start(), request.end());
         return ResponseEntity.created(URI.create("/api/reservations/" + created.id())).body(created);
+    }
+
+    @PostMapping("/{id}/cancel")
+    public ReservationView cancel(@PathVariable Long id, Principal principal) {
+        return service.cancel(principal.getName(), id);
+    }
+
+    @PostMapping("/{id}/end-now")
+    public ReservationView endNow(@PathVariable Long id, Principal principal) {
+        return service.endNow(principal.getName(), id);
     }
 
     @GetMapping("/mine")
