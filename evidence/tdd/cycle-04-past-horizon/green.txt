@@ -1,0 +1,36 @@
+# TDD evidence: cycle-04-past-horizon / green
+# test class : BookingPolicy*Test
+# branch     : NOOK-4-past-and-horizon
+# parent     : 332b87f
+# run at     : 2026-12-10T11:56:11Z
+# command    : ./mvnw -B test -Dtest=BookingPolicy*Test
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target\classes
+[INFO] skip non existing resourceDirectory C:\Projeler\nook\src\test\resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyDurationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in edu.cbu.swe.nook.domain.BookingPolicyDurationTest
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyOpeningHoursTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.cbu.swe.nook.domain.BookingPolicyOpeningHoursTest
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyTimingTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cbu.swe.nook.domain.BookingPolicyTimingTest
+[INFO] Results:
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  7.448 s
+[INFO] Finished at: 2026-12-10T14:56:21+03:00
+# exit status: 0

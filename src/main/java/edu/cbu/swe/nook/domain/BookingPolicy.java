@@ -25,7 +25,13 @@ public class BookingPolicy {
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
     public void checkTiming(TimeSlot requested, LocalDateTime now) {
-        // not implemented yet
+        if (requested.start().isBefore(now)) {
+            throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A booking cannot start in the past.");
+        }
+        if (requested.start().toLocalDate().isAfter(now.toLocalDate().plusDays(rules.horizonDays()))) {
+            throw new BookingRuleViolation(ViolationCode.BEYOND_BOOKING_HORIZON,
+                    "Bookings can be made at most " + rules.horizonDays() + " days ahead.");
+        }
     }
 
     private void requireValidInterval(TimeSlot requested) {
