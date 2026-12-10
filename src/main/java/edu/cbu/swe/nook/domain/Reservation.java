@@ -192,6 +192,11 @@ public class Reservation {
                 || (status == ReservationStatus.PENDING_APPROVAL && !now.isAfter(startTime));
     }
 
+    /** CR-01 / SR-16: minutes that count towards the owner's daily quota (ended-early bookings: the used part). */
+    public boolean countsTowardsQuotaAt(LocalDateTime now) {
+        return holdsRoomAt(now) || status == ReservationStatus.ENDED_EARLY;
+    }
+
     public boolean holdsRoom() {
         return status == ReservationStatus.ACTIVE || status == ReservationStatus.PENDING_APPROVAL;
     }

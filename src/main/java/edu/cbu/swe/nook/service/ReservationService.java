@@ -33,6 +33,10 @@ public class ReservationService {
     /** Statuses that keep a room interval occupied. */
     public static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE, ReservationStatus.PENDING_APPROVAL);
 
+    /** Statuses whose (possibly shortened) interval counts towards the daily quota. */
+    private static final Set<ReservationStatus> QUOTA_STATUSES =
+            EnumSet.of(ReservationStatus.ACTIVE, ReservationStatus.PENDING_APPROVAL, ReservationStatus.ENDED_EARLY);
+
     private final RoomRepository rooms;
     private final UserRepository users;
     private final ReservationRepository reservations;
@@ -133,8 +137,8 @@ public class ReservationService {
 
     private long minutesHeldOn(AppUser owner, LocalDate day, LocalDateTime now) {
         return reservations.findOwnedStartingBetween(owner.getId(), day.atStartOfDay(), day.plusDays(1).atStartOfDay(),
-                        HOLDING_STATUSES).stream()
-                .filter(r -> r.holdsRoomAt(now))
+                        QUOTA_STATUSES).stream()
+                .filter(r -> r.countsTowardsQuotaAt(now))
                 .mapToLong(r -> Duration.between(r.getStartTime(), r.getEndTime()).toMinutes())
                 .sum();
     }
