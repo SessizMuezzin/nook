@@ -67,16 +67,14 @@ public class ReservationService {
         policy.checkCapacity(room, groupSize);
         policy.checkTiming(slot, now);
         policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate()));
-        if (!owner.isStaff()
-                && !reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).isEmpty()) {
-            throw new BookingRuleViolation(ViolationCode.OVERLAPS_OWN_BOOKING,
-                    "You already have a booking that overlaps this interval.");
-        }
         if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()
                 || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
                     "Room " + roomCode + " is not available in this interval.");
         }
+        // After the room check on purpose: if the room itself is taken, "not available" is the useful answer.
+        policy.checkNoOwnOverlap(owner,
+                !reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).isEmpty());
         Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
         log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
         return ReservationView.of(saved);

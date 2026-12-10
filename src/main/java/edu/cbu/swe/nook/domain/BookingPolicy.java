@@ -69,6 +69,18 @@ public class BookingPolicy {
     }
 
     /**
+     * NOOK-20 / SR-24: a student cannot be in two rooms at once. Staff are exempt (they book for events).
+     *
+     * @param ownerHasOverlappingBooking whether the owner already holds a booking overlapping the request
+     */
+    public void checkNoOwnOverlap(AppUser owner, boolean ownerHasOverlappingBooking) {
+        if (ownerHasOverlappingBooking && !owner.isStaff()) {
+            throw new BookingRuleViolation(ViolationCode.OVERLAPS_OWN_BOOKING,
+                    "You already have a booking that overlaps this interval.");
+        }
+    }
+
+    /**
      * Checks when the request is made relative to the booking: not in the past and not too far ahead.
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
