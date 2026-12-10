@@ -1,0 +1,58 @@
+package edu.cbu.swe.nook.domain;
+
+import java.time.Duration;
+import java.time.LocalDateTime;
+
+/** Pure business rules for a new booking request. No framework code, so it is unit-testable. */
+public class BookingPolicy {
+
+    private final BookingRules rules;
+
+    public BookingPolicy(BookingRules rules) {
+        this.rules = rules;
+    }
+
+    /** Checks the time rules of a requested interval. Throws {@link BookingRuleViolation} on the first broken rule. */
+    public void checkTimeRules(TimeSlot requested) {
+        requireValidInterval(requested);
+        requireInsideOpeningHours(requested);
+        requireOnGrid(requested);
+        requireAllowedDuration(requested);
+    }
+
+    private void requireValidInterval(TimeSlot requested) {
+        if (!requested.start().isBefore(requested.end())) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_INTERVAL, "The end time must be after the start time.");
+        }
+    }
+
+    private void requireInsideOpeningHours(TimeSlot requested) {
+        boolean sameDay = requested.start().toLocalDate().equals(requested.end().toLocalDate());
+        if (!sameDay
+                || requested.start().toLocalTime().isBefore(rules.opening())
+                || requested.end().toLocalTime().isAfter(rules.closing())) {
+            throw new BookingRuleViolation(ViolationCode.OUTSIDE_OPENING_HOURS,
+                    "Bookings must be between " + rules.opening() + " and " + rules.closing() + " on a single day.");
+        }
+    }
+
+    private void requireOnGrid(TimeSlot requested) {
+        if (!isOnGrid(requested.start()) || !isOnGrid(requested.end())) {
+            throw new BookingRuleViolation(ViolationCode.NOT_ON_GRID,
+                    "Start and end must be on a " + rules.stepMinutes() + "-minute step.");
+        }
+    }
+
+    private void requireAllowedDuration(TimeSlot requested) {
+        long minutes = Duration.between(requested.start(), requested.end()).toMinutes();
+        if (minutes < rules.minMinutes() || minutes > rules.maxMinutes()) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_DURATION,
+                    "A booking must last between " + rules.minMinutes() + " and " + rules.maxMinutes() + " minutes.");
+        }
+    }
+
+    private boolean isOnGrid(LocalDateTime time) {
+        int minuteOfDay = time.getHour() * 60 + time.getMinute();
+        return minuteOfDay % rules.stepMinutes() == 0 && time.getSecond() == 0 && time.getNano() == 0;
+    }
+}
