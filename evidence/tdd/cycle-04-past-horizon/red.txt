@@ -1,0 +1,68 @@
+# TDD evidence: cycle-04-past-horizon / red
+# test class : BookingPolicyTimingTest
+# branch     : NOOK-4-past-and-horizon
+# parent     : 7e50fe3
+# run at     : 2026-12-10T11:55:53Z
+# command    : ./mvnw -B test -Dtest=BookingPolicyTimingTest
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target\classes
+[INFO] skip non existing resourceDirectory C:\Projeler\nook\src\test\resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyTimingTest
+[ERROR] Tests run: 6, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.101 s <<< FAILURE! -- in edu.cbu.swe.nook.domain.BookingPolicyTimingTest
+[ERROR] edu.cbu.swe.nook.domain.BookingPolicyTimingTest.bookingOnAnEarlierDayIsRejected -- Time elapsed: 0.012 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.BookingPolicyTimingTest.bookingOnAnEarlierDayIsRejected(BookingPolicyTimingTest.java:45)
+
+[ERROR] edu.cbu.swe.nook.domain.BookingPolicyTimingTest.bookingOneDayBeyondTheHorizonIsRejected -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.BookingPolicyTimingTest.bookingOneDayBeyondTheHorizonIsRejected(BookingPolicyTimingTest.java:59)
+
+[ERROR] edu.cbu.swe.nook.domain.BookingPolicyTimingTest.bookingThatAlreadyStartedIsRejected -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.BookingPolicyTimingTest.bookingThatAlreadyStartedIsRejected(BookingPolicyTimingTest.java:38)
+
+[INFO] Results:
+[ERROR] Failures: 
+[ERROR]   BookingPolicyTimingTest.bookingOnAnEarlierDayIsRejected:45 
+Expecting code to raise a throwable.
+[ERROR]   BookingPolicyTimingTest.bookingOneDayBeyondTheHorizonIsRejected:59 
+Expecting code to raise a throwable.
+[ERROR]   BookingPolicyTimingTest.bookingThatAlreadyStartedIsRejected:38 
+Expecting code to raise a throwable.
+[ERROR] Tests run: 6, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  7.365 s
+[INFO] Finished at: 2026-12-10T14:56:03+03:00
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project nook: There are test failures.
+[ERROR] 
+[ERROR] See C:\Projeler\nook\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+# exit status: 1
