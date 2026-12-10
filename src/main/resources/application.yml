@@ -13,6 +13,9 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration,classpath:db/seed
+    # Rollback support: an older release may start against a schema migrated by a newer one,
+    # because migrations are expand-only (ADR-005). Unknown newer versions are therefore not an error.
+    ignore-migration-patterns: "*:future"
 
 server:
   error:
@@ -31,6 +34,14 @@ management:
   info:
     build:
       enabled: true
+    env:
+      enabled: true
+
+# Shown by /actuator/info so a running environment can be traced to its source revision.
+info:
+  app:
+    revision: ${NOOK_REVISION:local}
+    version: ${NOOK_VERSION:dev}
 
 nook:
   # The library works in local time; all booking times are interpreted in this zone.
