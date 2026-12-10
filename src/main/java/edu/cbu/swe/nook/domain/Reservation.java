@@ -104,6 +104,9 @@ public class Reservation {
             throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED,
                     "The booking has already started. Use 'end now' instead of cancelling.");
         }
+        if (!isOwnedBy(actor)) {
+            closedReason = requireReason(reason);
+        }
         close(ReservationStatus.CANCELLED, actor, now);
     }
 
@@ -123,6 +126,15 @@ public class Reservation {
 
     public boolean isOwnedBy(AppUser user) {
         return owner.getUsername().equals(user.getUsername());
+    }
+
+    private static String requireReason(String reason) {
+        String trimmed = reason == null ? "" : reason.strip();
+        if (trimmed.isEmpty() || trimmed.length() > 200) {
+            throw new BookingRuleViolation(ViolationCode.REASON_REQUIRED,
+                    "Give a reason (1-200 characters) when cancelling someone else's booking.");
+        }
+        return trimmed;
     }
 
     private void requireStatus(ReservationStatus expected, String message) {

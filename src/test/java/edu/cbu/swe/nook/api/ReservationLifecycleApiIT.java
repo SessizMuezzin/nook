@@ -36,7 +36,17 @@ class ReservationLifecycleApiIT extends IntegrationTestBase {
     @Test
     void deskStaffCancelsOnSomeonesBehalf() throws Exception {
         long id = api.bookId("ayse", "B-2", "2026-12-15T14:00", "2026-12-15T15:00");
-        api.cancel("desk", id).andExpect(status().isOk()).andExpect(jsonPath("$.closedBy").value("desk"));
+        api.cancel("desk", id, "Room flooded").andExpect(status().isOk())
+                .andExpect(jsonPath("$.closedBy").value("desk"))
+                .andExpect(jsonPath("$.closedReason").value("Room flooded"));
+    }
+
+    @Test
+    void deskStaffWithoutReasonGets422AndTheBookingStaysActive() throws Exception {
+        long id = api.bookId("ayse", "B-2", "2026-12-15T14:00", "2026-12-15T15:00");
+        api.cancel("desk", id).andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("REASON_REQUIRED"));
+        api.get("ayse", "/api/reservations/mine").andExpect(jsonPath("$[0].status").value("ACTIVE"));
     }
 
     @Test

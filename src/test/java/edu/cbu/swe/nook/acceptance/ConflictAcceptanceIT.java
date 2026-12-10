@@ -28,9 +28,9 @@ class ConflictAcceptanceIT extends AcceptanceTestBase {
             mert = as("mert").body(json("B-2", day, "15:00", "16:00")).post("/api/reservations")
                     .then().statusCode(201).extract().path("id");
         } finally {
-            as("desk").post("/api/reservations/{id}/cancel", ayse);
+            as("desk").body("{\"reason\":\"test clean-up\"}").post("/api/reservations/{id}/cancel", ayse);
             if (mert != null) {
-                as("desk").post("/api/reservations/{id}/cancel", mert);
+                as("desk").body("{\"reason\":\"test clean-up\"}").post("/api/reservations/{id}/cancel", mert);
             }
         }
     }
