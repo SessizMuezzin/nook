@@ -21,5 +21,18 @@ public class BookingPolicy {
             throw new BookingRuleViolation(ViolationCode.OUTSIDE_OPENING_HOURS,
                     "Bookings must be between " + rules.opening() + " and " + rules.closing() + " on a single day.");
         }
+        int startMinute = requested.start().getHour() * 60 + requested.start().getMinute();
+        int endMinute = requested.end().getHour() * 60 + requested.end().getMinute();
+        if (startMinute % rules.stepMinutes() != 0 || endMinute % rules.stepMinutes() != 0
+                || requested.start().getSecond() != 0 || requested.end().getSecond() != 0
+                || requested.start().getNano() != 0 || requested.end().getNano() != 0) {
+            throw new BookingRuleViolation(ViolationCode.NOT_ON_GRID,
+                    "Start and end must be on a " + rules.stepMinutes() + "-minute step.");
+        }
+        long minutes = java.time.Duration.between(requested.start(), requested.end()).toMinutes();
+        if (minutes < rules.minMinutes() || minutes > rules.maxMinutes()) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_DURATION,
+                    "A booking must last between " + rules.minMinutes() + " and " + rules.maxMinutes() + " minutes.");
+        }
     }
 }
