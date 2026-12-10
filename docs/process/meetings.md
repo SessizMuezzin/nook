@@ -8,12 +8,15 @@
 
 ## Weeks 1–2
 
-**Meeting screenshot:** `[ PASTE SCREENSHOT – weeks 1–2 ]` → file: `docs/meetings/weeks-1-2.png`
+**Meeting screenshots** (two screenshots of the **same** meeting):
+
+![Meeting 10 Dec 2026 – participants](../meetings/weeks-1-2-meeting-2026-12-10-a.jpeg)
+![Meeting 10 Dec 2026 – participant list](../meetings/weeks-1-2-meeting-2026-12-10-b.png)
 
 | Field | Fill in |
 |---|---|
-| Date(s) | |
-| Participants | |
+| Date(s) | 10 Dec 2026, 20:25 (online, Google Meet) |
+| Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting / client session (role-play) / flow review |
 | What we looked at | board, open PRs, client questions Q-01…Q-04 |
 | Decisions | |
