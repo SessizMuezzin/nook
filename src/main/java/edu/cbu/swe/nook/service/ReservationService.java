@@ -63,9 +63,29 @@ public class ReservationService {
         return ReservationView.of(saved);
     }
 
+    @Transactional
+    public ReservationView cancel(String username, Long reservationId) {
+        Reservation reservation = reservation(reservationId);
+        reservation.cancel(user(username), LocalDateTime.now(clock));
+        log.info("booking cancelled id={} by={}", reservationId, username);
+        return ReservationView.of(reservation);
+    }
+
+    @Transactional
+    public ReservationView endNow(String username, Long reservationId) {
+        Reservation reservation = reservation(reservationId);
+        reservation.endNow(user(username), LocalDateTime.now(clock));
+        log.info("booking ended early id={} by={}", reservationId, username);
+        return ReservationView.of(reservation);
+    }
+
     @Transactional(readOnly = true)
     public List<ReservationView> mine(String username) {
         return reservations.findByOwnerUsername(username).stream().map(ReservationView::of).toList();
+    }
+
+    private Reservation reservation(Long id) {
+        return reservations.findById(id).orElseThrow(() -> new NotFoundException("Unknown reservation " + id));
     }
 
     private AppUser user(String username) {
