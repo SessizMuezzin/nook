@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: nook
+  # Zero-setup default: in-memory H2 in PostgreSQL mode.
+  # Docker / test environment overrides these with SPRING_DATASOURCE_* variables (see docker-compose.yml).
+  datasource:
+    url: jdbc:h2:mem:nook;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+
+server:
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  info:
+    build:
+      enabled: true
+
+nook:
+  # The library works in local time; all booking times are interpreted in this zone.
+  zone: Europe/Istanbul
+
+logging:
+  level:
+    edu.cbu.swe.nook: INFO
