@@ -1,0 +1,74 @@
+package edu.cbu.swe.nook.service;
+
+import edu.cbu.swe.nook.domain.AppUser;
+import edu.cbu.swe.nook.domain.BookingPolicy;
+import edu.cbu.swe.nook.domain.BookingRuleViolation;
+import edu.cbu.swe.nook.domain.NotFoundException;
+import edu.cbu.swe.nook.domain.Reservation;
+import edu.cbu.swe.nook.domain.ReservationStatus;
+import edu.cbu.swe.nook.domain.Room;
+import edu.cbu.swe.nook.domain.TimeSlot;
+import edu.cbu.swe.nook.domain.ViolationCode;
+import edu.cbu.swe.nook.persistence.ReservationRepository;
+import edu.cbu.swe.nook.persistence.RoomRepository;
+import edu.cbu.swe.nook.persistence.UserRepository;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class ReservationService {
+
+    private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
+
+    /** Statuses that keep a room interval occupied. */
+    static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE);
+
+    private final RoomRepository rooms;
+    private final UserRepository users;
+    private final ReservationRepository reservations;
+    private final BookingPolicy policy;
+    private final Clock clock;
+
+    public ReservationService(RoomRepository rooms, UserRepository users, ReservationRepository reservations,
+                              BookingPolicy policy, Clock clock) {
+        this.rooms = rooms;
+        this.users = users;
+        this.reservations = reservations;
+        this.policy = policy;
+        this.clock = clock;
+    }
+
+    @Transactional
+    public ReservationView book(String username, String roomCode, LocalDateTime start, LocalDateTime end) {
+        AppUser owner = user(username);
+        Room room = rooms.findByCodeForUpdate(roomCode)
+                .orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
+        TimeSlot slot = new TimeSlot(start, end);
+        LocalDateTime now = LocalDateTime.now(clock);
+        policy.checkTimeRules(slot);
+        policy.checkTiming(slot, now);
+        if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()) {
+            throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
+                    "Room " + roomCode + " is not available in this interval.");
+        }
+        Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
+        log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
+        return ReservationView.of(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ReservationView> mine(String username) {
+        return reservations.findByOwnerUsername(username).stream().map(ReservationView::of).toList();
+    }
+
+    private AppUser user(String username) {
+        return users.findByUsername(username).orElseThrow(() -> new NotFoundException("Unknown user " + username));
+    }
+}
