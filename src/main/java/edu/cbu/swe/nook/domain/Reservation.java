@@ -188,7 +188,8 @@ public class Reservation {
      * that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
      */
     public boolean holdsRoomAt(LocalDateTime now) {
-        return holdsRoom();
+        return status == ReservationStatus.ACTIVE
+                || (status == ReservationStatus.PENDING_APPROVAL && !now.isAfter(startTime));
     }
 
     public boolean holdsRoom() {
