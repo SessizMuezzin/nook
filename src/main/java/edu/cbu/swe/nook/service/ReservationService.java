@@ -61,7 +61,8 @@ public class ReservationService {
 
     @Transactional
     public ReservationView book(String username, String roomCode, LocalDateTime start, LocalDateTime end, int groupSize) {
-        AppUser owner = user(username);
+        AppUser owner = users.findByUsernameForUpdate(username)
+                .orElseThrow(() -> new NotFoundException("Unknown user " + username));
         Room room = rooms.findByCodeForUpdate(roomCode)
                 .orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
         TimeSlot slot = new TimeSlot(start, end);
