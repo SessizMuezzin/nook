@@ -74,7 +74,17 @@ public class Reservation {
      * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
      */
     public void cancel(AppUser actor, LocalDateTime now) {
-        status = ReservationStatus.CANCELLED; // rules not implemented yet
+        if (status != ReservationStatus.ACTIVE) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_STATE, "Only an active booking can be cancelled.");
+        }
+        if (!actor.isStaff() && !owner.getUsername().equals(actor.getUsername())) {
+            throw new BookingRuleViolation(ViolationCode.NOT_ALLOWED, "Only the owner or desk staff may cancel this booking.");
+        }
+        if (now.isAfter(startTime)) {
+            throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED,
+                    "The booking has already started. Use 'end now' instead of cancelling.");
+        }
+        status = ReservationStatus.CANCELLED;
         closedAt = now;
         closedBy = actor.getUsername();
     }
