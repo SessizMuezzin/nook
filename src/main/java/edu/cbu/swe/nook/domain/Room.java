@@ -66,6 +66,11 @@ public class Room {
         active = false;
     }
 
+    /** Opens a closed room again. */
+    public void activate() {
+        active = true;
+    }
+
     public boolean isActive() {
         return active;
     }

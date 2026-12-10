@@ -50,6 +50,9 @@ public class BookingPolicy {
 
     /** NOOK-19 / SR-23 (DEF-04): a closed (inactive) room cannot be booked. */
     public void checkRoomOpen(Room room) {
+        if (!room.isActive()) {
+            throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE, "Room " + room.getCode() + " is closed.");
+        }
     }
 
     /**
