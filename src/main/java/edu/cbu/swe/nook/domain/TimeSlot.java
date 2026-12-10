@@ -15,6 +15,6 @@ public record TimeSlot(LocalDateTime start, LocalDateTime end) {
 
     /** True when the two intervals share at least one instant. Touching intervals do not overlap. */
     public boolean overlaps(TimeSlot other) {
-        return false; // not implemented yet
+        return start.isBefore(other.end) && other.start.isBefore(end);
     }
 }
