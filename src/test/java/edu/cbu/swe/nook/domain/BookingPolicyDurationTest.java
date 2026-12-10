@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDateTime;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -51,5 +52,17 @@ class BookingPolicyDurationTest {
         assertThatThrownBy(() -> policy.checkTimeRules(slot(from, to)))
                 .isInstanceOf(BookingRuleViolation.class)
                 .extracting("code").isEqualTo(ViolationCode.NOT_ON_GRID);
+    }
+
+    @Test
+    void minimumDurationIsCheckedEvenWhenTheGridIsFiner() {
+        // NOOK-21 (review finding): with the default 30-min grid a 15-min booking already fails NOT_ON_GRID,
+        // so the minimum-duration check itself was never exercised. A 15-min grid isolates it.
+        BookingPolicy fineGrid = new BookingPolicy(new BookingRules(
+                java.time.LocalTime.of(8, 0), java.time.LocalTime.of(22, 0), 30, 180, 15, 14, 240));
+        assertThatThrownBy(() -> fineGrid.checkTimeRules(new TimeSlot(
+                LocalDateTime.parse("2026-12-15T10:00"), LocalDateTime.parse("2026-12-15T10:15"))))
+                .isInstanceOf(BookingRuleViolation.class)
+                .extracting("code").isEqualTo(ViolationCode.INVALID_DURATION);
     }
 }
