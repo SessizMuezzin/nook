@@ -31,6 +31,16 @@ public class BookingPolicy {
     }
 
     /**
+     * CR-01: a student may hold at most {@code dailyQuotaMinutes} of bookings on one calendar day,
+     * across all rooms. Staff are not limited (they book on behalf of others and for events).
+     *
+     * @param minutesAlreadyHeld minutes of the owner's bookings that still hold a room on that day
+     */
+    public void checkDailyQuota(AppUser owner, TimeSlot requested, long minutesAlreadyHeld) {
+        // not implemented yet
+    }
+
+    /**
      * Checks when the request is made relative to the booking: not in the past and not too far ahead.
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */

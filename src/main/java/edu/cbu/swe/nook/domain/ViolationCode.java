@@ -8,6 +8,7 @@ public enum ViolationCode {
     NOT_ON_GRID,
     IN_THE_PAST,
     BEYOND_BOOKING_HORIZON,
+    QUOTA_EXCEEDED,
     ROOM_NOT_AVAILABLE,
     NOT_ALLOWED,
     ALREADY_STARTED,

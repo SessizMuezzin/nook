@@ -13,9 +13,10 @@ public record RulesProperties(
         @DefaultValue("30") int minMinutes,
         @DefaultValue("180") int maxMinutes,
         @DefaultValue("30") int stepMinutes,
-        @DefaultValue("14") int horizonDays) {
+        @DefaultValue("14") int horizonDays,
+        @DefaultValue("240") int dailyQuotaMinutes) {
 
     public BookingRules toRules() {
-        return new BookingRules(opening, closing, minMinutes, maxMinutes, stepMinutes, horizonDays);
+        return new BookingRules(opening, closing, minMinutes, maxMinutes, stepMinutes, horizonDays, dailyQuotaMinutes);
     }
 }
