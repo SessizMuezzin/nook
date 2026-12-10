@@ -94,7 +94,19 @@ public class Reservation {
      * Allowed for the owner or staff while start &lt; now &lt; end.
      */
     public void endNow(AppUser actor, LocalDateTime now) {
-        // not implemented yet
+        if (status != ReservationStatus.ACTIVE) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_STATE, "Only an active booking can be ended.");
+        }
+        if (!actor.isStaff() && !owner.getUsername().equals(actor.getUsername())) {
+            throw new BookingRuleViolation(ViolationCode.NOT_ALLOWED, "Only the owner or desk staff may end this booking.");
+        }
+        if (!now.isAfter(startTime) || !now.isBefore(endTime)) {
+            throw new BookingRuleViolation(ViolationCode.NOT_IN_PROGRESS, "Only a booking in progress can be ended now.");
+        }
+        endTime = now;
+        status = ReservationStatus.ENDED_EARLY;
+        closedAt = now;
+        closedBy = actor.getUsername();
     }
 
     public TimeSlot slot() {
