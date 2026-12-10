@@ -17,6 +17,7 @@ they are deliberate faults, not defects that happened.
 | DEF-10 | Defect (security) | Block reasons and names were inserted into the page as HTML (script injection in the desk view) | Code review | NFR-03 | `innerHTML` with unescaped server text | Security | High | `esc()` for all server text – `3c31714` | `ui_walkthrough_desk.py`: `<img onerror>` shown as text, script not run |
 | DEF-11 | Defect (in a test) | `PostgresPersistenceIT` could not detect a race: requests ran one after another | Code review | NFR-02 | `join` inside the same stream as `supplyAsync` | Test logic | Medium | Latch + futures collected first – `3c31714` | runs in CI (Docker) |
 | DEF-12 | Defect (in CI) | Deploy step claimed "automatic rollback" although a fresh runner has no previous release | Code review | NFR-04 | Misleading step; rollback only exercised by the drill | Process/CI | Low | Step renamed, comment points to rollback-drill – `3c31714` | – |
+| DEF-13 | Defect (in CI) | First CI runs on GitHub failed in 1 s: `./mvnw: Permission denied` (exit 126), no test ran | First pipeline run (10 Dec 2026) | NFR-04, whole pipeline | Repository created on Windows; git stored `mvnw` and `tools/*.sh` as 100644 | Process/CI | High | Executable bit set: `mvnw` on NOOK-27 (PR #22), scripts on NOOK-12 | CI run 48624870857 on NOOK-27: success |
 | FI-01 | Exercise | Removed the room row lock | Controlled fault injection | SR-09 | – | Concurrency | – | Discarded worktree | ConcurrentBookingIT failed 5/5 with the fault (3–8 double bookings), passes 5/5 restored – `evidence/fault-injection/FI-01-remove-room-lock/` |
 | FI-02 | Exercise | Quota `>` changed to `>=` | Controlled fault injection | SR-16 | – | Boundary | – | Discarded worktree | Exact-boundary test failed; restored 32/32 – `evidence/fault-injection/FI-02-quota-boundary/` |
 
@@ -33,5 +34,15 @@ they are deliberate faults, not defects that happened.
 | L-07 | DEF-06: an API change broke the page while all tests were green | Review checklist: "does the page call this endpoint? then run the UI walkthrough" | `review-guide.md` |
 
 ## Pipeline failures
-To be filled from GitHub Actions once the repository is pushed: run ID, cause, fix commit. If no genuine
-failure occurs, a controlled failure exercise must be labelled as such (course §8).
+Genuine failures from GitHub Actions (repository pushed 10 Dec 2026).
+
+| Run | Ref | Result | Cause | Fix |
+|---|---|---|---|---|
+| [48624003686](https://github.com/SessizMuezzin/nook/actions/runs/48624003686) | main | failure | DEF-13 `./mvnw: Permission denied` | PR #22 |
+| [48624397040](https://github.com/SessizMuezzin/nook/actions/runs/48624397040) | v0.1.0 | failure | DEF-13 | tags are not moved; release runs repeat after the fix is merged |
+| [48624402816](https://github.com/SessizMuezzin/nook/actions/runs/48624402816) | v0.2.0 | failure | DEF-13 | as above |
+| [48624408245](https://github.com/SessizMuezzin/nook/actions/runs/48624408245) | v0.3.0 | failure | DEF-13 | as above |
+| [48624870857](https://github.com/SessizMuezzin/nook/actions/runs/48624870857) | NOOK-27 | success | – | confirms the fix |
+
+Open issue: pull-request events (opened, reopened, synchronize) did not start runs on 10 Dec; runs were started
+by hand (`workflow_dispatch`). Check again after PR #22 is merged.
