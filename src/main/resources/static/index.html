@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nook – study rooms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Nook <span>study rooms &amp; labs</span></h1>
+  <div id="who" hidden><span id="who-name"></span> <button id="sign-out" class="link">Sign out</button></div>
+</header>
+
+<main>
+  <section id="login" class="card">
+    <h2>Sign in</h2>
+    <p class="hint">Synthetic demo accounts: ayse, mert, zeynep, emre (students), desk (staff). Password: <code>nook-demo</code></p>
+    <form id="login-form">
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <div class="card">
+      <div class="row">
+        <h2>Free rooms</h2>
+        <label>Day <input type="date" id="day"></label>
+      </div>
+      <p class="hint">Click a free cell to start a booking, then click the last cell you need. Bookings: 30 min – 3 h, 08:00–22:00.</p>
+      <div id="grid" class="grid-wrap"></div>
+      <div id="pending" hidden class="pending">
+        <span id="pending-text"></span>
+        <button id="confirm">Book</button>
+        <button id="clear" class="secondary">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>My bookings</h2>
+      <table id="mine"><thead><tr><th>Room</th><th>When</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="card" id="staff" hidden>
+      <h2>Desk view</h2>
+      <table id="day-list"><thead><tr><th>Room</th><th>When</th><th>Who</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+      <h3>Block a room</h3>
+      <form id="block-form" class="inline">
+        <label>Room <select name="roomCode"></select></label>
+        <label>From <input name="from" type="time" step="1800" value="08:00" required></label>
+        <label>To <input name="to" type="time" step="1800" value="10:00" required></label>
+        <label>Reason <input name="reason" required maxlength="200" placeholder="Cleaning"></label>
+        <button type="submit">Block</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>Nook · Software Engineering course project · synthetic data only</footer>
+<script src="app.js"></script>
+</body>
+</html>
