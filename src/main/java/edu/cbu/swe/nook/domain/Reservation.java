@@ -89,6 +89,14 @@ public class Reservation {
         closedBy = actor.getUsername();
     }
 
+    /**
+     * Ends a booking that is in progress; the rest of the interval becomes free.
+     * Allowed for the owner or staff while start &lt; now &lt; end.
+     */
+    public void endNow(AppUser actor, LocalDateTime now) {
+        // not implemented yet
+    }
+
     public TimeSlot slot() {
         return new TimeSlot(startTime, endTime);
     }

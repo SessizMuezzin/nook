@@ -1,0 +1,96 @@
+# TDD evidence: cycle-07-end-now / red
+# test class : ReservationEndNowTest
+# branch     : NOOK-8-end-now
+# parent     : 08708a8
+# run at     : 2026-12-10T12:03:21Z
+# command    : ./mvnw -B test -Dtest=ReservationEndNowTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug parameters release 21] to target\classes
+[INFO] skip non existing resourceDirectory C:\Projeler\nook\src\test\resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.domain.ReservationEndNowTest
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.118 s <<< FAILURE! -- in edu.cbu.swe.nook.domain.ReservationEndNowTest
+[ERROR] edu.cbu.swe.nook.domain.ReservationEndNowTest.staffMayEndSomeoneElsesBooking -- Time elapsed: 0.072 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: ENDED_EARLY
+ but was: ACTIVE
+	at edu.cbu.swe.nook.domain.ReservationEndNowTest.staffMayEndSomeoneElsesBooking(ReservationEndNowTest.java:43)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationEndNowTest.aBookingThatIsOverCannotBeEnded -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.ReservationEndNowTest.aBookingThatIsOverCannotBeEnded(ReservationEndNowTest.java:68)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationEndNowTest.anotherStudentMayNotEndIt -- Time elapsed: 0.001 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.ReservationEndNowTest.anotherStudentMayNotEndIt(ReservationEndNowTest.java:50)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationEndNowTest.aCancelledBookingCannotBeEnded -- Time elapsed: 0.002 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.ReservationEndNowTest.aCancelledBookingCannotBeEnded(ReservationEndNowTest.java:78)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationEndNowTest.aBookingThatHasNotStartedCannotBeEnded -- Time elapsed: 0.002 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.ReservationEndNowTest.aBookingThatHasNotStartedCannotBeEnded(ReservationEndNowTest.java:59)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationEndNowTest.ownerEndsABookingInProgressAndTheRestIsFreed -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: ENDED_EARLY
+ but was: ACTIVE
+	at edu.cbu.swe.nook.domain.ReservationEndNowTest.ownerEndsABookingInProgressAndTheRestIsFreed(ReservationEndNowTest.java:32)
+
+[INFO] Results:
+[ERROR] Failures: 
+[ERROR]   ReservationEndNowTest.aBookingThatHasNotStartedCannotBeEnded:59 
+Expecting code to raise a throwable.
+[ERROR]   ReservationEndNowTest.aBookingThatIsOverCannotBeEnded:68 
+Expecting code to raise a throwable.
+[ERROR]   ReservationEndNowTest.aCancelledBookingCannotBeEnded:78 
+Expecting code to raise a throwable.
+[ERROR]   ReservationEndNowTest.anotherStudentMayNotEndIt:50 
+Expecting code to raise a throwable.
+[ERROR]   ReservationEndNowTest.ownerEndsABookingInProgressAndTheRestIsFreed:32 
+expected: ENDED_EARLY
+ but was: ACTIVE
+[ERROR]   ReservationEndNowTest.staffMayEndSomeoneElsesBooking:43 
+expected: ENDED_EARLY
+ but was: ACTIVE
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  8.772 s
+[INFO] Finished at: 2026-12-10T15:03:33+03:00
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project nook: There are test failures.
+[ERROR] 
+[ERROR] See C:\Projeler\nook\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+# exit status: 1
