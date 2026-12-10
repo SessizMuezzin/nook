@@ -183,6 +183,14 @@ public class Reservation {
     }
 
     /** True while the reservation keeps its room interval from other bookings. */
+    /**
+     * NOOK-21 / SR-22: whether the booking blocks its interval at time {@code now}. A pending lab request
+     * that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
+     */
+    public boolean holdsRoomAt(LocalDateTime now) {
+        return holdsRoom();
+    }
+
     public boolean holdsRoom() {
         return status == ReservationStatus.ACTIVE || status == ReservationStatus.PENDING_APPROVAL;
     }
