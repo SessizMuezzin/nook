@@ -2,16 +2,21 @@ package edu.cbu.swe.nook.service;
 
 import edu.cbu.swe.nook.domain.AppUser;
 import edu.cbu.swe.nook.domain.BookingPolicy;
+import edu.cbu.swe.nook.domain.BookingRuleViolation;
 import edu.cbu.swe.nook.domain.NotFoundException;
 import edu.cbu.swe.nook.domain.Reservation;
+import edu.cbu.swe.nook.domain.ReservationStatus;
 import edu.cbu.swe.nook.domain.Room;
 import edu.cbu.swe.nook.domain.TimeSlot;
+import edu.cbu.swe.nook.domain.ViolationCode;
 import edu.cbu.swe.nook.persistence.ReservationRepository;
 import edu.cbu.swe.nook.persistence.RoomRepository;
 import edu.cbu.swe.nook.persistence.UserRepository;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -21,6 +26,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReservationService {
 
     private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
+
+    /** Statuses that keep a room interval occupied. */
+    static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE);
 
     private final RoomRepository rooms;
     private final UserRepository users;
@@ -46,7 +54,10 @@ public class ReservationService {
         LocalDateTime now = LocalDateTime.now(clock);
         policy.checkTimeRules(slot);
         policy.checkTiming(slot, now);
-        // conflict check not implemented yet
+        if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()) {
+            throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
+                    "Room " + roomCode + " is not available in this interval.");
+        }
         Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
         log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
         return ReservationView.of(saved);
