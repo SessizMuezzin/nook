@@ -11,6 +11,15 @@ public class BookingPolicy {
 
     /** Checks the time rules of a requested interval. Throws {@link BookingRuleViolation} on the first broken rule. */
     public void checkTimeRules(TimeSlot requested) {
-        // not implemented yet
+        if (!requested.start().isBefore(requested.end())) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_INTERVAL, "The end time must be after the start time.");
+        }
+        boolean sameDay = requested.start().toLocalDate().equals(requested.end().toLocalDate());
+        if (!sameDay
+                || requested.start().toLocalTime().isBefore(rules.opening())
+                || requested.end().toLocalTime().isAfter(rules.closing())) {
+            throw new BookingRuleViolation(ViolationCode.OUTSIDE_OPENING_HOURS,
+                    "Bookings must be between " + rules.opening() + " and " + rules.closing() + " on a single day.");
+        }
     }
 }
