@@ -44,6 +44,13 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                                                @Param("dayEnd") LocalDateTime dayEnd,
                                                @Param("statuses") Collection<ReservationStatus> statuses);
 
+    @Query("""
+            select r from Reservation r join fetch r.room join fetch r.owner
+            where r.status = edu.cbu.swe.nook.domain.ReservationStatus.PENDING_APPROVAL and r.startTime > :now
+            order by r.createdAt
+            """)
+    List<Reservation> findPendingFrom(@Param("now") LocalDateTime now);
+
     @Query("select r from Reservation r join fetch r.room where r.owner.username = :username order by r.startTime desc")
     List<Reservation> findByOwnerUsername(@Param("username") String username);
 }
