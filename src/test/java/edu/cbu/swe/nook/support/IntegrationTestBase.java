@@ -1,6 +1,7 @@
 package edu.cbu.swe.nook.support;
 
 import edu.cbu.swe.nook.persistence.ReservationRepository;
+import edu.cbu.swe.nook.persistence.RoomBlockRepository;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,9 +35,13 @@ public abstract class IntegrationTestBase {
     @Autowired
     protected ReservationRepository reservations;
 
+    @Autowired
+    protected RoomBlockRepository blocks;
+
     @BeforeEach
     void resetState() {
         reservations.deleteAll();
+        blocks.deleteAll();
         CLOCK.set(DEFAULT_NOW);
     }
 }
