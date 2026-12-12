@@ -11,6 +11,7 @@ substantial corrections are identified (§ Responsible use of assistance). This 
 | Documents | Drafted SRS, UML, change log, policies, reports | Requirements keeper reviews; client role-player confirms Q-01…Q-06 in real sessions |
 | Member kits M-1…M-4 | At the team's request (10 Dec 2026) the AI implemented the four member kits test-first (NOOK-17…20). They are labelled as AI work; the members' own cycles are the new kits K-5…K-8 | Each member does one of K-5…K-8 personally |
 | Independent checks | Separate AI agents that had not written the work did a requirement review, a code review and a setup attempt from the guide. Their findings are recorded as AI reviews, **not** as reviews by people | Human reviewer, human setup attempt and usability test are still required (templates in place) |
+| PR reviews by members | Some members used an AI assistant while reviewing: Umut Türk (Gemini) for PRs #9–#15 on 11 Dec; Sinem Işık for PRs #21, #24, #25 on 12 Dec | The member reads the AI's findings, checks them against the code and submits the review under their own name; wrong AI claims found later are corrected in a follow-up comment |
 
 ## Corrections made during the work (examples)
 - A commit hash was written by hand into the change log and was wrong; it was replaced with real hashes and

@@ -32,7 +32,7 @@
 |---|---|
 | Date(s) | 10 Dec 2026, 20:25 (online, Google Meet) |
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
-| Type | |
+| Type | team meeting |
 | What we looked at | CR-01 / CR-02 with the client, prototype walk-through (interview 2) |
 | Decisions | |
 | Flow review: WIP, oldest item, bottleneck | |
