@@ -1,0 +1,32 @@
+# TDD evidence: cycle-12-M3-inactive-room / green
+# test class : BookingPolicyRoomOpenTest
+# branch     : NOOK-19-inactive-room
+# parent     : 270f430
+# run at     : 2026-12-10T13:04:57Z
+# command    : ./mvnw -B test -Dtest=BookingPolicyRoomOpenTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 7 resources from src\main\resources to target\classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 32 source files with javac [debug parameters release 21] to target\classes
+[INFO] skip non existing resourceDirectory C:\Users\Sessiz Müezzin\.claude\jobs\0ba74d58\tmp\wt\src\test\resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 34 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.domain.BookingPolicyRoomOpenTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in edu.cbu.swe.nook.domain.BookingPolicyRoomOpenTest
+[INFO] Results:
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  10.178 s
+[INFO] Finished at: 2026-12-10T16:05:10+03:00
+# exit status: 0

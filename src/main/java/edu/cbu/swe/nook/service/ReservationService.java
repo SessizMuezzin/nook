@@ -62,6 +62,7 @@ public class ReservationService {
                 .orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
         TimeSlot slot = new TimeSlot(start, end);
         LocalDateTime now = LocalDateTime.now(clock);
+        policy.checkRoomOpen(room);
         policy.checkTimeRules(slot);
         policy.checkCapacity(room, groupSize);
         policy.checkTiming(slot, now);
