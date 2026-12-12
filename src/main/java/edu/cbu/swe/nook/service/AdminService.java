@@ -84,6 +84,7 @@ public class AdminService {
             throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A block cannot start in the past.");
         }
         LocalDateTime now = LocalDateTime.now(clock);
+        policy.checkTiming(slot, now);   // NOOK-22 / SR-25: at most 14 days ahead, like a booking
         List<Reservation> clashing = reservations.findOverlapping(room.getId(), start, end, ReservationService.HOLDING_STATUSES)
                 .stream().filter(r -> r.holdsRoomAt(now)).toList();
         if (!clashing.isEmpty() || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
