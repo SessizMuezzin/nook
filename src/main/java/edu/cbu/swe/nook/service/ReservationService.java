@@ -7,7 +7,6 @@ import edu.cbu.swe.nook.domain.NotFoundException;
 import edu.cbu.swe.nook.domain.Reservation;
 import edu.cbu.swe.nook.domain.ReservationStatus;
 import edu.cbu.swe.nook.domain.Room;
-import edu.cbu.swe.nook.domain.RoomType;
 import edu.cbu.swe.nook.domain.TimeSlot;
 import edu.cbu.swe.nook.domain.ViolationCode;
 import edu.cbu.swe.nook.persistence.ReservationRepository;
@@ -82,10 +81,7 @@ public class ReservationService {
         policy.checkNoOwnOverlap(owner,
                 reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).stream()
                         .anyMatch(r -> r.holdsRoomAt(now)));
-        if (room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff()
-                && reservations.countPendingOwnedFrom(owner.getId(), now) >= 2) {
-            throw new BookingRuleViolation(ViolationCode.TOO_MANY_PENDING, "You already have 2 lab requests waiting for approval.");
-        }
+        policy.checkPendingLimit(owner, room, reservations.countPendingOwnedFrom(owner.getId(), now));
         Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
         log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
         return ReservationView.of(saved);
