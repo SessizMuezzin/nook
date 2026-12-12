@@ -35,7 +35,7 @@ class ReservationCancelTest {
     @Test
     void staffCancelsSomeoneElsesBooking() {
         Reservation r = booking();
-        r.cancel(DESK, START.minusHours(2));
+        r.cancel(DESK, START.minusHours(2), "Event in B-2"); // NOOK-18: staff now give a reason
         assertThat(r.getStatus()).isEqualTo(ReservationStatus.CANCELLED);
         assertThat(r.getClosedBy()).isEqualTo("desk");
     }

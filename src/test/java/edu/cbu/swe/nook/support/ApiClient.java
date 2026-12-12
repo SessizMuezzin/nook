@@ -30,6 +30,10 @@ public record ApiClient(MockMvc mvc) {
         return mvc.perform(post("/api/reservations/{id}/cancel", id).with(httpBasic(user, PASSWORD)));
     }
 
+    public ResultActions cancel(String user, long id, String reason) throws Exception {
+        return postJson(user, "/api/reservations/" + id + "/cancel", "{\"reason\":\"" + reason + "\"}");
+    }
+
     public ResultActions endNow(String user, long id) throws Exception {
         return mvc.perform(post("/api/reservations/{id}/end-now", id).with(httpBasic(user, PASSWORD)));
     }

@@ -32,8 +32,9 @@ public class ReservationController {
     }
 
     @PostMapping("/{id}/cancel")
-    public ReservationView cancel(@PathVariable Long id, Principal principal) {
-        return service.cancel(principal.getName(), id);
+    public ReservationView cancel(@PathVariable Long id, @RequestBody(required = false) CancelRequest body,
+                                  Principal principal) {
+        return service.cancel(principal.getName(), id, body == null ? null : body.reason());
     }
 
     @PostMapping("/{id}/end-now")

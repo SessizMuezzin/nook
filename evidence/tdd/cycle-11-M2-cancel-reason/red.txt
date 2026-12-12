@@ -1,0 +1,70 @@
+# TDD evidence: cycle-11-M2-cancel-reason / red
+# test class : ReservationCancelReasonTest
+# branch     : NOOK-18-cancel-reason
+# parent     : 07eb65d
+# run at     : 2026-12-10T13:00:14Z
+# command    : ./mvnw -B test -Dtest=ReservationCancelReasonTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24833 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 7 resources from src\main\resources to target\classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 31 source files with javac [debug parameters release 21] to target\classes
+[INFO] skip non existing resourceDirectory C:\Users\Sessiz Müezzin\.claude\jobs\0ba74d58\tmp\wt\src\test\resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 32 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.domain.ReservationCancelReasonTest
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.111 s <<< FAILURE! -- in edu.cbu.swe.nook.domain.ReservationCancelReasonTest
+[ERROR] edu.cbu.swe.nook.domain.ReservationCancelReasonTest.staffWithoutReasonIsRefusedAndTheBookingStaysActive -- Time elapsed: 0.063 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.ReservationCancelReasonTest.staffWithoutReasonIsRefusedAndTheBookingStaysActive(ReservationCancelReasonTest.java:25)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationCancelReasonTest.staffWithReasonCancelsAndTheReasonIsStored -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "Room flooded"
+ but was: null
+	at edu.cbu.swe.nook.domain.ReservationCancelReasonTest.staffWithReasonCancelsAndTheReasonIsStored(ReservationCancelReasonTest.java:36)
+
+[ERROR] edu.cbu.swe.nook.domain.ReservationCancelReasonTest.reasonLongerThan200CharactersIsRefused -- Time elapsed: 0.001 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.cbu.swe.nook.domain.ReservationCancelReasonTest.reasonLongerThan200CharactersIsRefused(ReservationCancelReasonTest.java:42)
+
+[INFO] Results:
+[ERROR] Failures: 
+[ERROR]   ReservationCancelReasonTest.reasonLongerThan200CharactersIsRefused:42 
+Expecting code to raise a throwable.
+[ERROR]   ReservationCancelReasonTest.staffWithReasonCancelsAndTheReasonIsStored:36 
+expected: "Room flooded"
+ but was: null
+[ERROR]   ReservationCancelReasonTest.staffWithoutReasonIsRefusedAndTheBookingStaysActive:25 
+Expecting code to raise a throwable.
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  10.230 s
+[INFO] Finished at: 2026-12-10T16:00:27+03:00
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project nook: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\Sessiz Müezzin\.claude\jobs\0ba74d58\tmp\wt\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+# exit status: 1

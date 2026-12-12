@@ -78,9 +78,14 @@ public class ReservationService {
 
     @Transactional
     public ReservationView cancel(String username, Long reservationId) {
+        return cancel(username, reservationId, null);
+    }
+
+    @Transactional
+    public ReservationView cancel(String username, Long reservationId, String reason) {
         Reservation reservation = reservation(reservationId);
-        reservation.cancel(user(username), LocalDateTime.now(clock));
-        log.info("booking cancelled id={} by={}", reservationId, username);
+        reservation.cancel(user(username), LocalDateTime.now(clock), reason);
+        log.info("booking cancelled id={} by={} reason={}", reservationId, username, reservation.getClosedReason());
         return ReservationView.of(reservation);
     }
 
