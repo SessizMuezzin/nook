@@ -76,3 +76,21 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Revised tests | New: `ConcurrentQuotaIT`, lapse tests in `ReservationApprovalTest`/`LabApprovalApiIT`, `QuotaApiIT.timeUsedBeforeEndingEarlyStillCounts`, `BookingPolicyDurationTest.minimumDurationIsCheckedEvenWhenTheGridIsFiner`. Fixed: `PostgresPersistenceIT` (was not concurrent). Replaced: none |
 | Regression | full `mvnw verify`: 81 unit + 70 integration/acceptance green (1 PostgreSQL test skipped without Docker), coverage domain 99 %, service 99 % |
 | Status | Implemented in release **v0.3.0** |
+
+---
+
+## CR-08 – Maintenance blocks at most 14 days ahead (member kit K-5)
+
+| Field | Value |
+|---|---|
+| Request ID | CR-08 (CR-05…CR-07 are reserved for the kits K-6…K-8 of the other members) |
+| Requester | Team (Muhammet Gülden, member kit K-5) |
+| Reason | A booking may start at most 14 days ahead (SR-08), but a block could be placed any distance into the future, so staff could close a room for dates that students cannot even see yet |
+| Original criterion (SR-14) | Errors for a new block: 422 as SR-04/06, 422 `IN_THE_PAST`, 409 `ROOM_NOT_AVAILABLE`, 400 without reason – no limit on how far ahead |
+| Approved change | new SR-28; **changed SR-14** (422 `BEYOND_BOOKING_HORIZON` added to its errors) |
+| Impact | Service only: `AdminService.block` reuses `BookingPolicy.checkTiming` (same 14-day parameter as bookings, `BookingRules.horizonDays`). No API shape change, no migration, no UI change (the desk view already shows the server's message). The two messages of `checkTiming` now say "booking or block" |
+| Client confirmation | **pending** – to be shown in the next client session (Q-06) |
+| Implementation | NOOK-22 RED `8741247` → GREEN `85ed0f9` → REFACTOR `8122d28` |
+| Revised tests | New: `BlockHorizonApiIT` (3). Changed: none – `AdminApiIT.blockInThePastIsRefused` still expects `IN_THE_PAST` and passes. Replaced: none |
+| Regression | full `mvnw verify` after GREEN and after REFACTOR: 154 tests, 0 failures (1 PostgreSQL test skipped without Docker) |
+
