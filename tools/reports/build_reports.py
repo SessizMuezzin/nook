@@ -101,7 +101,7 @@ MEETINGS_DIR = ROOT / "docs" / "meetings"
 MEETINGS = {
     "Weeks 1–2": {
         "images": ["weeks-1-2-meeting-2026-11-28.png"],
-        "date": "28 Nov 2026 (online, Google Meet)",
+        "date": "28 Nov 2026, 12:45 (online, Google Meet)",
         "participants": "Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4",
     },
     "Weeks 3–4": {
@@ -124,7 +124,7 @@ def screenshot_slot(d, title, hint):
         cap.runs[0].italic = True
         cap.runs[0].font.size = Pt(9)
         table(d, ["Date", "Participants", "Type", "Decisions / actions"],
-              [[m["date"], m["participants"], "[FILL] team meeting / client session / flow review", "[FILL]"]],
+              [[m["date"], m["participants"], "team meeting", "[FILL]"]],
               [2.5, 4, 4, 6.5])
         return
     t = d.add_table(rows=1, cols=1)
@@ -141,7 +141,7 @@ def screenshot_slot(d, title, hint):
     r2.font.size = Pt(9.5)
     r2.font.color.rgb = RGBColor(0x7F, 0x60, 0x00)
     table(d, ["Date", "Participants", "Type", "Decisions / actions"],
-          [["[FILL]", "[FILL]", "[FILL] team meeting / client session / flow review", "[FILL]"]],
+          [["[FILL]", "[FILL]", "team meeting", "[FILL]"]],
           [2.5, 4, 4, 6.5])
 
 
