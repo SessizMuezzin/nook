@@ -31,6 +31,7 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 14 | NOOK-21 | SR-22 (CR-04, review) | ReservationApprovalTest + LabApprovalApiIT | `ad50a81` (13 run, 1 failed) | `f73fbf0` (13 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | 15 | NOOK-21 | SR-16 (CR-04, review) | QuotaApiIT | `b518446` (5 run, 1 failed) | `725628f` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | 16 | NOOK-21 | SR-16, SR-09 (CR-04, review) | ConcurrentQuotaIT | `e141d4f` (5 run, 5 failed) | `1d2e09a` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
@@ -155,4 +156,12 @@ Four simultaneous 3-hour requests by one student in four rooms: `Expected size: 
 
 - **green** – commit `1d2e09a` (2026-12-10): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-16-quota-race/green.txt)
 - **red** – commit `e141d4f` (2026-12-10): 5 run, 5 failed – first failure: `java.lang.AssertionError: ` – [`red.txt`](../../evidence/tdd/cycle-16-quota-race/red.txt)
+
+### Cycle 17 – NOOK-22, SR-28 (CR-08, kit K-5)
+
+A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<201>` – `AdminService.block` had no horizon check. The boundary day (today + 14) and the moving-clock case passed already, as expected for an accepting rule that did not exist yet.
+
+- **green** – commit `85ed0f9` (2026-12-12): 3 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K5/green.txt)
+- **red** – commit `8741247` (2026-12-12): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/kit-K5/red.txt)
+- **refactor** – commit `8122d28` (2026-12-12): 3 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K5/refactor.txt)
 

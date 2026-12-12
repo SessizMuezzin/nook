@@ -82,7 +82,7 @@ public class BookingPolicy {
 
     /**
      * Checks when the request is made relative to the booking or block: not in the past and not too far ahead
-     * (SR-08 for bookings, SR-25 for maintenance blocks).
+     * (SR-08 for bookings, SR-28 for maintenance blocks).
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
     public void checkTiming(TimeSlot requested, LocalDateTime now) {

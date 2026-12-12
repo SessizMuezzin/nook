@@ -60,6 +60,10 @@ CYCLES = {
     "cycle-16-quota-race": ("NOOK-21", "SR-16, SR-09 (CR-04, review)", "ConcurrentQuotaIT",
         "Four simultaneous 3-hour requests by one student in four rooms: `Expected size: 1 but was: 4` in 5 of 5 "
         "repetitions – the race was real, not theoretical."),
+    "kit-K5": ("NOOK-22", "SR-28 (CR-08, kit K-5)", "BlockHorizonApiIT",
+        "A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<201>` – `AdminService.block` "
+        "had no horizon check. The boundary day (today + 14) and the moving-clock case passed already, as expected "
+        "for an accepting rule that did not exist yet."),
 }
 
 
