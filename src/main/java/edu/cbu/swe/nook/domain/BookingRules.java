@@ -12,9 +12,10 @@ public record BookingRules(
         int minMinutes,
         int maxMinutes,
         int stepMinutes,
-        int horizonDays) {
+        int horizonDays,
+        int dailyQuotaMinutes) {
 
     public static BookingRules defaults() {
-        return new BookingRules(LocalTime.of(8, 0), LocalTime.of(22, 0), 30, 180, 30, 14);
+        return new BookingRules(LocalTime.of(8, 0), LocalTime.of(22, 0), 30, 180, 30, 14, 240);
     }
 }
