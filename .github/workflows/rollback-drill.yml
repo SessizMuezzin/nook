@@ -1,0 +1,52 @@
+# Recovery rehearsal (manual). Runs in a throw-away environment on the CI runner:
+#   1. deploy the PREVIOUS release and create a booking
+#   2. upgrade to the CURRENT release -> data must survive
+#   3. controlled failed deployment (broken database URL) -> tools/deploy.sh must roll back automatically
+#   4. manual rollback to the PREVIOUS release -> must start on the newer schema and still show the booking
+# See docs/operations/runbook.md. Results go to the run summary and the "rollback-drill" artifact.
+name: rollback-drill
+
+on:
+  workflow_dispatch:
+    inputs:
+      current:
+        description: Current release tag (e.g. v0.2.0)
+        required: true
+      previous:
+        description: Previous release tag (e.g. v0.1.0)
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull both releases
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nook"
+          echo "PREV=$repo:${{ inputs.previous }}" >> "$GITHUB_ENV"
+          echo "CURR=$repo:${{ inputs.current }}" >> "$GITHUB_ENV"
+          docker pull "$repo:${{ inputs.previous }}"
+          docker pull "$repo:${{ inputs.current }}"
+      - name: Run drill
+        run: tools/rollback_drill.sh "$PREV" "$CURR" | tee drill.log
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; cat drill.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          docker compose logs --no-color > drill-app-logs.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rollback-drill
+          path: |
+            drill.log
+            drill-app-logs.txt
+      - name: Tear down
+        if: always()
+        run: docker compose down -v

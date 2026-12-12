@@ -1,0 +1,2 @@
+{"nfr":"NFR-01","environment":"embedded-h2","baseUrl":"http://localhost:55780","measuredAt":"2026-12-10T12:18:16.643598100Z","bookings":200,"requests":100,
+ "p50Ms":123,"p95Ms":138,"maxMs":145,"limitP95Ms":1000,"passed":true}

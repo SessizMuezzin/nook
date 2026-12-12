@@ -1,6 +1,8 @@
 package edu.cbu.swe.nook.web;
 
 import edu.cbu.swe.nook.service.AdminService;
+import edu.cbu.swe.nook.service.ReservationService;
+import edu.cbu.swe.nook.service.ReservationView;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -9,8 +11,11 @@ import java.net.URI;
 import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -27,14 +32,37 @@ public class AdminController {
     }
 
     private final AdminService service;
+    private final ReservationService reservations;
 
-    public AdminController(AdminService service) {
+    public AdminController(AdminService service, ReservationService reservations) {
         this.service = service;
+        this.reservations = reservations;
+    }
+
+    @GetMapping("/pending")
+    public List<ReservationView> pending() {
+        return reservations.pendingApprovals();
+    }
+
+    @PostMapping("/reservations/{id}/approve")
+    public ReservationView approve(@PathVariable Long id, Principal principal) {
+        return reservations.approve(principal.getName(), id);
+    }
+
+    @PostMapping("/reservations/{id}/reject")
+    public ReservationView reject(@PathVariable Long id, Principal principal) {
+        return reservations.reject(principal.getName(), id);
     }
 
     @GetMapping("/day")
     public AdminService.DayOverview day(@RequestParam LocalDate date) {
         return service.day(date);
+    }
+
+    @DeleteMapping("/blocks/{id}")
+    public ResponseEntity<Void> unblock(@PathVariable Long id, Principal principal) {
+        service.unblock(principal.getName(), id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/blocks")

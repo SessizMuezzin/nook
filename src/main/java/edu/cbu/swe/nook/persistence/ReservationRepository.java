@@ -33,6 +33,24 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                                          @Param("end") LocalDateTime end,
                                          @Param("statuses") Collection<ReservationStatus> statuses);
 
+    /** Bookings of one owner in the given states that start on [dayStart, dayEnd). Used by the daily quota (CR-01). */
+    @Query("""
+            select r from Reservation r
+            where r.owner.id = :ownerId and r.status in :statuses
+              and r.startTime >= :dayStart and r.startTime < :dayEnd
+            """)
+    List<Reservation> findOwnedStartingBetween(@Param("ownerId") Long ownerId,
+                                               @Param("dayStart") LocalDateTime dayStart,
+                                               @Param("dayEnd") LocalDateTime dayEnd,
+                                               @Param("statuses") Collection<ReservationStatus> statuses);
+
+    @Query("""
+            select r from Reservation r join fetch r.room join fetch r.owner
+            where r.status = edu.cbu.swe.nook.domain.ReservationStatus.PENDING_APPROVAL and r.startTime > :now
+            order by r.createdAt
+            """)
+    List<Reservation> findPendingFrom(@Param("now") LocalDateTime now);
+
     @Query("select r from Reservation r join fetch r.room where r.owner.username = :username order by r.startTime desc")
     List<Reservation> findByOwnerUsername(@Param("username") String username);
 }

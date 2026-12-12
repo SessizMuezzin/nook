@@ -76,6 +76,19 @@ class AdminApiIT extends IntegrationTestBase {
     }
 
     @Test
+    void staffRemovesABlockAndTheRoomIsBookableAgain() throws Exception {
+        String json = api.postJson("desk", "/api/admin/blocks", BLOCK_A1_MORNING).andReturn().getResponse().getContentAsString();
+        long id = ((Number) com.jayway.jsonpath.JsonPath.read(json, "$.id")).longValue();
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/admin/blocks/{id}", id)
+                        .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic("ayse", ApiClient.PASSWORD)))
+                .andExpect(status().isForbidden());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete("/api/admin/blocks/{id}", id)
+                        .with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic("desk", ApiClient.PASSWORD)))
+                .andExpect(status().isNoContent());
+        api.book("ayse", "A-1", "2026-12-16T09:00", "2026-12-16T10:00").andExpect(status().isCreated());
+    }
+
+    @Test
     void blockInThePastIsRefused() throws Exception {
         api.postJson("desk", "/api/admin/blocks", """
                 {"roomCode":"B-1","start":"2026-12-15T08:00","end":"2026-12-15T09:00","reason":"Too late"}""")

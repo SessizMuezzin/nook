@@ -1,0 +1,29 @@
+# Traceability matrix
+
+Requirement → design element → test(s) → work item / commit → status. Test classes cite the SR IDs in
+their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenario (`scenarios.md`).
+
+| Req | Design element | Unit test | Integration / acceptance test | Work item (commit) | Status |
+|---|---|---|---|---|---|
+| UR-01 / SR-01 | `AvailabilityService`, `AvailabilityController` | – | AvailabilityApiIT, AS-1 | NOOK-10 (`a682aa7`) | verified |
+| SR-02 | `AvailabilityService.stateOf` | AvailabilityStateTest | AvailabilityApiIT | NOOK-10 | verified |
+| SR-03 | `TimeSlot.overlaps`, `ReservationService.book`, `ReservationRepository.findOverlapping` | TimeSlotTest | ReservationApiIT, ConflictAcceptanceIT (AS-2) | NOOK-2 (`4f2c3e4`→`76c8095`), NOOK-5 (`b03babb`→`fd0cdf7`) | verified |
+| SR-04 | `BookingPolicy.requireInsideOpeningHours`, `requireValidInterval` | BookingPolicyOpeningHoursTest | ReservationApiIT (422) | NOOK-3 (`2fcbc0a`→`aa02451`) | verified |
+| SR-05, SR-06 | `BookingPolicy.requireAllowedDuration`, `requireOnGrid` | BookingPolicyDurationTest | AS-1 (4 h request rejected in UI walkthrough) | NOOK-3 (`48d2ba9`→`f1d5cba`→`7e50fe3`) | verified |
+| SR-07, SR-08 | `BookingPolicy.checkTiming`, `Clock` (ADR-004) | BookingPolicyTimingTest | – | NOOK-4 (`332b87f`→`16a60f4`) | verified |
+| SR-09 / NFR-02 | Row lock `RoomRepository.findByCodeForUpdate` (ADR-002) | – | ConcurrentBookingIT, PostgresPersistenceIT; FI-01 | NOOK-6 (`54671b4`) | verified (H2); PostgreSQL in CI |
+| SR-10 | `Reservation.book`, `ReservationController` 201 + Location | ReservationApprovalTest | ReservationApiIT, AS-1 | NOOK-5, changed by CR-02 (`960e31a`) | changed / verified |
+| SR-11 | `Reservation.cancel` | ReservationCancelTest | ReservationLifecycleApiIT | NOOK-7 (`90edd32`→`08708a8`), NOOK-9 (`2c5b355`) | changed / verified |
+| SR-12 | `Reservation.endNow` | ReservationEndNowTest | ReservationLifecycleApiIT | NOOK-8 (`8ee2f98`→`b00edc4`→`a27504a`), NOOK-9 | verified |
+| SR-13 | `AdminService.day` | – | AdminApiIT, DeskAcceptanceIT (AS-3) | NOOK-10 | verified |
+| SR-14 | `AdminService.block/unblock`, `BookingPolicy.checkBlockRules` | BookingPolicyBlockRulesTest | AdminApiIT, AS-3 | NOOK-10 | verified |
+| SR-15 / NFR-03 | `SecurityConfig` (ADR-003) | – | SecurityNfrIT, AdminApiIT | NOOK-5, NOOK-13 (`ef274c9`) | verified |
+| UR-07 / SR-16 | `BookingPolicy.checkDailyQuota`, `ReservationService.minutesHeldOn` | BookingPolicyQuotaTest | QuotaApiIT; FI-02 | NOOK-14 (`7e10545`→`d0b0137`), CR-01 | verified |
+| UR-08 / SR-17 | `Reservation.book` (lab → pending), `holdsRoom()` | ReservationApprovalTest | LabApprovalApiIT | NOOK-15 (`bb94b7d`→`960e31a`), CR-02 | verified |
+| SR-18 | `Reservation.approve/reject`, `AdminController` | ReservationApprovalTest | LabApprovalApiIT | NOOK-15 | verified |
+| SR-19 | `ReservationRepository.findPendingFrom` | – | LabApprovalApiIT | NOOK-15 | verified |
+| NFR-01 | – | – | PerformanceNfrAcceptanceIT | NOOK-13 | verified (build); CI pending |
+| NFR-04 | `tools/deploy.sh`, `rollback_drill.sh`, ADR-005 | – | smoke + acceptance in `deploy-test` job | NOOK-12 (`c5078a5`) | implemented; CI pending |
+| NFR-05 | JaCoCo gate in `pom.xml` | all | all | NOOK-1 | verified |
+| NFR-06 | web page | – | usability test (`../testing/usability-test.md`) | – | **not measured** |
+| UR-04 | `ReservationService.mine` | – | ReservationApiIT | NOOK-5 | verified |

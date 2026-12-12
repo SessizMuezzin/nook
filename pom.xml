@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>edu.cbu.swe</groupId>
 	<artifactId>nook</artifactId>
-	<version>0.1.0-SNAPSHOT</version>
+	<version>0.2.0</version>
 	<name>nook</name>
 	<description>Nook study room reservation</description>
 	<properties>
@@ -93,6 +93,21 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-testcontainers</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-postgresql</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.testcontainers</groupId>
+			<artifactId>testcontainers-junit-jupiter</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -218,5 +233,40 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<!-- Acceptance tests only, against a deployed environment:
+		     ./mvnw -B verify -Pacceptance -Dnook.baseUrl=http://localhost:8080 -->
+		<profile>
+			<id>acceptance</id>
+			<properties>
+				<skipTests>false</skipTests>
+				<jacoco.skip>true</jacoco.skip>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<configuration>
+							<skip>true</skip>
+						</configuration>
+					</plugin>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-failsafe-plugin</artifactId>
+						<configuration>
+							<includes>
+								<include>**/*AcceptanceIT.java</include>
+							</includes>
+							<systemPropertyVariables>
+								<nook.baseUrl>${nook.baseUrl}</nook.baseUrl>
+							</systemPropertyVariables>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 
 </project>

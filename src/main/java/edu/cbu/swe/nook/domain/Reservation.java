@@ -50,6 +50,12 @@ public class Reservation {
     @Column(name = "closed_by")
     private String closedBy;
 
+    @Column(name = "decided_by")
+    private String decidedBy;
+
+    @Column(name = "decided_at")
+    private LocalDateTime decidedAt;
+
     @Version
     private long version;
 
@@ -65,16 +71,23 @@ public class Reservation {
         this.createdAt = createdAt;
     }
 
-    /** Creates an active booking. Callers must have checked the booking rules first (see ReservationService). */
+    /**
+     * Creates a booking. Callers must have checked the booking rules first (see ReservationService).
+     * CR-02: a student's computer-lab booking waits for approval; everything else is confirmed at once.
+     */
     public static Reservation book(Room room, AppUser owner, TimeSlot slot, LocalDateTime now) {
-        return new Reservation(room, owner, slot, ReservationStatus.ACTIVE, now);
+        boolean needsApproval = room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff();
+        return new Reservation(room, owner, slot,
+                needsApproval ? ReservationStatus.PENDING_APPROVAL : ReservationStatus.ACTIVE, now);
     }
 
     /**
      * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
      */
     public void cancel(AppUser actor, LocalDateTime now) {
-        requireStatus(ReservationStatus.ACTIVE, "Only an active booking can be cancelled.");
+        if (!holdsRoom()) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_STATE, "Only an active or pending booking can be cancelled.");
+        }
         requireOwnerOrStaff(actor);
         if (now.isAfter(startTime)) {
             throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED,
@@ -119,13 +132,36 @@ public class Reservation {
         closedBy = actor.getUsername();
     }
 
+    /** CR-02: staff confirm a pending computer-lab booking before it starts. */
+    public void approve(AppUser staff, LocalDateTime now) {
+        decide(staff, now, ReservationStatus.ACTIVE);
+    }
+
+    /** CR-02: staff refuse a pending computer-lab booking; the slot becomes free. */
+    public void reject(AppUser staff, LocalDateTime now) {
+        decide(staff, now, ReservationStatus.REJECTED);
+    }
+
+    private void decide(AppUser staff, LocalDateTime now, ReservationStatus outcome) {
+        requireStatus(ReservationStatus.PENDING_APPROVAL, "Only a booking waiting for approval can be approved or rejected.");
+        if (!staff.isStaff()) {
+            throw new BookingRuleViolation(ViolationCode.NOT_ALLOWED, "Only staff may approve or reject lab bookings.");
+        }
+        if (now.isAfter(startTime)) {
+            throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED, "The booking has already started.");
+        }
+        status = outcome;
+        decidedBy = staff.getUsername();
+        decidedAt = now;
+    }
+
     public TimeSlot slot() {
         return new TimeSlot(startTime, endTime);
     }
 
     /** True while the reservation keeps its room interval from other bookings. */
     public boolean holdsRoom() {
-        return status == ReservationStatus.ACTIVE;
+        return status == ReservationStatus.ACTIVE || status == ReservationStatus.PENDING_APPROVAL;
     }
 
     public Long getId() {
@@ -162,5 +198,13 @@ public class Reservation {
 
     public String getClosedBy() {
         return closedBy;
+    }
+
+    public String getDecidedBy() {
+        return decidedBy;
+    }
+
+    public LocalDateTime getDecidedAt() {
+        return decidedAt;
     }
 }

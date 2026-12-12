@@ -14,6 +14,8 @@ import edu.cbu.swe.nook.persistence.RoomBlockRepository;
 import edu.cbu.swe.nook.persistence.RoomRepository;
 import edu.cbu.swe.nook.persistence.UserRepository;
 import java.time.Clock;
+import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.EnumSet;
 import java.util.List;
@@ -29,7 +31,7 @@ public class ReservationService {
     private static final Logger log = LoggerFactory.getLogger(ReservationService.class);
 
     /** Statuses that keep a room interval occupied. */
-    public static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE);
+    public static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE, ReservationStatus.PENDING_APPROVAL);
 
     private final RoomRepository rooms;
     private final UserRepository users;
@@ -57,6 +59,7 @@ public class ReservationService {
         LocalDateTime now = LocalDateTime.now(clock);
         policy.checkTimeRules(slot);
         policy.checkTiming(slot, now);
+        policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate()));
         if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()
                 || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
@@ -83,9 +86,40 @@ public class ReservationService {
         return ReservationView.of(reservation);
     }
 
+    /** CR-02: staff approve a pending computer-lab booking. */
+    @Transactional
+    public ReservationView approve(String staffUsername, Long reservationId) {
+        Reservation reservation = reservation(reservationId);
+        reservation.approve(user(staffUsername), LocalDateTime.now(clock));
+        log.info("lab booking approved id={} by={}", reservationId, staffUsername);
+        return ReservationView.of(reservation);
+    }
+
+    /** CR-02: staff reject a pending computer-lab booking; the slot becomes free. */
+    @Transactional
+    public ReservationView reject(String staffUsername, Long reservationId) {
+        Reservation reservation = reservation(reservationId);
+        reservation.reject(user(staffUsername), LocalDateTime.now(clock));
+        log.info("lab booking rejected id={} by={}", reservationId, staffUsername);
+        return ReservationView.of(reservation);
+    }
+
+    /** CR-02: pending lab bookings that have not started yet, oldest request first. */
+    @Transactional(readOnly = true)
+    public List<ReservationView> pendingApprovals() {
+        return reservations.findPendingFrom(LocalDateTime.now(clock)).stream().map(ReservationView::of).toList();
+    }
+
     @Transactional(readOnly = true)
     public List<ReservationView> mine(String username) {
         return reservations.findByOwnerUsername(username).stream().map(ReservationView::of).toList();
+    }
+
+    private long minutesHeldOn(AppUser owner, LocalDate day) {
+        return reservations.findOwnedStartingBetween(owner.getId(), day.atStartOfDay(), day.plusDays(1).atStartOfDay(),
+                        HOLDING_STATUSES).stream()
+                .mapToLong(r -> Duration.between(r.getStartTime(), r.getEndTime()).toMinutes())
+                .sum();
     }
 
     private Reservation reservation(Long id) {
