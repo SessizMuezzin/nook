@@ -52,12 +52,18 @@ public class ReservationService {
 
     @Transactional
     public ReservationView book(String username, String roomCode, LocalDateTime start, LocalDateTime end) {
+        return book(username, roomCode, start, end, 1);
+    }
+
+    @Transactional
+    public ReservationView book(String username, String roomCode, LocalDateTime start, LocalDateTime end, int groupSize) {
         AppUser owner = user(username);
         Room room = rooms.findByCodeForUpdate(roomCode)
                 .orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
         TimeSlot slot = new TimeSlot(start, end);
         LocalDateTime now = LocalDateTime.now(clock);
         policy.checkTimeRules(slot);
+        policy.checkCapacity(room, groupSize);
         policy.checkTiming(slot, now);
         policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate()));
         if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()

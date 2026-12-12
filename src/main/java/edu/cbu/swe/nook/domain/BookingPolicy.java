@@ -49,6 +49,19 @@ public class BookingPolicy {
     }
 
     /**
+     * NOOK-17 / SR-20: the group must fit into the room. {@code groupSize} is at least 1.
+     */
+    public void checkCapacity(Room room, int groupSize) {
+        if (groupSize < 1) {
+            throw new BookingRuleViolation(ViolationCode.INVALID_GROUP_SIZE, "A group has at least one person.");
+        }
+        if (groupSize > room.getCapacity()) {
+            throw new BookingRuleViolation(ViolationCode.OVER_CAPACITY,
+                    "Room " + room.getCode() + " has " + room.getCapacity() + " seats; the group has " + groupSize + ".");
+        }
+    }
+
+    /**
      * Checks when the request is made relative to the booking: not in the past and not too far ahead.
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
