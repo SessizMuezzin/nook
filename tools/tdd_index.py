@@ -64,6 +64,10 @@ CYCLES = {
         "A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<201>` – `AdminService.block` "
         "had no horizon check. The boundary day (today + 14) and the moving-clock case passed already, as expected "
         "for an accepting rule that did not exist yet."),
+    "kit-K6": ("NOOK-23", "SR-25 (CR-05, kit K-6)", "PendingLimitApiIT",
+        "With two pending lab requests a third one was stored: `Status expected:<422> but was:<201>` – "
+        "`ReservationService.book` had no limit. The rejected, study-room and lapsed cases passed already, as "
+        "expected for cases that must stay accepted."),
 }
 
 

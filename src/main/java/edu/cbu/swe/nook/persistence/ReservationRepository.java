@@ -55,6 +55,14 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                                            @Param("end") LocalDateTime end,
                                            @Param("statuses") Collection<ReservationStatus> statuses);
 
+    /** NOOK-23 / SR-25: pending requests of one owner that still hold a room (not lapsed, SR-22). */
+    @Query("""
+            select count(r) from Reservation r
+            where r.owner.id = :ownerId and r.status = edu.cbu.swe.nook.domain.ReservationStatus.PENDING_APPROVAL
+              and r.startTime >= :now
+            """)
+    long countPendingOwnedFrom(@Param("ownerId") Long ownerId, @Param("now") LocalDateTime now);
+
     @Query("""
             select r from Reservation r join fetch r.room join fetch r.owner
             where r.status = edu.cbu.swe.nook.domain.ReservationStatus.PENDING_APPROVAL and r.startTime >= :now

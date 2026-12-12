@@ -94,3 +94,19 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Revised tests | New: `BlockHorizonApiIT` (3). Changed: none – `AdminApiIT.blockInThePastIsRefused` still expects `IN_THE_PAST` and passes. Replaced: none |
 | Regression | full `mvnw verify` after GREEN and after REFACTOR: 154 tests, 0 failures (1 PostgreSQL test skipped without Docker) |
 
+---
+
+## CR-05 – At most 2 pending lab requests per student (member kit K-6)
+
+| Field | Value |
+|---|---|
+| Request ID | CR-05 (reserved for kit K-6; CR-08 was used by K-5) |
+| Requester | Team (Sinem Işık, member kit K-6), 12 Dec 2026 |
+| Reason | A student could send any number of lab requests that all wait for approval and hold the lab slots, so a few students could keep the scarce labs blocked until the desk decides |
+| Original criterion (SR-17) | A student's lab booking is stored as `PENDING_APPROVAL` and holds the slot – no limit on how many at a time |
+| Approved change | new SR-25: a third pending lab request that still holds a room → 422 `TOO_MANY_PENDING`; F-1 error list and decision table (C6b / R6b) extended |
+| Impact | New `ViolationCode.TOO_MANY_PENDING` (422 through the existing default in `ApiExceptionHandler`), count query `ReservationRepository.countPendingOwnedFrom`, rule `BookingPolicy.checkPendingLimit` (limit `MAX_PENDING_LAB_REQUESTS` = 2) called from `ReservationService.book` after SR-24. No API shape change, no migration, no UI change (the page already shows the server's message). Concurrency: `book` locks the user row (`findByUsernameForUpdate`), so two requests of the same student are counted one after the other |
+| Client confirmation | **pending** – to be shown in the next client session |
+| Implementation | NOOK-23 RED `791cacd` → GREEN `f6728cd` → REFACTOR `025fa3b` |
+| Revised tests | New: `PendingLimitApiIT` (4). Changed: none. Replaced: none |
+| Regression | full `mvnw verify` after GREEN and after REFACTOR: 81 unit + 77 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker) |

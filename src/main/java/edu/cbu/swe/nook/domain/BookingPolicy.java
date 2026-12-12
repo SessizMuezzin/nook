@@ -6,6 +6,9 @@ import java.time.LocalDateTime;
 /** Pure business rules for a new booking request. No framework code, so it is unit-testable. */
 public class BookingPolicy {
 
+    /** NOOK-23 / SR-25: how many lab requests a student may have waiting for approval at the same time. */
+    public static final int MAX_PENDING_LAB_REQUESTS = 2;
+
     private final BookingRules rules;
 
     public BookingPolicy(BookingRules rules) {
@@ -77,6 +80,19 @@ public class BookingPolicy {
         if (ownerHasOverlappingBooking && !owner.isStaff()) {
             throw new BookingRuleViolation(ViolationCode.OVERLAPS_OWN_BOOKING,
                     "You already have a booking that overlaps this interval.");
+        }
+    }
+
+    /**
+     * NOOK-23 / SR-25: a student may have at most {@link #MAX_PENDING_LAB_REQUESTS} lab requests waiting for
+     * approval. Study rooms and staff are not limited (staff bookings never wait for approval).
+     *
+     * @param pendingRequests the owner's pending requests that still hold a room (lapsed ones do not count, SR-22)
+     */
+    public void checkPendingLimit(AppUser owner, Room room, long pendingRequests) {
+        if (room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff() && pendingRequests >= MAX_PENDING_LAB_REQUESTS) {
+            throw new BookingRuleViolation(ViolationCode.TOO_MANY_PENDING,
+                    "You already have " + MAX_PENDING_LAB_REQUESTS + " lab requests waiting for approval.");
         }
     }
 
