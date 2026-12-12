@@ -17,8 +17,8 @@ their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenar
 | SR-12 | `Reservation.endNow` | ReservationEndNowTest | ReservationLifecycleApiIT | NOOK-8 (`8ee2f98`→`b00edc4`→`a27504a`), NOOK-9 | verified |
 | SR-13 | `AdminService.day` | – | AdminApiIT, DeskAcceptanceIT (AS-3) | NOOK-10 | verified |
 | SR-14 | `AdminService.block/unblock`, `BookingPolicy.checkBlockRules` | BookingPolicyBlockRulesTest | AdminApiIT, AS-3 | NOOK-10 | verified |
-| SR-15 / NFR-03 | `SecurityConfig` (ADR-003) | – | SecurityNfrIT, AdminApiIT | NOOK-5, NOOK-13 (`ef274c9`) | verified |
-| UR-07 / SR-16 | `BookingPolicy.checkDailyQuota`, `ReservationService.minutesHeldOn` | BookingPolicyQuotaTest | QuotaApiIT; FI-02 | NOOK-14 (`7e10545`→`d0b0137`), CR-01 | verified |
+| SR-15 / NFR-03 | `SecurityConfig` (ADR-003), `esc()` in `app.js` | – | SecurityNfrIT, AdminApiIT, `ui_walkthrough_desk.py` | NOOK-5, NOOK-13 (`ef274c9`), NOOK-21 (`3c31714`) | verified |
+| UR-07 / SR-16 | `BookingPolicy.checkDailyQuota`, `ReservationService.minutesHeldOn`, `UserRepository.findByUsernameForUpdate` | BookingPolicyQuotaTest | QuotaApiIT, ConcurrentQuotaIT; FI-02 | NOOK-14 (`7e10545`→`d0b0137`), CR-01; NOOK-21 (`b518446`→`725628f`, `e141d4f`→`1d2e09a`), CR-04 | verified |
 | UR-08 / SR-17 | `Reservation.book` (lab → pending), `holdsRoom()` | ReservationApprovalTest | LabApprovalApiIT | NOOK-15 (`bb94b7d`→`960e31a`), CR-02 | verified |
 | SR-18 | `Reservation.approve/reject`, `AdminController` | ReservationApprovalTest | LabApprovalApiIT | NOOK-15 | verified |
 | SR-19 | `ReservationRepository.findPendingFrom` | – | LabApprovalApiIT | NOOK-15 | verified |
@@ -27,3 +27,8 @@ their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenar
 | NFR-05 | JaCoCo gate in `pom.xml` | all | all | NOOK-1 | verified |
 | NFR-06 | web page | – | usability test (`../testing/usability-test.md`) | – | **not measured** |
 | UR-04 | `ReservationService.mine` | – | ReservationApiIT | NOOK-5 | verified |
+| UR-09 / SR-20 | `BookingPolicy.checkCapacity`, `BookingRequest.groupSize` | BookingPolicyCapacityTest | CapacityApiIT | NOOK-17 (`99d4493`→`07eb65d`), CR-03 | verified |
+| UR-10 / SR-21 | `Reservation.cancel(actor, now, reason)`, V4 `closed_reason`, desk reason field | ReservationCancelReasonTest | ReservationLifecycleApiIT, `ui_walkthrough_desk.py` | NOOK-18 (`9623c8c`→`caa36f9`), NOOK-21 UI | verified |
+| SR-22 | `Reservation.holdsRoomAt(now)` | ReservationApprovalTest | LabApprovalApiIT | NOOK-21 (`ad50a81`→`f73fbf0`), CR-04 | verified |
+| SR-23 | `BookingPolicy.checkRoomOpen`, `Room.deactivate` | BookingPolicyRoomOpenTest | InactiveRoomApiIT | NOOK-19 (`270f430`→`564c7a9`), DEF-04 | verified |
+| UR-11 / SR-24 | `BookingPolicy.checkNoOwnOverlap`, `ReservationRepository.findOwnedOverlapping` | – | OwnOverlapApiIT | NOOK-20 (`b2d3271`→`a7940f9`→`05e7f19`) | verified |

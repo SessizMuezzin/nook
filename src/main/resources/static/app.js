@@ -47,7 +47,7 @@ async function loadGrid() {
     r.slots.map(s => `<td class="${s.state}" title="${hhmm(s.start)}–${hhmm(s.end)} ${s.state.toLowerCase()}" data-room="${r.roomCode}" data-start="${s.start}" data-state="${s.state}"></td>`).join('') + '</tr>').join('');
   $('#grid').innerHTML = `<table class="grid">${head}${rows}</table>`;
   const select = document.querySelector('#block-form select');
-  if (select && !select.options.length) select.innerHTML = rooms.map(r => `<option>${r.roomCode}</option>`).join('');
+  if (select && !select.options.length) select.innerHTML = rooms.map(r => `<option>${esc(r.roomCode)}</option>`).join('');
   paintSelection();
 }
 
@@ -80,6 +80,9 @@ async function confirmBooking() {
   selection = null; refresh();
 }
 
+// Server text (owner names, block reasons) is escaped before it goes into innerHTML (NOOK-21, review finding).
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 async function loadMine() {
   const list = await api('GET', '/api/reservations/mine');
   $('#mine tbody').innerHTML = list.map(r => row(r, false)).join('') || '<tr><td colspan="4" class="hint">No bookings yet.</td></tr>';
@@ -90,15 +93,18 @@ function row(r, withOwner) {
   if (r.status === 'PENDING_APPROVAL') actions = withOwner && isStaff
     ? `<button class="small" data-act="approve" data-id="${r.id}">Approve</button> <button class="small secondary" data-act="reject" data-id="${r.id}">Reject</button>`
     : `<button class="small secondary" data-act="cancel" data-id="${r.id}">Withdraw</button>`;
-  return `<tr><td>${r.roomCode}</td><td>${r.start.substring(0, 10)} ${hhmm(r.start)}–${hhmm(r.end)}</td>` +
-    (withOwner ? `<td>${r.owner}</td>` : '') + `<td>${r.status.replace('_', ' ').toLowerCase()}</td><td>${actions}</td></tr>`;
+  return `<tr><td>${esc(r.roomCode)}</td><td>${r.start.substring(0, 10)} ${hhmm(r.start)}–${hhmm(r.end)}</td>` +
+    (withOwner ? `<td>${esc(r.owner)}</td>` : '') + `<td>${esc(r.status.replace('_', ' ').toLowerCase())}` +
+    (r.closedReason ? ` <small>(${esc(r.closedReason)})</small>` : '') + `</td><td>${actions}</td></tr>`;
 }
 async function onAction(e) {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const staffAct = b.dataset.act === 'approve' || b.dataset.act === 'reject';
   const url = staffAct ? `/api/admin/reservations/${b.dataset.id}/${b.dataset.act}` : `/api/reservations/${b.dataset.id}/${b.dataset.act}`;
   const done = { cancel: 'Booking cancelled.', 'end-now': 'Booking ended; the rest of the slot is free.', approve: 'Lab booking approved.', reject: 'Lab booking rejected.' };
-  try { await api('POST', url); say(done[b.dataset.act]); }
+  // NOOK-18: in the desk list, cancelling someone else's booking sends the reason typed above the list
+  const body = b.dataset.act === 'cancel' && b.closest('#day-list') ? { reason: $('#desk-reason').value } : undefined;
+  try { await api('POST', url, body); say(done[b.dataset.act]); }
   catch (err) { say(err.message, false); }
   refresh();
 }
@@ -107,7 +113,7 @@ async function loadDesk() {
   if (!isStaff) return;
   const day = await api('GET', '/api/admin/day?date=' + $('#day').value);
   const rows = day.reservations.map(r => row(r, true));
-  rows.push(...day.blocks.map(b => `<tr><td>${b.roomCode}</td><td>${hhmm(b.start)}–${hhmm(b.end)}</td><td>${b.createdBy}</td><td>blocked: ${b.reason}</td><td></td></tr>`));
+  rows.push(...day.blocks.map(b => `<tr><td>${esc(b.roomCode)}</td><td>${hhmm(b.start)}–${hhmm(b.end)}</td><td>${esc(b.createdBy)}</td><td>blocked: ${esc(b.reason)}</td><td></td></tr>`));
   $('#day-list tbody').innerHTML = rows.join('') || '<tr><td colspan="5" class="hint">Nothing booked on this day.</td></tr>';
 }
 async function block(e) {

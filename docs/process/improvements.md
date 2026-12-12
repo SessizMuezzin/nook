@@ -35,3 +35,17 @@ the observation that triggered it and the artefact that shows the change.
 - **Planned action:** reviewers per range (`review-guide.md`) and a fixed review slot in the two weekly
   afternoons. **Before/after numbers** (PR waiting time) come from `tools/flow_metrics.py` once the PRs are
   reviewed – fill in the week 6 report with the measured values.
+
+## P-5 – Independent review before a release (after DEF-07…DEF-09)
+- **Before:** requirements were marked "verified" when our own tests passed. 87 → 121 green tests, coverage
+  98–99 %, and still three behaviour defects: a lab blocked by an undecided request after its start, ended-early
+  time lost from the quota, and a quota race across rooms.
+- **Change:** an independent requirement review and an independent code review were run on 10 Dec 2026
+  (by AI agents that had not written the work – see the records); DoD 1.3 rule 9 adds two review questions
+  ("after the start/end?", "two requests at once?"), and statuses that rest on an unanswered client
+  question are now "verified (assumption)".
+- **After:** the three defects were reproduced by failing tests first (cycles 14–16: e.g. 4 of 4 concurrent
+  requests accepted in 5/5 runs) and fixed; plus DEF-10 (script injection) and DEF-11 (a test that could not
+  fail) were found and fixed. Evidence: `../requirements/validation-review.md`,
+  `reviews/ai-review-NOOK-2-to-15.md`, `defect-log.md`, release v0.3.0.
+- **Still to do:** the course asks for a human independent review (instructor / another team) – Review 2.

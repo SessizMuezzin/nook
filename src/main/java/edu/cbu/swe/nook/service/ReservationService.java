@@ -33,6 +33,10 @@ public class ReservationService {
     /** Statuses that keep a room interval occupied. */
     public static final Set<ReservationStatus> HOLDING_STATUSES = EnumSet.of(ReservationStatus.ACTIVE, ReservationStatus.PENDING_APPROVAL);
 
+    /** Statuses whose (possibly shortened) interval counts towards the daily quota. */
+    private static final Set<ReservationStatus> QUOTA_STATUSES =
+            EnumSet.of(ReservationStatus.ACTIVE, ReservationStatus.PENDING_APPROVAL, ReservationStatus.ENDED_EARLY);
+
     private final RoomRepository rooms;
     private final UserRepository users;
     private final ReservationRepository reservations;
@@ -57,7 +61,8 @@ public class ReservationService {
 
     @Transactional
     public ReservationView book(String username, String roomCode, LocalDateTime start, LocalDateTime end, int groupSize) {
-        AppUser owner = user(username);
+        AppUser owner = users.findByUsernameForUpdate(username)
+                .orElseThrow(() -> new NotFoundException("Unknown user " + username));
         Room room = rooms.findByCodeForUpdate(roomCode)
                 .orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
         TimeSlot slot = new TimeSlot(start, end);
@@ -66,15 +71,16 @@ public class ReservationService {
         policy.checkTimeRules(slot);
         policy.checkCapacity(room, groupSize);
         policy.checkTiming(slot, now);
-        policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate()));
-        if (!reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).isEmpty()
+        policy.checkDailyQuota(owner, slot, minutesHeldOn(owner, start.toLocalDate(), now));
+        if (reservations.findOverlapping(room.getId(), start, end, HOLDING_STATUSES).stream().anyMatch(r -> r.holdsRoomAt(now))
                 || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
                     "Room " + roomCode + " is not available in this interval.");
         }
         // After the room check on purpose: if the room itself is taken, "not available" is the useful answer.
         policy.checkNoOwnOverlap(owner,
-                !reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).isEmpty());
+                reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).stream()
+                        .anyMatch(r -> r.holdsRoomAt(now)));
         Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
         log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
         return ReservationView.of(saved);
@@ -130,9 +136,10 @@ public class ReservationService {
         return reservations.findByOwnerUsername(username).stream().map(ReservationView::of).toList();
     }
 
-    private long minutesHeldOn(AppUser owner, LocalDate day) {
+    private long minutesHeldOn(AppUser owner, LocalDate day, LocalDateTime now) {
         return reservations.findOwnedStartingBetween(owner.getId(), day.atStartOfDay(), day.plusDays(1).atStartOfDay(),
-                        HOLDING_STATUSES).stream()
+                        QUOTA_STATUSES).stream()
+                .filter(r -> r.countsTowardsQuotaAt(now))
                 .mapToLong(r -> Duration.between(r.getStartTime(), r.getEndTime()).toMinutes())
                 .sum();
     }

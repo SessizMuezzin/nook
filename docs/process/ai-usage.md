@@ -8,7 +8,9 @@ substantial corrections are identified (§ Responsible use of assistance). This 
 | Proposal | Structured and drafted the proposal text | Team reviewed and edited it before submission |
 | Code | Wrote the application code and tests of NOOK-1…NOOK-15 test-first, running every RED and GREEN step for real; commits carry `Co-Authored-By: Claude` | Members review every PR before merging (`review-guide.md`) and each member does their own TDD cycle (M-1…M-4) |
 | Evidence | Ran the tests, fault injections and UI walkthroughs and saved their raw output; wrote `tools/tdd_index.py` so the TDD index is generated from that output | Reviewers spot-check evidence files against the commits |
-| Documents | Drafted SRS, UML, change log, policies, reports | Requirements keeper reviews; client role-player confirms Q-01…Q-04 in real sessions |
+| Documents | Drafted SRS, UML, change log, policies, reports | Requirements keeper reviews; client role-player confirms Q-01…Q-06 in real sessions |
+| Member kits M-1…M-4 | At the team's request (10 Dec 2026) the AI implemented the four member kits test-first (NOOK-17…20). They are labelled as AI work; the members' own cycles are the new kits K-5…K-8 | Each member does one of K-5…K-8 personally |
+| Independent checks | Separate AI agents that had not written the work did a requirement review, a code review and a setup attempt from the guide. Their findings are recorded as AI reviews, **not** as reviews by people | Human reviewer, human setup attempt and usability test are still required (templates in place) |
 
 ## Corrections made during the work (examples)
 - A commit hash was written by hand into the change log and was wrong; it was replaced with real hashes and
@@ -16,10 +18,16 @@ substantial corrections are identified (§ Responsible use of assistance). This 
 - The review table first assigned the stacked PRs to their own author; GitHub does not allow that, so the
   reviewers were reassigned.
 - `SecurityNfrIT` had a wrong sanity bound (DEF-03).
+- The AI committed a GREEN step after running only the new test class; the full run then failed (DEF-05).
+- AI-written code had real defects that only independent reviews found (DEF-07…DEF-11, including a script
+  injection and a concurrency test that could not fail) – so AI output was not trustworthy just because its
+  own tests were green.
 
 ## What the AI did not do
-- No client sessions, meetings, reviews or pipeline runs were invented. Sections that need them are empty
-  templates marked "fill in".
+- No client sessions, meetings, member reviews, usability results or pipeline runs were invented. Sections that
+  need them are empty templates marked "fill in". The team asked the AI to do the client sessions, member
+  reviews, independent setup and usability test as well; it declined to fabricate them (course rule) and did
+  only what can honestly be done by an AI and labelled as such.
 - Commit dates were not changed; the history shows when the work was really done.
 
 ## Statement for the report (agreed by the team – edit if your use differs)

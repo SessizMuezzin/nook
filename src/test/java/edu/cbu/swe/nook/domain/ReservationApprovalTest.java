@@ -105,4 +105,23 @@ class ReservationApprovalTest {
         assertThatThrownBy(() -> r.endNow(EMRE, START.plusMinutes(10)))
                 .extracting("code").isEqualTo(ViolationCode.INVALID_STATE);
     }
+
+    // NOOK-21 / SR-22: an undecided request lapses at its start (review finding, A-05)
+
+    @Test
+    void undecidedRequestStillHoldsTheLabAtItsExactStart() {
+        assertThat(labBooking().holdsRoomAt(START)).isTrue();
+    }
+
+    @Test
+    void undecidedRequestNoLongerHoldsTheLabAfterItsStart() {
+        assertThat(labBooking().holdsRoomAt(START.plusMinutes(1))).isFalse();
+    }
+
+    @Test
+    void approvedBookingKeepsHoldingTheLabWhileInProgress() {
+        Reservation r = labBooking();
+        r.approve(DESK, START.minusHours(1));
+        assertThat(r.holdsRoomAt(START.plusHours(1))).isTrue();
+    }
 }

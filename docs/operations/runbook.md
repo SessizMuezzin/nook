@@ -31,7 +31,7 @@ automatically** and exit with status 1.
 tools/deploy.sh "$(cat .deploy/previous)"      # or name the tag: tools/deploy.sh ghcr.io/<owner>/nook:v0.1.0
 ```
 Then `tools/smoke.sh`. The rehearsal of the whole path is the **Rollback drill** workflow
-(GitHub → Actions → *Rollback drill* → Run workflow, inputs current `v0.2.0`, previous `v0.1.0`):
+(GitHub → Actions → *Rollback drill* → Run workflow, inputs current `v0.3.0`, previous `v0.2.0` – or `v0.2.0` / `v0.1.0`):
 deploy previous → create a booking → upgrade → simulate a failed release → automatic rollback → manual
 rollback → booking still present at every step.
 
@@ -41,6 +41,7 @@ migrations (`ignore-migration-patterns: "*:future"`), so v0.1.0 runs on the v0.2
 the statuses `PENDING_APPROVAL`/`REJECTED` (CR-02) do not exist in v0.1.0, so loading such a row there fails
 (e.g. "my bookings" of that student). Before rolling back past v0.2.0, decide all pending lab requests in the
 desk view; rejected rows remain a known limitation of a rollback (not tested by the drill, which uses a study room).
+v0.3.0 → v0.2.0 is safe: V4 only adds the nullable `closed_reason` column, which v0.2.0 ignores.
 
 ## Reset
 `docker compose down -v` deletes the database volume; the next start recreates schema and seed data.
