@@ -4,7 +4,7 @@
 |---|---|
 | Product | Nook – study room and computer-lab reservation |
 | Course topic | Topic 1: Study Room and Laboratory Reservation |
-| Document version | 1.4 (baseline 1.0 + CR-01 + CR-02 + CR-03 + CR-04 and independent review 1, CR-08; see §11) |
+| Document version | 1.5 (baseline 1.0 + CR-01 + CR-02 + CR-03 + CR-04 and independent review 1, CR-05, CR-08; see §11) |
 | Owner | Requirements keeper (Umut Türk); every member edits through pull requests |
 | Structure | Educational adaptation of the Chapter 4 (Sommerville) SRS outline; ISO/IEC/IEEE 29148 used as a reference for requirement quality, not as a compliance claim |
 
@@ -183,6 +183,7 @@ Business rules (BR) are the domain rules behind the system requirements; tests n
 | SR-22 | *(CR-04)* A pending booking holds the room only while now ≤ start; afterwards it has lapsed: it no longer blocks the room, counts towards no quota and can no longer be decided. | S, F | A-05, review 1 #1 | M | SR-17 | verified (assumption A-05) | 1.3 | ReservationApprovalTest, LabApprovalApiIT |
 | SR-23 | A booking for a closed (inactive) room shall be rejected with 409 `ROOM_NOT_AVAILABLE` ("Room … is closed"), even if the client knows the room code. | S, F | BR-13, DEF-04 | M | SR-03 | verified | 1.3 | BookingPolicyRoomOpenTest, InactiveRoomApiIT |
 | SR-24 | *(CR-03)* A student's request that overlaps another booking of the same student that holds a room, in any room, shall be rejected with 422 `OVERLAPS_OWN_BOOKING` (checked after SR-03, so a taken room still answers 409). Touching intervals are allowed; staff are exempt. | S, F, D | BR-14, UR-11 | S | SR-03 | verified | 1.3 | OwnOverlapApiIT |
+| SR-25 | *(CR-05)* A student who already has 2 lab requests in `PENDING_APPROVAL` that still hold a room (not lapsed, SR-22) shall get 422 `TOO_MANY_PENDING` for a third `COMPUTER_LAB` request, and nothing is stored (checked after SR-24). Rejected, approved and lapsed requests do not count; study rooms and staff are not limited. | S, F | BR-11, UR-08 | S | SR-17, SR-22 | verified | 1.5 | PendingLimitApiIT |
 | SR-28 | *(CR-08)* The start **date** of a maintenance block shall be at most today + 14, as for bookings (SR-08); later dates are 422 `BEYOND_BOOKING_HORIZON` and no block is stored. | S, F | UR-06, BR-06 | S | SR-14 | verified | 1.4 | BlockHorizonApiIT |
 
 ### 6.1 Form-based specifications
@@ -201,7 +202,7 @@ Business rules (BR) are the domain rules behind the system requirements; tests n
 | Pre-condition | User signed in (whether the interval is free is *checked* in step 8, not assumed) |
 | Post-condition | Exactly one new booking holds the interval; nothing else changed |
 | Side effects | Log line `booking created id=… room=… owner=…`; slot shows BOOKED in the grid |
-| Errors | 400 malformed body · 401 not signed in · 404 unknown room · 409 `ROOM_NOT_AVAILABLE` (taken or closed) · 422 `INVALID_INTERVAL`, `OUTSIDE_OPENING_HOURS`, `NOT_ON_GRID`, `INVALID_DURATION`, `INVALID_GROUP_SIZE`, `OVER_CAPACITY`, `IN_THE_PAST`, `BEYOND_BOOKING_HORIZON`, `QUOTA_EXCEEDED`, `OVERLAPS_OWN_BOOKING` |
+| Errors | 400 malformed body · 401 not signed in · 404 unknown room · 409 `ROOM_NOT_AVAILABLE` (taken or closed) · 422 `INVALID_INTERVAL`, `OUTSIDE_OPENING_HOURS`, `NOT_ON_GRID`, `INVALID_DURATION`, `INVALID_GROUP_SIZE`, `OVER_CAPACITY`, `IN_THE_PAST`, `BEYOND_BOOKING_HORIZON`, `QUOTA_EXCEEDED`, `OVERLAPS_OWN_BOOKING`, `TOO_MANY_PENDING` |
 
 **F-2 Cancel a booking** (SR-11)
 
@@ -230,22 +231,23 @@ Business rules (BR) are the domain rules behind the system requirements; tests n
 
 Conditions are evaluated top to bottom; "–" means *not evaluated / irrelevant*.
 
-| Rule | R1 | R2 | R2a | R3 | R3a | R4 | R5 | R6 | R6a | R7 | R8 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| C1 Signed in with valid credentials | N | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
-| C2 Room exists | – | N | Y | Y | Y | Y | Y | Y | Y | Y | Y |
-| C2a Room open (SR-23) | – | – | N | Y | Y | Y | Y | Y | Y | Y | Y |
-| C3 Interval, hours, grid, duration valid (SR-04..06) | – | – | – | N | Y | Y | Y | Y | Y | Y | Y |
-| C3a Group size 1..capacity (SR-20) | – | – | – | – | N | Y | Y | Y | Y | Y | Y |
-| C4 Not in past, within horizon (SR-07, 08) | – | – | – | – | – | N | Y | Y | Y | Y | Y |
-| C5 Requester is a student over the daily quota (SR-16) | – | – | – | – | – | – | Y | N | N | N | N |
-| C6 Overlaps a holding booking or a block of the room (SR-03) | – | – | – | – | – | – | – | Y | N | N | N |
-| C6a Student overlaps own holding booking elsewhere (SR-24) | – | – | – | – | – | – | – | – | Y | N | N |
-| C7 Student booking a COMPUTER_LAB (SR-17) | – | – | – | – | – | – | – | – | – | Y | N |
-| **Outcome** | 401 | 404 | 409 `ROOM_NOT_AVAILABLE` (closed) | 422 rule code | 422 `INVALID_GROUP_SIZE` / `OVER_CAPACITY` | 422 `IN_THE_PAST` / `BEYOND_BOOKING_HORIZON` | 422 `QUOTA_EXCEEDED` | 409 `ROOM_NOT_AVAILABLE` | 422 `OVERLAPS_OWN_BOOKING` | 201 `PENDING_APPROVAL` | 201 `ACTIVE` |
+| Rule | R1 | R2 | R2a | R3 | R3a | R4 | R5 | R6 | R6a | R6b | R7 | R8 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 Signed in with valid credentials | N | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| C2 Room exists | – | N | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| C2a Room open (SR-23) | – | – | N | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| C3 Interval, hours, grid, duration valid (SR-04..06) | – | – | – | N | Y | Y | Y | Y | Y | Y | Y | Y |
+| C3a Group size 1..capacity (SR-20) | – | – | – | – | N | Y | Y | Y | Y | Y | Y | Y |
+| C4 Not in past, within horizon (SR-07, 08) | – | – | – | – | – | N | Y | Y | Y | Y | Y | Y |
+| C5 Requester is a student over the daily quota (SR-16) | – | – | – | – | – | – | Y | N | N | N | N | N |
+| C6 Overlaps a holding booking or a block of the room (SR-03) | – | – | – | – | – | – | – | Y | N | N | N | N |
+| C6a Student overlaps own holding booking elsewhere (SR-24) | – | – | – | – | – | – | – | – | Y | N | N | N |
+| C6b Student already has 2 pending lab requests and asks for a COMPUTER_LAB (SR-25) | – | – | – | – | – | – | – | – | – | Y | N | N |
+| C7 Student booking a COMPUTER_LAB (SR-17) | – | – | – | – | – | – | – | – | – | – | Y | N |
+| **Outcome** | 401 | 404 | 409 `ROOM_NOT_AVAILABLE` (closed) | 422 rule code | 422 `INVALID_GROUP_SIZE` / `OVER_CAPACITY` | 422 `IN_THE_PAST` / `BEYOND_BOOKING_HORIZON` | 422 `QUOTA_EXCEEDED` | 409 `ROOM_NOT_AVAILABLE` | 422 `OVERLAPS_OWN_BOOKING` | 422 `TOO_MANY_PENDING` | 201 `PENDING_APPROVAL` | 201 `ACTIVE` |
 
 Verification: R1 ReservationApiIT.anonymous… · R2 unknownRoomReturns404 · R2a InactiveRoomApiIT · R3 ruleViolationReturns422WithCode ·
-R3a CapacityApiIT · R4 BookingPolicyTimingTest · R5 QuotaApiIT · R6 ReservationApiIT.overlapping… · R6a OwnOverlapApiIT ·
+R3a CapacityApiIT · R4 BookingPolicyTimingTest · R5 QuotaApiIT · R6 ReservationApiIT.overlapping… · R6a OwnOverlapApiIT · R6b PendingLimitApiIT ·
 R7 LabApprovalApiIT · R8 studentBooksAFreeRoom.
 
 ---
@@ -311,5 +313,6 @@ reservation state machine) and the architecture in `../design/architecture.md`.
 | 1.2 | 10 Dec 2026 | CR-02 approval for computer labs | new UR-08, SR-17..19; **changed SR-10, SR-11** |
 | 1.3 | 10 Dec 2026 | CR-03 team requirements (member kits), CR-04 review fixes, independent review 1 (`validation-review.md`) | new UR-09..11, SR-20..24, BR table, glossary; **changed SR-04, SR-08, SR-09, SR-11, SR-12, SR-14, SR-16, SR-18, SR-19**, NFR-01/03/04/06 |
 | 1.4 | 12 Dec 2026 | CR-08 maintenance blocks at most 14 days ahead (member kit K-5, NOOK-22) | new SR-28; **changed SR-14** |
+| 1.5 | 12 Dec 2026 | CR-05 at most 2 pending lab requests per student (member kit K-6, NOOK-23) | new SR-25; F-1 errors and decision table (C6b / R6b) |
 
 Details, impact and decisions: `change-log.md`.

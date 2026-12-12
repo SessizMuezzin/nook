@@ -32,6 +32,7 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 15 | NOOK-21 | SR-16 (CR-04, review) | QuotaApiIT | `b518446` (5 run, 1 failed) | `725628f` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | 16 | NOOK-21 | SR-16, SR-09 (CR-04, review) | ConcurrentQuotaIT | `e141d4f` (5 run, 5 failed) | `1d2e09a` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted) |
+| 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
@@ -164,4 +165,12 @@ A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<
 - **green** – commit `85ed0f9` (2026-12-12): 3 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K5/green.txt)
 - **red** – commit `8741247` (2026-12-12): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/kit-K5/red.txt)
 - **refactor** – commit `8122d28` (2026-12-12): 3 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K5/refactor.txt)
+
+### Cycle 18 – NOOK-23, SR-25 (CR-05, kit K-6)
+
+With two pending lab requests a third one was stored: `Status expected:<422> but was:<201>` – `ReservationService.book` had no limit. The rejected, study-room and lapsed cases passed already, as expected for cases that must stay accepted.
+
+- **green** – commit `f6728cd` (2026-12-12): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K6/green.txt)
+- **red** – commit `791cacd` (2026-12-12): 4 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/kit-K6/red.txt)
+- **refactor** – commit `025fa3b` (2026-12-12): 4 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K6/refactor.txt)
 
