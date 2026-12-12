@@ -72,6 +72,9 @@ public class ReservationService {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
                     "Room " + roomCode + " is not available in this interval.");
         }
+        // After the room check on purpose: if the room itself is taken, "not available" is the useful answer.
+        policy.checkNoOwnOverlap(owner,
+                !reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).isEmpty());
         Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
         log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
         return ReservationView.of(saved);

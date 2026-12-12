@@ -44,6 +44,17 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
                                                @Param("dayEnd") LocalDateTime dayEnd,
                                                @Param("statuses") Collection<ReservationStatus> statuses);
 
+    /** NOOK-20: bookings of one owner in the given states that overlap [start, end), in any room. */
+    @Query("""
+            select r from Reservation r
+            where r.owner.id = :ownerId and r.status in :statuses
+              and r.startTime < :end and r.endTime > :start
+            """)
+    List<Reservation> findOwnedOverlapping(@Param("ownerId") Long ownerId,
+                                           @Param("start") LocalDateTime start,
+                                           @Param("end") LocalDateTime end,
+                                           @Param("statuses") Collection<ReservationStatus> statuses);
+
     @Query("""
             select r from Reservation r join fetch r.room join fetch r.owner
             where r.status = edu.cbu.swe.nook.domain.ReservationStatus.PENDING_APPROVAL and r.startTime > :now
