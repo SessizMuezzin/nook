@@ -1,0 +1,33 @@
+# Test environment: application + PostgreSQL. Start with `docker compose up -d`, reset with `docker compose down -v`.
+# NOOK_IMAGE selects the release to run (default: build from this folder).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: nook
+      POSTGRES_USER: nook
+      POSTGRES_PASSWORD: ${NOOK_DB_PASSWORD:-nook-local-only}
+    volumes:
+      - nook-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nook -d nook"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    image: ${NOOK_IMAGE:-nook:local}
+    build:
+      context: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: ${NOOK_DB_URL:-jdbc:postgresql://db:5432/nook}
+      SPRING_DATASOURCE_USERNAME: nook
+      SPRING_DATASOURCE_PASSWORD: ${NOOK_DB_PASSWORD:-nook-local-only}
+    ports:
+      - "${NOOK_PORT:-8080}:8080"
+
+volumes:
+  nook-db:

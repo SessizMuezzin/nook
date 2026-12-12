@@ -69,6 +69,13 @@ public class AdminService {
     }
 
     @Transactional
+    public void unblock(String staffUsername, Long blockId) {
+        RoomBlock block = blocks.findById(blockId).orElseThrow(() -> new NotFoundException("Unknown block " + blockId));
+        blocks.delete(block);
+        log.info("room block removed id={} by={}", blockId, staffUsername);
+    }
+
+    @Transactional
     public BlockView block(String staffUsername, String roomCode, LocalDateTime start, LocalDateTime end, String reason) {
         Room room = rooms.findByCodeForUpdate(roomCode).orElseThrow(() -> new NotFoundException("Unknown room " + roomCode));
         TimeSlot slot = new TimeSlot(start, end);

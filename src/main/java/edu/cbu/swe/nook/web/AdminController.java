@@ -10,7 +10,9 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -35,6 +37,12 @@ public class AdminController {
     @GetMapping("/day")
     public AdminService.DayOverview day(@RequestParam LocalDate date) {
         return service.day(date);
+    }
+
+    @DeleteMapping("/blocks/{id}")
+    public ResponseEntity<Void> unblock(@PathVariable Long id, Principal principal) {
+        service.unblock(principal.getName(), id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/blocks")
