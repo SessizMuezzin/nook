@@ -17,7 +17,7 @@ they are deliberate faults, not defects that happened.
 | DEF-10 | Defect (security) | Block reasons and names were inserted into the page as HTML (script injection in the desk view) | Code review | NFR-03 | `innerHTML` with unescaped server text | Security | High | `esc()` for all server text – `3c31714` | `ui_walkthrough_desk.py`: `<img onerror>` shown as text, script not run |
 | DEF-11 | Defect (in a test) | `PostgresPersistenceIT` could not detect a race: requests ran one after another | Code review | NFR-02 | `join` inside the same stream as `supplyAsync` | Test logic | Medium | Latch + futures collected first – `3c31714` | runs in CI (Docker) |
 | DEF-12 | Defect (in CI) | Deploy step claimed "automatic rollback" although a fresh runner has no previous release | Code review | NFR-04 | Misleading step; rollback only exercised by the drill | Process/CI | Low | Step renamed, comment points to rollback-drill – `3c31714` | – |
-| DEF-13 | Defect (in CI) | First CI runs on GitHub failed in 1 s: `./mvnw: Permission denied` (exit 126), no test ran | First pipeline run (10 Dec 2026) | NFR-04, whole pipeline | Repository created on Windows; git stored `mvnw` and `tools/*.sh` as 100644 | Process/CI | High | Executable bit set: `mvnw` on NOOK-27 (PR #22), scripts on NOOK-12 | CI run 48624870857 on NOOK-27: success |
+| DEF-13 | Defect (in CI) | First CI runs on GitHub failed in 1 s: `./mvnw: Permission denied` (exit 126), no test ran | First pipeline run (10 Dec 2026) | NFR-04, whole pipeline | Repository created on Windows; git stored `mvnw` and `tools/*.sh` as 100644 | Process/CI | High | Executable bit set: `mvnw` on NOOK-27 (PR #22); scripts first on NOOK-12, which did not reach main (see 12 Dec below), then PR #24 | CI run 48624870857 on NOOK-27: success; scripts: after PR #24 is merged |
 | FI-01 | Exercise | Removed the room row lock | Controlled fault injection | SR-09 | – | Concurrency | – | Discarded worktree | ConcurrentBookingIT failed 5/5 with the fault (3–8 double bookings), passes 5/5 restored – `evidence/fault-injection/FI-01-remove-room-lock/` |
 | FI-02 | Exercise | Quota `>` changed to `>=` | Controlled fault injection | SR-16 | – | Boundary | – | Discarded worktree | Exact-boundary test failed; restored 32/32 – `evidence/fault-injection/FI-02-quota-boundary/` |
 
@@ -43,6 +43,11 @@ Genuine failures from GitHub Actions (repository pushed 10 Dec 2026).
 | [48624402816](https://github.com/SessizMuezzin/nook/actions/runs/48624402816) | v0.2.0 | failure | DEF-13 | as above |
 | [48624408245](https://github.com/SessizMuezzin/nook/actions/runs/48624408245) | v0.3.0 | failure | DEF-13 | as above |
 | [48624870857](https://github.com/SessizMuezzin/nook/actions/runs/48624870857) | NOOK-27 | success | – | confirms the fix |
+| [48961443354](https://github.com/SessizMuezzin/nook/actions/runs/48961443354) | main (12 Dec) | failure | DEF-13 again, deploy step: `tools/deploy.sh: Permission denied`. Build, tests and acceptance passed. The script fix sat on NOOK-12 and never reached main, because PRs #10–#15 were merged into their intermediate branches instead of main (brought in later by PR #23) | PR #24 |
 
-Open issue: pull-request events (opened, reopened, synchronize) did not start runs on 10 Dec; runs were started
-by hand (`workflow_dispatch`). Check again after PR #22 is merged.
+Pull-request events did not start runs on 10 Dec; runs were started by hand (`workflow_dispatch`). On 12 Dec
+push and pull_request events started runs by themselves (e.g. 48960701248, 48961911272), so the issue is closed.
+
+Process lesson (12 Dec): in a stack of PRs, merging one without deleting its branch leaves the next PR pointed at
+the old intermediate branch. Twice (#10–#15, #20) work was merged there instead of main and had to be brought in
+with a catch-up PR (#23, #25). Rule: before *Merge*, check the PR says "into main"; after merging, delete the branch.
