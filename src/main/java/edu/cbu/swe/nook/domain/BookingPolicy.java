@@ -81,16 +81,17 @@ public class BookingPolicy {
     }
 
     /**
-     * Checks when the request is made relative to the booking: not in the past and not too far ahead.
+     * Checks when the request is made relative to the booking or block: not in the past and not too far ahead
+     * (SR-08 for bookings, SR-25 for maintenance blocks).
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
     public void checkTiming(TimeSlot requested, LocalDateTime now) {
         if (requested.start().isBefore(now)) {
-            throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A booking cannot start in the past.");
+            throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A booking or block cannot start in the past.");
         }
         if (requested.start().toLocalDate().isAfter(now.toLocalDate().plusDays(rules.horizonDays()))) {
             throw new BookingRuleViolation(ViolationCode.BEYOND_BOOKING_HORIZON,
-                    "Bookings can be made at most " + rules.horizonDays() + " days ahead.");
+                    "Bookings and blocks can start at most " + rules.horizonDays() + " days ahead.");
         }
     }
 

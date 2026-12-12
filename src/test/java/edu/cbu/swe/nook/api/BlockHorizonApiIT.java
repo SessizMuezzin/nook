@@ -10,7 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * NOOK-22 / SR-25 (kit K-5): a maintenance block may start at most 14 days ahead, like a booking (SR-05).
+ * NOOK-22 / SR-25 (kit K-5): a maintenance block may start at most 14 days ahead, like a booking (SR-08).
  * "Now" is 2026-12-15 09:00, so 2026-12-29 is the last allowed day and 2026-12-30 is the first refused one.
  */
 class BlockHorizonApiIT extends IntegrationTestBase {
