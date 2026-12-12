@@ -100,8 +100,8 @@ MEETINGS_DIR = ROOT / "docs" / "meetings"
 # Real meetings with their real screenshots. Only add a meeting that took place, with its real date.
 MEETINGS = {
     "Weeks 1–2": {
-        "images": ["weeks-1-2-meeting-2026-12-05.png"],
-        "date": "5 Dec 2026 (online, Google Meet)",
+        "images": ["weeks-1-2-meeting-2026-11-28.png"],
+        "date": "28 Nov 2026 (online, Google Meet)",
         "participants": "Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4",
     },
     "Weeks 3–4": {
@@ -282,7 +282,6 @@ def progress_report():
 
     d.add_heading("8. Meetings – weeks 1–2", 1)
     screenshot_slot(d, "Weeks 1–2", "Team meeting / client session in weeks 1–2")
-    screenshot_slot(d, "Weeks 3–4", "Team meeting in week 3 (weeks 3–4 slot)")
 
     d.add_heading("9. Risks and remaining scope forecast", 1)
     table(d, ["Risk", "Status"], [

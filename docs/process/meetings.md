@@ -10,11 +10,11 @@
 
 **Meeting screenshot:**
 
-![Meeting 5 Dec 2026 – participants](../meetings/weeks-1-2-meeting-2026-12-05.png)
+![Meeting 28 Nov 2026 – participants](../meetings/weeks-1-2-meeting-2026-11-28.png)
 
 | Field | Fill in |
 |---|---|
-| Date(s) | 5 Dec 2026 (online, Google Meet) |
+| Date(s) | 28 Nov 2026 (online, Google Meet) |
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting / client session (role-play) / flow review |
 | What we looked at | |
