@@ -72,8 +72,10 @@ function paintSelection() {
 }
 async function confirmBooking() {
   try {
-    await api('POST', '/api/reservations', { roomCode: selection.room, start: selection.start, end: selection.end });
-    say(`Booked ${selection.room} ${hhmm(selection.start)}–${hhmm(selection.end)}.`);
+    const r = await api('POST', '/api/reservations', { roomCode: selection.room, start: selection.start, end: selection.end });
+    say(r.status === 'PENDING_APPROVAL'
+      ? `Requested ${selection.room} ${hhmm(selection.start)}–${hhmm(selection.end)}. Computer labs need desk approval.`
+      : `Booked ${selection.room} ${hhmm(selection.start)}–${hhmm(selection.end)}.`);
   } catch (err) { say(err.message, false); }
   selection = null; refresh();
 }
@@ -83,14 +85,20 @@ async function loadMine() {
   $('#mine tbody').innerHTML = list.map(r => row(r, false)).join('') || '<tr><td colspan="4" class="hint">No bookings yet.</td></tr>';
 }
 function row(r, withOwner) {
-  const actions = r.status === 'ACTIVE'
-    ? `<button class="small secondary" data-act="cancel" data-id="${r.id}">Cancel</button> <button class="small secondary" data-act="end-now" data-id="${r.id}">End now</button>` : '';
+  let actions = '';
+  if (r.status === 'ACTIVE') actions = `<button class="small secondary" data-act="cancel" data-id="${r.id}">Cancel</button> <button class="small secondary" data-act="end-now" data-id="${r.id}">End now</button>`;
+  if (r.status === 'PENDING_APPROVAL') actions = withOwner && isStaff
+    ? `<button class="small" data-act="approve" data-id="${r.id}">Approve</button> <button class="small secondary" data-act="reject" data-id="${r.id}">Reject</button>`
+    : `<button class="small secondary" data-act="cancel" data-id="${r.id}">Withdraw</button>`;
   return `<tr><td>${r.roomCode}</td><td>${r.start.substring(0, 10)} ${hhmm(r.start)}–${hhmm(r.end)}</td>` +
     (withOwner ? `<td>${r.owner}</td>` : '') + `<td>${r.status.replace('_', ' ').toLowerCase()}</td><td>${actions}</td></tr>`;
 }
 async function onAction(e) {
   const b = e.target.closest('button[data-act]'); if (!b) return;
-  try { await api('POST', `/api/reservations/${b.dataset.id}/${b.dataset.act}`); say(b.dataset.act === 'cancel' ? 'Booking cancelled.' : 'Booking ended; the rest of the slot is free.'); }
+  const staffAct = b.dataset.act === 'approve' || b.dataset.act === 'reject';
+  const url = staffAct ? `/api/admin/reservations/${b.dataset.id}/${b.dataset.act}` : `/api/reservations/${b.dataset.id}/${b.dataset.act}`;
+  const done = { cancel: 'Booking cancelled.', 'end-now': 'Booking ended; the rest of the slot is free.', approve: 'Lab booking approved.', reject: 'Lab booking rejected.' };
+  try { await api('POST', url); say(done[b.dataset.act]); }
   catch (err) { say(err.message, false); }
   refresh();
 }
