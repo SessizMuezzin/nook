@@ -8,27 +8,31 @@
 
 ## Weeks 1–2
 
-**Meeting screenshot:** `[ PASTE SCREENSHOT – weeks 1–2 ]` → file: `docs/meetings/weeks-1-2.png`
+**Meeting screenshot:**
+
+![Meeting 28 Nov 2026, 12:45 – participants](../meetings/weeks-1-2-meeting-2026-11-28.png)
 
 | Field | Fill in |
 |---|---|
-| Date(s) | |
-| Participants | |
-| Type | team meeting / client session (role-play) / flow review |
-| What we looked at | board, open PRs, client questions Q-01…Q-04 |
+| Date(s) | 28 Nov 2026, 12:45 (online, Google Meet) |
+| Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
+| Type | team meeting |
+| What we looked at | |
 | Decisions | |
 | Flow review: WIP, oldest item, bottleneck | |
 | Action items (owner, due) | |
 
 ## Weeks 3–4
 
-**Meeting screenshot:** `[ PASTE SCREENSHOT – weeks 3–4 ]` → file: `docs/meetings/weeks-3-4.png`
+**Meeting screenshot:**
+
+![Meeting 10 Dec 2026 – 20:25](../meetings/weeks-3-4-meeting-2026-12-10.jpeg)
 
 | Field | Fill in |
 |---|---|
-| Date(s) | |
-| Participants | |
-| Type | |
+| Date(s) | 10 Dec 2026, 20:25 (online, Google Meet) |
+| Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
+| Type | team meeting |
 | What we looked at | CR-01 / CR-02 with the client, prototype walk-through (interview 2) |
 | Decisions | |
 | Flow review: WIP, oldest item, bottleneck | |

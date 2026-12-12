@@ -96,7 +96,37 @@ def fill(d, text):
     return p
 
 
+MEETINGS_DIR = ROOT / "docs" / "meetings"
+# Real meetings with their real screenshots. Only add a meeting that took place, with its real date.
+MEETINGS = {
+    "Weeks 1–2": {
+        "images": ["weeks-1-2-meeting-2026-11-28.png"],
+        "date": "28 Nov 2026, 12:45 (online, Google Meet)",
+        "participants": "Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4",
+    },
+    "Weeks 3–4": {
+        "images": ["weeks-3-4-meeting-2026-12-10.jpeg"],
+        "date": "10 Dec 2026, 20:25 (online, Google Meet)",
+        "participants": "Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4",
+    },
+}
+
+
 def screenshot_slot(d, title, hint):
+    m = MEETINGS.get(title)
+    if m:
+        d.add_paragraph().add_run(title).bold = True
+        for name in m["images"]:
+            d.add_picture(str(MEETINGS_DIR / name), width=Cm(15))
+            d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cap = d.add_paragraph(f"Meeting on {m['date']}")
+        cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cap.runs[0].italic = True
+        cap.runs[0].font.size = Pt(9)
+        table(d, ["Date", "Participants", "Type", "Decisions / actions"],
+              [[m["date"], m["participants"], "team meeting", "[FILL]"]],
+              [2.5, 4, 4, 6.5])
+        return
     t = d.add_table(rows=1, cols=1)
     t.style = "Table Grid"
     c = t.rows[0].cells[0]
@@ -111,7 +141,7 @@ def screenshot_slot(d, title, hint):
     r2.font.size = Pt(9.5)
     r2.font.color.rgb = RGBColor(0x7F, 0x60, 0x00)
     table(d, ["Date", "Participants", "Type", "Decisions / actions"],
-          [["[FILL]", "[FILL]", "[FILL] team meeting / client session / flow review", "[FILL]"]],
+          [["[FILL]", "[FILL]", "team meeting", "[FILL]"]],
           [2.5, 4, 4, 6.5])
 
 

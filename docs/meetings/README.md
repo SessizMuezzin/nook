@@ -1,3 +1,4 @@
 # Meeting screenshots
 
-Put the meeting screenshots here: `weeks-1-2.png`, `weeks-3-4.png`, `weeks-5-6.png` (see `../process/meetings.md`).
+Real meeting screenshots, named `weeks-<n>-<m>-meeting-<date>.<ext>` (see `../process/meetings.md`).
+Only meetings that took place, with their real date.
