@@ -42,18 +42,31 @@ class PostgresPersistenceIT {
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Istanbul")).plusDays(3);
         LocalDateTime start = day.atTime(10, 0);
         String[] students = {"ayse", "mert", "zeynep", "emre"};
-        var outcomes = IntStream.range(0, 8)
-                .mapToObj(i -> CompletableFuture.supplyAsync(() -> {
-                    try {
-                        service.book(students[i % 4], "LAB-2", start, start.plusHours(2));
-                        return "CREATED";
-                    } catch (BookingRuleViolation ex) {
-                        return ex.code().name();
-                    }
-                }))
-                .map(CompletableFuture::join)
-                .toList();
-        assertThat(outcomes).filteredOn("CREATED"::equals).hasSize(1);
-        assertThat(reservations.count()).isEqualTo(1);
+        // NOOK-21 (review finding): create all futures first and release them together with a latch;
+        // joining inside the same stream ran the requests one after another, so no race could happen.
+        var go = new java.util.concurrent.CountDownLatch(1);
+        var pool = java.util.concurrent.Executors.newFixedThreadPool(8);
+        try {
+            var futures = IntStream.range(0, 8)
+                    .mapToObj(i -> CompletableFuture.supplyAsync(() -> {
+                        try {
+                            go.await();
+                            service.book(students[i % 4], "LAB-2", start, start.plusHours(2));
+                            return "CREATED";
+                        } catch (BookingRuleViolation ex) {
+                            return ex.code().name();
+                        } catch (InterruptedException ex) {
+                            Thread.currentThread().interrupt();
+                            return "INTERRUPTED";
+                        }
+                    }, pool))
+                    .toList();
+            go.countDown();
+            var outcomes = futures.stream().map(CompletableFuture::join).toList();
+            assertThat(outcomes).filteredOn("CREATED"::equals).hasSize(1);
+            assertThat(reservations.count()).isEqualTo(1);
+        } finally {
+            pool.shutdownNow();
+        }
     }
 }

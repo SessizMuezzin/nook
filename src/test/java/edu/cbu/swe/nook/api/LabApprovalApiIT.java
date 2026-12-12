@@ -65,4 +65,13 @@ class LabApprovalApiIT extends IntegrationTestBase {
         api.book("emre", "A-1", "2026-12-16T10:00", "2026-12-16T12:00")
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.status").value("ACTIVE"));
     }
+
+    @Test
+    void undecidedRequestLapsesAtItsStartAndFreesTheLabAndTheQuota() throws Exception {
+        // NOOK-21 / SR-22: review finding – nobody could release an undecided request after its start
+        api.bookId("emre", "LAB-2", "2026-12-15T10:00", "2026-12-15T13:00");
+        CLOCK.set(LocalDateTime.parse("2026-12-15T10:30"));
+        api.book("mert", "LAB-2", "2026-12-15T11:00", "2026-12-15T12:00").andExpect(status().isCreated());
+        api.book("emre", "A-1", "2026-12-15T14:00", "2026-12-15T17:00").andExpect(status().isCreated());
+    }
 }

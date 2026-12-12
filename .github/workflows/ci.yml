@@ -109,7 +109,9 @@ jobs:
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker pull "$NOOK_IMAGE"
-      - name: Deploy (with automatic rollback on failed health check)
+      # The runner is fresh, so there is no previous release here and deploy.sh can only fail the job.
+      # The automatic rollback path is exercised by the rollback-drill workflow (review finding, NOOK-21).
+      - name: Deploy and wait for health (fails the job if not healthy in 90 s)
         run: |
           start=$(date +%s)
           tools/deploy.sh "$NOOK_IMAGE"

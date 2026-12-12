@@ -83,7 +83,10 @@ classDiagram
     +endNow(AppUser actor, now)
     +approve(AppUser staff, now)
     +reject(AppUser staff, now)
+    +cancel(AppUser actor, now, reason)
     +holdsRoom() boolean
+    +holdsRoomAt(now) boolean
+    +countsTowardsQuotaAt(now) boolean
     +slot() TimeSlot
   }
   class RoomBlock {
@@ -103,6 +106,9 @@ classDiagram
     +checkTiming(TimeSlot, now)
     +checkDailyQuota(AppUser, TimeSlot, minutesHeld)
     +checkBlockRules(TimeSlot)
+    +checkCapacity(Room, groupSize)
+    +checkRoomOpen(Room)
+    +checkNoOwnOverlap(AppUser, boolean)
   }
   class BookingRules {
     <<record>>
@@ -170,6 +176,7 @@ sequenceDiagram
 
   S->>C: POST /api/reservations {A-1, 14:00, 16:00} + Basic auth
   C->>RS: book("zeynep", "A-1", 14:00, 16:00)
+  RS->>DB: SELECT … FROM app_user WHERE username='zeynep' FOR UPDATE (CR-04: per-person rules)
   RS->>RR: findByCodeForUpdate("A-1")
   RR->>DB: SELECT … FROM room WHERE code='A-1' FOR UPDATE
   DB-->>RR: room row (locked until commit)
@@ -237,9 +244,11 @@ stateDiagram-v2
   CANCELLED --> [*]
   ENDED_EARLY --> [*]
   ACTIVE --> [*] : end time passes
+  PENDING_APPROVAL --> [*] : start passes undecided, lapses (SR-22, CR-04)
 ```
 
 States that **hold the room** (block the interval for others and count towards the quota):
-`PENDING_APPROVAL`, `ACTIVE`. Every other transition attempt raises `INVALID_STATE`, `NOT_ALLOWED`,
+`ACTIVE`, and `PENDING_APPROVAL` only while now ≤ start (CR-04). `ENDED_EARLY` no longer holds the room but
+its used part still counts towards the quota. Every other transition attempt raises `INVALID_STATE`, `NOT_ALLOWED`,
 `ALREADY_STARTED` or `NOT_IN_PROGRESS` (tested in `ReservationCancelTest`, `ReservationEndNowTest`,
 `ReservationApprovalTest`).

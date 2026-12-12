@@ -83,7 +83,9 @@ public class AdminService {
         if (start.isBefore(LocalDateTime.now(clock))) {
             throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A block cannot start in the past.");
         }
-        List<Reservation> clashing = reservations.findOverlapping(room.getId(), start, end, ReservationService.HOLDING_STATUSES);
+        LocalDateTime now = LocalDateTime.now(clock);
+        List<Reservation> clashing = reservations.findOverlapping(room.getId(), start, end, ReservationService.HOLDING_STATUSES)
+                .stream().filter(r -> r.holdsRoomAt(now)).toList();
         if (!clashing.isEmpty() || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
             throw new BookingRuleViolation(ViolationCode.ROOM_NOT_AVAILABLE,
                     "Room " + roomCode + " has " + clashing.size() + " booking(s) or a block in this interval. Cancel them first.");

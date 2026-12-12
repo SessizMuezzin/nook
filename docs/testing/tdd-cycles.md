@@ -7,10 +7,11 @@ raw Maven output. It is committed **in the same commit** as the code it describe
 hash below is the revision that produced the output. Red revisions are kept on their branches and
 merged with merge commits (never squashed), so they stay reachable from `main`.
 
-**Authorship.** Cycles 1–9 were produced with an AI assistant (Claude) and committed from Muhammet
-Gülden's account; every commit carries a `Co-Authored-By: Claude` trailer. The course requires every
-member to own at least one identifiable cycle – those are the member cycles in
-`member-tdd-kits.md` (M-1..M-4), done by the members themselves and added below when finished.
+**Authorship.** All cycles below (1–16) were produced with an AI assistant (Claude) and committed from
+Muhammet Gülden's account; every commit carries a `Co-Authored-By: Claude` trailer. Cycles 10–13 are
+the kits M-1…M-4, implemented by the AI at the team's request – they are therefore **not** the members'
+own cycles. The course requires every member to own one identifiable cycle: see the new kits K-5…K-8 in
+`member-tdd-kits.md`.
 
 | # | Work item | Requirement | Test | RED commit (result) | GREEN commit (result) | REFACTOR | Committed by |
 |---|---|---|---|---|---|---|---|
@@ -23,7 +24,14 @@ member to own at least one identifiable cycle – those are the member cycles in
 | 7 | NOOK-8 | SR-12 / BR-09 | ReservationEndNowTest | `8ee2f98` (6 run, 6 failed) | `b00edc4` (13 run, 0 failed) | `a27504a` (13 run, 0 failed) | SessizMuezzin (AI-assisted) |
 | 8 | NOOK-14 | SR-16 / BR-10 (CR-01) | BookingPolicyQuotaTest + QuotaApiIT | `7e10545` (5 run, 2 failed) | `d0b0137` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | 9 | NOOK-15 | SR-17, SR-18 / BR-11 (CR-02) | ReservationApprovalTest | `bb94b7d` (10 run, 7 failed) | `960e31a` (23 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| M-1..M-4 | NOOK-17..20 | see kits | see kits | *to be done by each member* | | | each member |
+| 10 | NOOK-17 | SR-20 / BR-12 (kit M-1) | BookingPolicyCapacityTest + CapacityApiIT | `99d4493` (4 run, 2 failed) | `07eb65d` (4 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 11 | NOOK-18 | SR-21 (kit M-2) | ReservationCancelReasonTest | `9623c8c` (4 run, 3 failed) | `caa36f9` (4 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 12 | NOOK-19 | SR-23 / BR-13 (kit M-3, DEF-04) | BookingPolicyRoomOpenTest + InactiveRoomApiIT | `270f430` (2 run, 1 failed) | `564c7a9` (2 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 13 | NOOK-20 | SR-24 / BR-14 (kit M-4) | OwnOverlapApiIT (integration) | `b2d3271` (4 run, 1 failed) | `a7940f9` (4 run, 0 failed) | `05e7f19` (4 run, 0 failed) | SessizMuezzin (AI-assisted) |
+| 14 | NOOK-21 | SR-22 (CR-04, review) | ReservationApprovalTest + LabApprovalApiIT | `ad50a81` (13 run, 1 failed) | `f73fbf0` (13 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 15 | NOOK-21 | SR-16 (CR-04, review) | QuotaApiIT | `b518446` (5 run, 1 failed) | `725628f` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 16 | NOOK-21 | SR-16, SR-09 (CR-04, review) | ConcurrentQuotaIT | `e141d4f` (5 run, 5 failed) | `1d2e09a` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
 
@@ -93,4 +101,58 @@ The whole HTTP + JPA stack worked (9 of 10 green) but the service had no conflic
 
 - **green** – commit `960e31a` (2026-12-10): 23 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-09-CR02-lab-approval/green.txt)
 - **red** – commit `bb94b7d` (2026-12-10): 10 run, 7 failed – first failure: `expected: "desk"` – [`red.txt`](../../evidence/tdd/cycle-09-CR02-lab-approval/red.txt)
+
+### Cycle 10 – NOOK-17, SR-20 / BR-12 (kit M-1)
+
+`checkCapacity` was empty: the two refusal cases (5 people in a 4-seat room, a group of 0) failed on missing exceptions; the boundary (exactly 4) and 1 person passed.
+
+- **green-integration** – commit `07eb65d` (2026-12-10): 3 run, 0 failed – [`green-integration.txt`](../../evidence/tdd/cycle-10-M1-capacity/green-integration.txt)
+- **green** – commit `07eb65d` (2026-12-10): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-10-M1-capacity/green.txt)
+- **red** – commit `99d4493` (2026-12-10): 4 run, 2 failed – first failure: `java.lang.AssertionError: ` – [`red.txt`](../../evidence/tdd/cycle-10-M1-capacity/red.txt)
+
+### Cycle 11 – NOOK-18, SR-21 (kit M-2)
+
+The new `cancel(actor, now, reason)` ignored the reason: 3 of 4 failed (blank reason accepted, reason not stored `expected: "Room flooded" but was: null`, 201 characters accepted).
+
+- **green** – commit `caa36f9` (2026-12-10): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-11-M2-cancel-reason/green.txt)
+- **red** – commit `9623c8c` (2026-12-10): 4 run, 3 failed – first failure: `java.lang.AssertionError: ` – [`red.txt`](../../evidence/tdd/cycle-11-M2-cancel-reason/red.txt)
+
+### Cycle 12 – NOOK-19, SR-23 / BR-13 (kit M-3, DEF-04)
+
+`checkRoomOpen` was empty: the closed-room case failed, the open-room case passed.
+
+- **green-integration** – commit `564c7a9` (2026-12-10): 1 run, 0 failed – [`green-integration.txt`](../../evidence/tdd/cycle-12-M3-inactive-room/green-integration.txt)
+- **green** – commit `564c7a9` (2026-12-10): 2 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-12-M3-inactive-room/green.txt)
+- **red** – commit `270f430` (2026-12-10): 2 run, 1 failed – first failure: `java.lang.AssertionError: ` – [`red.txt`](../../evidence/tdd/cycle-12-M3-inactive-room/red.txt)
+
+### Cycle 13 – NOOK-20, SR-24 / BR-14 (kit M-4)
+
+No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order).
+
+- **green** – commit `a7940f9` (2026-12-10): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/green.txt)
+- **red** – commit `b2d3271` (2026-12-10): 4 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/red.txt)
+- **refactor** – commit `05e7f19` (2026-12-10): 4 run, 0 failed – [`refactor.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/refactor.txt)
+
+### Cycle 14 – NOOK-21, SR-22 (CR-04, review)
+
+`holdsRoomAt` still returned `holdsRoom()`: a request 1 minute after its start was still holding (`Expecting value to be false but was true`); through the API Mert got 409 for a lab nobody had approved.
+
+- **green-integration** – commit `f73fbf0` (2026-12-10): 6 run, 0 failed – [`green-integration.txt`](../../evidence/tdd/cycle-14-pending-lapses/green-integration.txt)
+- **green** – commit `f73fbf0` (2026-12-10): 13 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-14-pending-lapses/green.txt)
+- **red-integration** – commit `ad50a81` (2026-12-10): 6 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<201> but was:<409>` – [`red-integration.txt`](../../evidence/tdd/cycle-14-pending-lapses/red-integration.txt)
+- **red** – commit `ad50a81` (2026-12-10): 13 run, 1 failed – first failure: `Expecting value to be false but was true` – [`red.txt`](../../evidence/tdd/cycle-14-pending-lapses/red.txt)
+
+### Cycle 15 – NOOK-21, SR-16 (CR-04, review)
+
+After ending 10–13 at 12:00, the fifth hour was accepted: `Status expected:<422> but was:<201>`.
+
+- **green** – commit `725628f` (2026-12-10): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-15-ended-early-quota/green.txt)
+- **red** – commit `b518446` (2026-12-10): 5 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/cycle-15-ended-early-quota/red.txt)
+
+### Cycle 16 – NOOK-21, SR-16, SR-09 (CR-04, review)
+
+Four simultaneous 3-hour requests by one student in four rooms: `Expected size: 1 but was: 4` in 5 of 5 repetitions – the race was real, not theoretical.
+
+- **green** – commit `1d2e09a` (2026-12-10): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-16-quota-race/green.txt)
+- **red** – commit `e141d4f` (2026-12-10): 5 run, 5 failed – first failure: `java.lang.AssertionError: ` – [`red.txt`](../../evidence/tdd/cycle-16-quota-race/red.txt)
 

@@ -50,4 +50,16 @@ class QuotaApiIT extends IntegrationTestBase {
         api.book("desk", "B-1", "2026-12-16T08:00", "2026-12-16T11:00").andExpect(status().isCreated());
         api.book("desk", "B-1", "2026-12-16T11:00", "2026-12-16T14:00").andExpect(status().isCreated());
     }
+
+    @Test
+    void timeUsedBeforeEndingEarlyStillCounts() throws Exception {
+        // NOOK-21 / SR-16 (review finding): ending early gives back only the unused part
+        long id = api.bookId("ayse", "A-1", "2026-12-15T10:00", "2026-12-15T13:00");
+        CLOCK.set(java.time.LocalDateTime.parse("2026-12-15T12:00"));
+        api.endNow("ayse", id).andExpect(status().isOk());
+        api.book("ayse", "B-2", "2026-12-15T14:00", "2026-12-15T16:00").andExpect(status().isCreated());
+        api.book("ayse", "B-3", "2026-12-15T16:00", "2026-12-15T16:30")
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("QUOTA_EXCEEDED"));
+    }
 }

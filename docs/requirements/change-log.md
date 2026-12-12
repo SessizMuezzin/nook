@@ -44,3 +44,35 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Revised tests | New: `ReservationApprovalTest` (10), `LabApprovalApiIT` (5). Changed expectation: the cancel rule's state check (message "Only an active booking…" → "Only an active or pending booking…"); no assertion on the old message existed. **Replaced: none** – no test had asserted that a *lab* booking becomes ACTIVE, so the old behaviour was untested for labs; the gap is recorded as a lesson in `../process/defect-log.md` (L-03). Unchanged and still green: all study-room tests (they now act as the regression proof that the old rule still holds for study rooms) |
 | Regression | Full `./mvnw verify`: 67 unit + 54 integration/acceptance green; `SecurityNfrIT` covered the 3 new staff endpoints without modification (`../../evidence/changes/CR-02/regression.txt`) |
 | Status | Implemented in release **v0.2.0** |
+
+---
+
+## CR-03 – Team requirements from the member TDD kits (new rules)
+
+| Field | Value |
+|---|---|
+| Request ID | CR-03 |
+| Requester | Team (requirements keeper), from member kits M-1…M-4; M-3 also closes defect DEF-04 |
+| Reason | Gaps seen while reading the brief and the code: groups larger than the room (brief: rooms of 4–8 seats), unexplained staff cancellations, closed rooms bookable via the API, one student holding two rooms |
+| Original criterion | None of these rules existed; SR-11 required no reason from staff |
+| Approved change | new SR-20 (capacity), SR-21 (staff cancel reason), SR-23 (closed room), SR-24 (own overlap); **changed SR-11** (reason added to the error order) |
+| Impact | API: optional `groupSize` in booking, optional `{reason}` body on cancel; DB: V4 adds nullable `closed_reason` (expand-only); UI: reason field in the desk view (added in NOOK-21 after the change broke desk cancelling – see DEF-06) |
+| Client confirmation | **pending** – to be shown in the next client session (Q-06) |
+| Implementation | NOOK-17 `99d4493`→`07eb65d` · NOOK-18 `9623c8c`→`caa36f9` · NOOK-19 `270f430`→`564c7a9` · NOOK-20 `b2d3271`→`a7940f9`→`05e7f19` |
+| Revised tests | Changed: `ReservationCancelTest.staffCancelsSomeoneElsesBooking` and `ReservationLifecycleApiIT.deskStaffCancelsOnSomeonesBehalf` now pass a reason (old expectation contradicted SR-21); acceptance clean-up sends a reason. Replaced: none |
+| Regression | full `mvnw verify` green after each item |
+
+## CR-04 – Corrections after the independent reviews (changes implemented rules)
+
+| Field | Value |
+|---|---|
+| Request ID | CR-04 |
+| Requester | Independent requirement review 1 and code review (`validation-review.md`, `../process/reviews/ai-review-NOOK-2-to-15.md`) |
+| Reason | Three behaviours contradicted the requirements or the assumptions behind them |
+| Original criteria | SR-16: "bookings that hold a room" – ended-early bookings not counted at all; quota protected by the room lock only. SR-17: a pending booking holds the room – with no end, so an undecided request blocked the lab after its start |
+| Approved change | SR-16 counts ended-early bookings up to their shortened end and holds under concurrent requests (user row lock); new SR-22: a pending booking holds only while now ≤ start (A-05); SR-19 pending list uses now ≤ start to match SR-18 |
+| Impact | Service: user row lock before the room lock (lock order user → room everywhere, no deadlock); holding is now time-dependent (`Reservation.holdsRoomAt(now)`) in booking, availability, blocks and quota |
+| Implementation | NOOK-21: `ad50a81`→`f73fbf0` (lapse), `b518446`→`725628f` (ended-early quota), `e141d4f`→`1d2e09a` (quota race), `3c31714` (other review fixes) |
+| Revised tests | New: `ConcurrentQuotaIT`, lapse tests in `ReservationApprovalTest`/`LabApprovalApiIT`, `QuotaApiIT.timeUsedBeforeEndingEarlyStillCounts`, `BookingPolicyDurationTest.minimumDurationIsCheckedEvenWhenTheGridIsFiner`. Fixed: `PostgresPersistenceIT` (was not concurrent). Replaced: none |
+| Regression | full `mvnw verify`: 81 unit + 70 integration/acceptance green (1 PostgreSQL test skipped without Docker), coverage domain 99 %, service 99 % |
+| Status | Implemented in release **v0.3.0** |

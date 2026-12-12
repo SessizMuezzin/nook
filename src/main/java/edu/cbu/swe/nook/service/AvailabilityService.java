@@ -52,6 +52,7 @@ public class AvailabilityService {
         LocalDateTime now = LocalDateTime.now(clock);
         Map<Long, List<TimeSlot>> booked = reservations
                 .findAllOverlapping(dayStart, dayEnd, ReservationService.HOLDING_STATUSES).stream()
+                .filter(r -> r.holdsRoomAt(now))
                 .collect(Collectors.groupingBy(r -> r.getRoom().getId(),
                         Collectors.mapping(Reservation::slot, Collectors.toList())));
         Map<Long, List<TimeSlot>> blocked = blocks.findAllOverlapping(dayStart, dayEnd).stream()

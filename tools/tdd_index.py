@@ -41,6 +41,25 @@ CYCLES = {
     "cycle-09-CR02-lab-approval": ("NOOK-15", "SR-17, SR-18 / BR-11 (CR-02)", "ReservationApprovalTest",
         "`book` still made labs ACTIVE and `approve/reject` were empty: 7 of 10 tests failed "
         "(`expected: PENDING_APPROVAL but was: ACTIVE`)."),
+    "cycle-10-M1-capacity": ("NOOK-17", "SR-20 / BR-12 (kit M-1)", "BookingPolicyCapacityTest + CapacityApiIT",
+        "`checkCapacity` was empty: the two refusal cases (5 people in a 4-seat room, a group of 0) failed on "
+        "missing exceptions; the boundary (exactly 4) and 1 person passed."),
+    "cycle-11-M2-cancel-reason": ("NOOK-18", "SR-21 (kit M-2)", "ReservationCancelReasonTest",
+        "The new `cancel(actor, now, reason)` ignored the reason: 3 of 4 failed (blank reason accepted, reason "
+        "not stored `expected: \"Room flooded\" but was: null`, 201 characters accepted)."),
+    "cycle-12-M3-inactive-room": ("NOOK-19", "SR-23 / BR-13 (kit M-3, DEF-04)", "BookingPolicyRoomOpenTest + InactiveRoomApiIT",
+        "`checkRoomOpen` was empty: the closed-room case failed, the open-room case passed."),
+    "cycle-13-M4-own-overlap": ("NOOK-20", "SR-24 / BR-14 (kit M-4)", "OwnOverlapApiIT (integration)",
+        "No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other "
+        "student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order)."),
+    "cycle-14-pending-lapses": ("NOOK-21", "SR-22 (CR-04, review)", "ReservationApprovalTest + LabApprovalApiIT",
+        "`holdsRoomAt` still returned `holdsRoom()`: a request 1 minute after its start was still holding "
+        "(`Expecting value to be false but was true`); through the API Mert got 409 for a lab nobody had approved."),
+    "cycle-15-ended-early-quota": ("NOOK-21", "SR-16 (CR-04, review)", "QuotaApiIT",
+        "After ending 10–13 at 12:00, the fifth hour was accepted: `Status expected:<422> but was:<201>`."),
+    "cycle-16-quota-race": ("NOOK-21", "SR-16, SR-09 (CR-04, review)", "ConcurrentQuotaIT",
+        "Four simultaneous 3-hour requests by one student in four rooms: `Expected size: 1 but was: 4` in 5 of 5 "
+        "repetitions – the race was real, not theoretical."),
 }
 
 
@@ -95,15 +114,16 @@ def main():
         "hash below is the revision that produced the output. Red revisions are kept on their branches and",
         "merged with merge commits (never squashed), so they stay reachable from `main`.",
         "",
-        "**Authorship.** Cycles 1–9 were produced with an AI assistant (Claude) and committed from Muhammet",
-        "Gülden's account; every commit carries a `Co-Authored-By: Claude` trailer. The course requires every",
-        "member to own at least one identifiable cycle – those are the member cycles in",
-        "`member-tdd-kits.md` (M-1..M-4), done by the members themselves and added below when finished.",
+        "**Authorship.** All cycles below (1–16) were produced with an AI assistant (Claude) and committed from",
+        "Muhammet Gülden's account; every commit carries a `Co-Authored-By: Claude` trailer. Cycles 10–13 are",
+        "the kits M-1…M-4, implemented by the AI at the team's request – they are therefore **not** the members'",
+        "own cycles. The course requires every member to own one identifiable cycle: see the new kits K-5…K-8 in",
+        "`member-tdd-kits.md`.",
         "",
         "| # | Work item | Requirement | Test | RED commit (result) | GREEN commit (result) | REFACTOR | Committed by |",
         "|---|---|---|---|---|---|---|---|",
         *rows,
-        "| M-1..M-4 | NOOK-17..20 | see kits | see kits | *to be done by each member* | | | each member |",
+        "| K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |",
         "",
         "## Why each red run shows missing behaviour",
         "",
