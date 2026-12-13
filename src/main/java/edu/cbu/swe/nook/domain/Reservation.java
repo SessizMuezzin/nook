@@ -53,6 +53,9 @@ public class Reservation {
     @Column(name = "closed_reason")
     private String closedReason;
 
+    @Column(name = "rejection_reason", length = 200)
+    private String rejectionReason;
+
     @Column(name = "decided_by")
     private String decidedBy;
 
@@ -75,8 +78,8 @@ public class Reservation {
     }
 
     /**
-     * Creates a booking. Callers must have checked the booking rules first (see ReservationService).
-     * CR-02: a student's computer-lab booking waits for approval; everything else is confirmed at once.
+- Creates a booking. Callers must have checked the booking rules first (see ReservationService).
+- CR-02: a student's computer-lab booking waits for approval; everything else is confirmed at once.
      */
     public static Reservation book(Room room, AppUser owner, TimeSlot slot, LocalDateTime now) {
         boolean needsApproval = room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff();
@@ -85,15 +88,15 @@ public class Reservation {
     }
 
     /**
-     * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
+- Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
      */
     public void cancel(AppUser actor, LocalDateTime now) {
         cancel(actor, now, null);
     }
 
     /**
-     * NOOK-18 / SR-21: staff cancelling a booking they do not own must give a reason (max 200 characters),
-     * which is stored with the booking. Owners need no reason.
+- NOOK-18 / SR-21: staff cancelling a booking they do not own must give a reason (max 200 characters),
+- which is stored with the booking. Owners need no reason.
      */
     public void cancel(AppUser actor, LocalDateTime now, String reason) {
         if (!holdsRoom()) {
@@ -111,8 +114,8 @@ public class Reservation {
     }
 
     /**
-     * Ends a booking that is in progress; the rest of the interval becomes free.
-     * Allowed for the owner or staff while start &lt; now &lt; end.
+- Ends a booking that is in progress; the rest of the interval becomes free.
+- Allowed for the owner or staff while start &lt; now &lt; end.
      */
     public void endNow(AppUser actor, LocalDateTime now) {
         requireStatus(ReservationStatus.ACTIVE, "Only an active booking can be ended.");
@@ -129,10 +132,13 @@ public class Reservation {
     }
 
     private static String requireReason(String reason) {
+        return requireReason(reason, "Give a reason (1-200 characters) when cancelling someone else's booking.");
+    }
+
+    private static String requireReason(String reason, String message) {
         String trimmed = reason == null ? "" : reason.strip();
         if (trimmed.isEmpty() || trimmed.length() > 200) {
-            throw new BookingRuleViolation(ViolationCode.REASON_REQUIRED,
-                    "Give a reason (1-200 characters) when cancelling someone else's booking.");
+            throw new BookingRuleViolation(ViolationCode.REASON_REQUIRED, message);
         }
         return trimmed;
     }
@@ -162,7 +168,14 @@ public class Reservation {
 
     /** CR-02: staff refuse a pending computer-lab booking; the slot becomes free. */
     public void reject(AppUser staff, LocalDateTime now) {
+        reject(staff, now, null);
+    }
+
+    /** NOOK-24: staff refusing a pending computer-lab booking must give a reason (1-200 characters). */
+    public void reject(AppUser staff, LocalDateTime now, String reason) {
+        String validatedReason = requireReason(reason, "Give a reason (1-200 characters) when rejecting a lab booking.");
         decide(staff, now, ReservationStatus.REJECTED);
+        this.rejectionReason = validatedReason;
     }
 
     private void decide(AppUser staff, LocalDateTime now, ReservationStatus outcome) {
@@ -184,8 +197,8 @@ public class Reservation {
 
     /** True while the reservation keeps its room interval from other bookings. */
     /**
-     * NOOK-21 / SR-22: whether the booking blocks its interval at time {@code now}. A pending lab request
-     * that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
+- NOOK-21 / SR-22: whether the booking blocks its interval at time {@code now}. A pending lab request
+- that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
      */
     public boolean holdsRoomAt(LocalDateTime now) {
         return status == ReservationStatus.ACTIVE
@@ -233,6 +246,10 @@ public class Reservation {
         return closedReason;
     }
 
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
     public LocalDateTime getClosedAt() {
         return closedAt;
     }
@@ -249,3 +266,4 @@ public class Reservation {
         return decidedAt;
     }
 }
+   
