@@ -15,7 +15,7 @@ EVIDENCE = ROOT / "evidence" / "tdd"
 CYCLES = {
     "cycle-01-overlap": ("NOOK-2", "SR-03 / BR-01", "TimeSlotTest",
         "`overlaps` existed as a stub returning `false`; the three overlapping cases failed on assertions "
-        "(`Expecting value to be true but was false`) while the two non-overlapping cases passed – the failure "
+        "(`Expecting value to be true but was false`) while the two non-overlapping cases passed - the failure "
         "is exactly the missing overlap logic, not a compile or environment error."),
     "cycle-02-opening-hours": ("NOOK-3", "SR-04 / BR-02", "BookingPolicyOpeningHoursTest",
         "`checkTimeRules` was empty, so every invalid interval was accepted: the 5 rejection cases failed "
@@ -68,6 +68,10 @@ CYCLES = {
         "With two pending lab requests a third one was stored: `Status expected:<422> but was:<201>` – "
         "`ReservationService.book` had no limit. The rejected, study-room and lapsed cases passed already, as "
         "expected for cases that must stay accepted."),
+    "kit-K8": ("NOOK-25", "SR-27 (CR-07, kit K-8)", "BlockDeleteApiIT",
+        "A block that had already started was still deleted (`Status expected:<422> but was:<204>`) – "
+        "`AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary "
+        "(10:00:00) cases passed already, as expected for cases that must stay allowed."),
 }
 
 
@@ -82,12 +86,16 @@ def commit_of(path):
 
 
 def summary(path):
-    text = path.read_text(encoding="utf-8", errors="replace")
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        text = raw.decode("utf-16", errors="replace")
+    else:
+        text = raw.decode("utf-8", errors="replace")
+    text = re.sub(r"\x1b\[[0-9;]*m", "", text)
     totals = re.findall(r"Tests run: (\d+), Failures: (\d+), Errors: (\d+), Skipped: (\d+)\s*$", text, re.M)
     first_failure = re.search(r"^(java\.lang\.AssertionError: .*|Expecting .*|expected: .*)$", text, re.M)
     t = totals[-1] if totals else ("?", "?", "?", "?")
     return f"{t[0]} run, {t[1]} failed", first_failure.group(1)[:90] if first_failure else ""
-
 
 def main():
     rows = []
@@ -100,8 +108,8 @@ def main():
             result, failure = summary(f)
             phases[f.stem] = (sha, result, failure, f.name, author, date)
         refactor_note = folder / "refactor.md"
-        red = phases.get("red")
-        green = phases.get("green")
+        red = phases.get("red") or ("?", "? run, ? failed", "", "red.txt", "?", "?")
+        green = phases.get("green") or ("?", "? run, ? failed", "", "green.txt", "?", "?")
         refactor = phases.get("refactor")
         ref_text = f"`{refactor[0]}` ({refactor[1]})" if refactor else ("no refactor – see refactor.md" if refactor_note.exists() else "–")
         rows.append(f"| {n} | {item} | {req} | {tests} | `{red[0]}` ({red[1]}) | `{green[0]}` ({green[1]}) | {ref_text} | {red[4]} (AI-assisted) |")
@@ -141,7 +149,6 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(doc) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {out.relative_to(ROOT)} ({len(rows)} cycles)")
-
 
 if __name__ == "__main__":
     main()
