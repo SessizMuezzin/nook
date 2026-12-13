@@ -163,7 +163,8 @@ public class Reservation {
 
     /** CR-02: staff confirm a pending computer-lab booking before it starts. */
     public void approve(AppUser staff, LocalDateTime now) {
-        decide(staff, now, ReservationStatus.ACTIVE);
+        validateDecisionPreconditions(staff, now);
+        applyDecision(staff, now, ReservationStatus.ACTIVE);
     }
 
     /** CR-02: staff refuse a pending computer-lab booking; the slot becomes free. */
@@ -173,12 +174,13 @@ public class Reservation {
 
     /** NOOK-24: staff refusing a pending computer-lab booking must give a reason (1-200 characters). */
     public void reject(AppUser staff, LocalDateTime now, String reason) {
+        validateDecisionPreconditions(staff, now);
         String validatedReason = requireReason(reason, "Give a reason (1-200 characters) when rejecting a lab booking.");
-        decide(staff, now, ReservationStatus.REJECTED);
+        applyDecision(staff, now, ReservationStatus.REJECTED);
         this.rejectionReason = validatedReason;
     }
 
-    private void decide(AppUser staff, LocalDateTime now, ReservationStatus outcome) {
+    private void validateDecisionPreconditions(AppUser staff, LocalDateTime now) {
         requireStatus(ReservationStatus.PENDING_APPROVAL, "Only a booking waiting for approval can be approved or rejected.");
         if (!staff.isStaff()) {
             throw new BookingRuleViolation(ViolationCode.NOT_ALLOWED, "Only staff may approve or reject lab bookings.");
@@ -186,6 +188,9 @@ public class Reservation {
         if (now.isAfter(startTime)) {
             throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED, "The booking has already started.");
         }
+    }
+
+    private void applyDecision(AppUser staff, LocalDateTime now, ReservationStatus outcome) {
         status = outcome;
         decidedBy = staff.getUsername();
         decidedAt = now;
@@ -266,4 +271,3 @@ public class Reservation {
         return decidedAt;
     }
 }
-   
