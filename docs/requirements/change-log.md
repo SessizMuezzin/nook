@@ -120,3 +120,20 @@ requirement for a resource category"*. We implemented both parts as separate req
 | **Implementation** | `NOOK-24 RED` -> `NOOK-24 GREEN` -> `NOOK-24 REFACTOR` (branch `NOOK-24-reject-reason`) |
 | **Revised tests** | New: `ReservationRejectTest` (2 unit tests: missing/blank reason keeps `PENDING_APPROVAL` and throws `REASON_REQUIRED`; valid reason sets `REJECTED` and stores reason). Changed: none. Replaced: none |
 | **Regression** | Run `ReservationRejectTest` and full test suite on `NOOK-24-reject-reason` PR before merge |
+
+---
+
+## CR-07 – A started maintenance block cannot be deleted (member kit K-8)
+
+| Field | Value |
+|---|---|
+| Request ID | CR-07 (reserved for kit K-8; CR-05 and CR-08 were used by K-6 and K-5) |
+| Requester | Team (Umut Türk, member kit K-8), 13 Dec 2026 |
+| Reason | A student cannot cancel a booking once it has started (SR-11), yet desk staff could delete a maintenance block after its start time, erasing the record of a closure that was already in effect |
+| Original criterion (SR-14) | "Staff can delete a block (204)." – `AdminService.unblock` removed any existing block regardless of whether its start time had passed |
+| Approved change | new SR-27: desk staff may delete a maintenance block only while `now ≤ start` (deletion at the exact start time, e.g. 10:00:00 for a 10:00 block, is allowed); once `now > start`, `DELETE /api/admin/blocks/{id}` is rejected with 422 `ALREADY_STARTED`; **changed SR-14** |
+| Impact | Service only: `AdminService.unblock` checks `now.isAfter(block.slot().start())` using the injected `Clock` after loading the block (so unknown IDs still return 404) and throws `BookingRuleViolation(ViolationCode.ALREADY_STARTED, …)`. Reuses existing `ALREADY_STARTED` (422); no API shape change, no migration, no UI change |
+| Client confirmation | **pending** – to be shown in the next client session |
+| Implementation | Branch `NOOK-25-started-block`; RED `6474b0e` → GREEN `fb5a72d` → REFACTOR `274b3cc` (`BlockDeleteApiIT`) |
+| Revised tests | New: `BlockDeleteApiIT`. Changed: none – `staffRemovesABlockAndTheRoomIsBookableAgain` uses a future block and continues to pass. Replaced: none |
+| Regression | full `mvnw verify` after GREEN: 81 unit + 80 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker) |

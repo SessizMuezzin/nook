@@ -8,6 +8,7 @@ import com.jayway.jsonpath.JsonPath;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 /** Small helper so integration tests read like the API calls they make. All users share the demo password. */
 public record ApiClient(MockMvc mvc) {
@@ -41,6 +42,9 @@ public record ApiClient(MockMvc mvc) {
     public ResultActions get(String user, String url, Object... vars) throws Exception {
         return mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(url, vars)
                 .with(httpBasic(user, PASSWORD)));
+    }
+    public ResultActions delete(String user, String url, Object... vars) throws Exception {
+        return mvc.perform(MockMvcRequestBuilders.delete(url, vars).with(httpBasic(user, PASSWORD)));
     }
 
     public ResultActions postJson(String user, String url, String json) throws Exception {

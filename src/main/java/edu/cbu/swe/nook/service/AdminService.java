@@ -71,6 +71,10 @@ public class AdminService {
     @Transactional
     public void unblock(String staffUsername, Long blockId) {
         RoomBlock block = blocks.findById(blockId).orElseThrow(() -> new NotFoundException("Unknown block " + blockId));
+        LocalDateTime now = LocalDateTime.now(clock);
+        if (now.isAfter(block.slot().start())) {
+                throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED, "Cannot delete a block that has already started.");
+        }
         blocks.delete(block);
         log.info("room block removed id={} by={}", blockId, staffUsername);
     }
