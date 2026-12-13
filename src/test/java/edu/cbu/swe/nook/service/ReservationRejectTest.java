@@ -42,7 +42,7 @@ class ReservationRejectTest {
                 () -> reservation.reject(staffUser(), now, "   ")
         );
 
-        assertEquals(ViolationCode.REASON_REQUIRED, ex.getCode());
+        assertEquals(ViolationCode.REASON_REQUIRED, ex.code());
         assertEquals(ReservationStatus.PENDING_APPROVAL, reservation.getStatus());
         assertNull(reservation.getRejectionReason());
     }
