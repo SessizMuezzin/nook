@@ -6,7 +6,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import com.jayway.jsonpath.JsonPath;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -45,9 +44,8 @@ public record ApiClient(MockMvc mvc) {
                 .with(httpBasic(user, PASSWORD)));
     }
     public ResultActions delete(String user, String url, Object... vars) throws Exception {
-        return mvc.perform(MockMvcRequestBuilders.delete(url, vars)
-            .with(SecurityMockMvcRequestPostProcessors.httpBasic(user, PASSWORD)));
-}
+        return mvc.perform(MockMvcRequestBuilders.delete(url, vars).with(httpBasic(user, PASSWORD)));
+    }
 
     public ResultActions postJson(String user, String url, String json) throws Exception {
         return mvc.perform(post(url).with(httpBasic(user, PASSWORD)).contentType(MediaType.APPLICATION_JSON).content(json));

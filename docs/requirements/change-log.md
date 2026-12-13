@@ -125,5 +125,5 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Impact | Service only: `AdminService.unblock` checks `now.isAfter(block.slot().start())` using the injected `Clock` after loading the block (so unknown IDs still return 404) and throws `BookingRuleViolation(ViolationCode.ALREADY_STARTED, …)`. Reuses existing `ALREADY_STARTED` (422); no API shape change, no migration, no UI change |
 | Client confirmation | **pending** – to be shown in the next client session |
 | Implementation | Branch `NOOK-25-started-block`; NOOK-25 RED → GREEN (`BlockDeleteApiIT`) |
-| Revised tests | New: `BlockDeleteApiIT`. Changed: none – `AdminApiIT.staffRemovesABlockAndTheGridClears` uses a future block and continues to pass. Replaced: none |
+| Revised tests | New: `BlockDeleteApiIT`. Changed: none – `staffRemovesABlockAndTheRoomIsBookableAgain` uses a future block and continues to pass. Replaced: none |
 | Regression | full `mvnw verify` after GREEN: 81 unit + 80 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker) |
