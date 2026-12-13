@@ -1,4 +1,4 @@
-﻿package edu.cbu.swe.nook.api;
+package edu.cbu.swe.nook.api;
 
 import com.jayway.jsonpath.JsonPath;
 import edu.cbu.swe.nook.support.ApiClient;
@@ -59,7 +59,7 @@ class BlockDeleteApiIT extends IntegrationTestBase {
     @Test
     void tamBaslangicDakikasindaBlokSilinir() throws Exception {
         String created = api.postJson("desk", "/api/admin/blocks",
-                        "{\"roomCode\":\"A-1\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T12:00\",\"reason\":\"BakÄ±m\"}")
+                        "{\"roomCode\":\"A-1\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T12:00\",\"reason\":\"Bakım\"}")
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         int id = JsonPath.read(created, "$.id");
