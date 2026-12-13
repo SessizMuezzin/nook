@@ -65,7 +65,7 @@ public class AdminController {
     }
 
     @ExceptionHandler(BookingRuleViolation.class)
-    public ResponseEntity> handleBookingRuleViolation(BookingRuleViolation ex) {
+    public ResponseEntity handleBookingRuleViolation(BookingRuleViolation ex) {        
         if (ex.code() == ViolationCode.REASON_REQUIRED) {
             return ResponseEntity.status(422)
                     .body(Map.of("code", "REASON_REQUIRED", "message", ex.getMessage()));
