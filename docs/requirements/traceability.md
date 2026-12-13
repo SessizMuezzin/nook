@@ -34,3 +34,4 @@ their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenar
 | UR-11 / SR-24 | `BookingPolicy.checkNoOwnOverlap`, `ReservationRepository.findOwnedOverlapping` | – | OwnOverlapApiIT | NOOK-20 (`b2d3271`→`a7940f9`→`05e7f19`) | verified |
 | SR-25 | `BookingPolicy.checkPendingLimit`, `ReservationRepository.countPendingOwnedFrom` | – | PendingLimitApiIT | NOOK-23 (`791cacd`→`f6728cd`→`025fa3b`), CR-05 | verified |
 | SR-28 | `AdminService.block` → `BookingPolicy.checkTiming` | – | BlockHorizonApiIT | NOOK-22 (`8741247`→`85ed0f9`→`8122d28`), CR-08 | verified |
+| SR-29 | `Reservation.reject(staff, now, reason)`, `ReservationService.reject`, `AdminController.reject`, `V5` `rejection_reason` | `ReservationRejectTest` | — |
