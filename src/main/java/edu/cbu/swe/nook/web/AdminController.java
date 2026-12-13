@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -56,20 +57,20 @@ public class AdminController {
     }
 
     @PostMapping("/reservations/{id}/reject")
-    public ResponseEntity<?> reject(@PathVariable Long id,
-                                    @RequestBody(required = false) RejectRequest request,
-                                    Principal principal) {
-        try {
-            String reason = request != null ? request.reason() : null;
-            ReservationView rejected = reservations.reject(principal.getName(), id, reason);
-            return ResponseEntity.ok(rejected);
-        } catch (BookingRuleViolation ex) {
-            if (ex.getCode() == ViolationCode.REASON_REQUIRED) {
-                return ResponseEntity.status(422)
-                        .body(Map.of("code", "REASON_REQUIRED", "message", ex.getMessage()));
-            }
-            throw ex;
+    public ReservationView reject(@PathVariable Long id,
+                                  @RequestBody(required = false) RejectRequest request,
+                                  Principal principal) {
+        String reason = request != null ? request.reason() : null;
+        return reservations.reject(principal.getName(), id, reason);
+    }
+
+    @ExceptionHandler(BookingRuleViolation.class)
+    public ResponseEntity> handleBookingRuleViolation(BookingRuleViolation ex) {
+        if (ex.code() == ViolationCode.REASON_REQUIRED) {
+            return ResponseEntity.status(422)
+                    .body(Map.of("code", "REASON_REQUIRED", "message", ex.getMessage()));
         }
+        throw ex;
     }
 
     @GetMapping("/day")
