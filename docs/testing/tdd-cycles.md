@@ -33,13 +33,14 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 16 | NOOK-21 | SR-16, SR-09 (CR-04, review) | ConcurrentQuotaIT | `e141d4f` (5 run, 5 failed) | `1d2e09a` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted) |
 | 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted) |
+| 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
 
 ### Cycle 1 – NOOK-2, SR-03 / BR-01
 
-`overlaps` existed as a stub returning `false`; the three overlapping cases failed on assertions (`Expecting value to be true but was false`) while the two non-overlapping cases passed – the failure is exactly the missing overlap logic, not a compile or environment error.
+`overlaps` existed as a stub returning `false`; the three overlapping cases failed on assertions (`Expecting value to be true but was false`) while the two non-overlapping cases passed â€“ the failure is exactly the missing overlap logic, not a compile or environment error.
 
 - **green** – commit `76c8095` (2026-12-10): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-01-overlap/green.txt)
 - **red** – commit `4f2c3e4` (2026-12-10): 5 run, 3 failed – first failure: `Expecting value to be true but was false` – [`red.txt`](../../evidence/tdd/cycle-01-overlap/red.txt)
@@ -129,7 +130,7 @@ The new `cancel(actor, now, reason)` ignored the reason: 3 of 4 failed (blank re
 
 ### Cycle 13 – NOOK-20, SR-24 / BR-14 (kit M-4)
 
-No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order).
+No own-overlap check: `Status expected:<422> but was:<201>` for AyÅŸe's second room; touching, other student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order).
 
 - **green** – commit `a7940f9` (2026-12-10): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/green.txt)
 - **red** – commit `b2d3271` (2026-12-10): 4 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/red.txt)
@@ -146,21 +147,21 @@ No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second r
 
 ### Cycle 15 – NOOK-21, SR-16 (CR-04, review)
 
-After ending 10–13 at 12:00, the fifth hour was accepted: `Status expected:<422> but was:<201>`.
+After ending 10â€“13 at 12:00, the fifth hour was accepted: `Status expected:<422> but was:<201>`.
 
 - **green** – commit `725628f` (2026-12-10): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-15-ended-early-quota/green.txt)
 - **red** – commit `b518446` (2026-12-10): 5 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/cycle-15-ended-early-quota/red.txt)
 
 ### Cycle 16 – NOOK-21, SR-16, SR-09 (CR-04, review)
 
-Four simultaneous 3-hour requests by one student in four rooms: `Expected size: 1 but was: 4` in 5 of 5 repetitions – the race was real, not theoretical.
+Four simultaneous 3-hour requests by one student in four rooms: `Expected size: 1 but was: 4` in 5 of 5 repetitions â€“ the race was real, not theoretical.
 
 - **green** – commit `1d2e09a` (2026-12-10): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-16-quota-race/green.txt)
 - **red** – commit `e141d4f` (2026-12-10): 5 run, 5 failed – first failure: `java.lang.AssertionError: ` – [`red.txt`](../../evidence/tdd/cycle-16-quota-race/red.txt)
 
 ### Cycle 17 – NOOK-22, SR-28 (CR-08, kit K-5)
 
-A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<201>` – `AdminService.block` had no horizon check. The boundary day (today + 14) and the moving-clock case passed already, as expected for an accepting rule that did not exist yet.
+A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<201>` â€“ `AdminService.block` had no horizon check. The boundary day (today + 14) and the moving-clock case passed already, as expected for an accepting rule that did not exist yet.
 
 - **green** – commit `85ed0f9` (2026-12-12): 3 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K5/green.txt)
 - **red** – commit `8741247` (2026-12-12): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/kit-K5/red.txt)
@@ -168,9 +169,17 @@ A block on 2026-12-30 (today + 15) was created: `Status expected:<422> but was:<
 
 ### Cycle 18 – NOOK-23, SR-25 (CR-05, kit K-6)
 
-With two pending lab requests a third one was stored: `Status expected:<422> but was:<201>` – `ReservationService.book` had no limit. The rejected, study-room and lapsed cases passed already, as expected for cases that must stay accepted.
+With two pending lab requests a third one was stored: `Status expected:<422> but was:<201>` â€“ `ReservationService.book` had no limit. The rejected, study-room and lapsed cases passed already, as expected for cases that must stay accepted.
 
 - **green** – commit `f6728cd` (2026-12-12): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K6/green.txt)
 - **red** – commit `791cacd` (2026-12-12): 4 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/kit-K6/red.txt)
 - **refactor** – commit `025fa3b` (2026-12-12): 4 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K6/refactor.txt)
+
+### Cycle 19 – NOOK-25, SR-27 (CR-07, kit K-8)
+
+A block that had already started was still deleted (`Status expected:<422> but was:<204>`) â€“ `AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary (10:00:00) cases passed already, as expected for cases that must stay allowed.
+
+- **green** – commit `fb5a72d` (2026-12-13): 3 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K8/green.txt)
+- **red** – commit `6474b0e` (2026-12-13): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<204>` – [`red.txt`](../../evidence/tdd/kit-K8/red.txt)
+- **refactor** – commit `932db3b` (2026-12-13): 3 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K8/refactor.txt)
 

@@ -4,7 +4,7 @@
 |---|---|
 | Product | Nook – study room and computer-lab reservation |
 | Course topic | Topic 1: Study Room and Laboratory Reservation |
-| Document version | 1.5 (baseline 1.0 + CR-01 + CR-02 + CR-03 + CR-04 and independent review 1, CR-05, CR-08; see §11) |
+| Document version | 1.6 (baseline 1.0 + CR-01 + CR-02 + CR-03 + CR-04 and independent review 1, CR-05, CR-07, CR-08; see §11) |
 | Owner | Requirements keeper (Umut Türk); every member edits through pull requests |
 | Structure | Educational adaptation of the Chapter 4 (Sommerville) SRS outline; ISO/IEC/IEEE 29148 used as a reference for requirement quality, not as a compliance claim |
 
@@ -172,7 +172,7 @@ Business rules (BR) are the domain rules behind the system requirements; tests n
 | SR-11 | The owner or desk staff shall be able to cancel a booking that holds the room while now ≤ start (compared to the second: at 14:00:00 allowed, 14:00:01 refused). Errors in this order: non-holding booking 422 `INVALID_STATE`, other user 403 `NOT_ALLOWED`, after start 422 `ALREADY_STARTED`, staff without reason 422 `REASON_REQUIRED` (SR-21). | S, F | BR-07, UR-03 | M | SR-10 | verified (assumption A-02) | 1.3 | ReservationCancelTest, ReservationLifecycleApiIT |
 | SR-12 | The owner or desk staff shall be able to end an `ACTIVE` booking while `start < now < end`; its end becomes *now*, status `ENDED_EARLY`, and the rest of the interval is free. Errors in this order: not ACTIVE 422 `INVALID_STATE`, other user 403 `NOT_ALLOWED`, outside the interval 422 `NOT_IN_PROGRESS`. | S, F | BR-09, UR-03 | M | SR-10 | verified | 1.0 | ReservationEndNowTest, ReservationLifecycleApiIT |
 | SR-13 | `GET /api/admin/day?date=D` shall return every booking of day D in any status, with owner, plus the blocks of that day. | S, F | UR-05 | M | — | verified | 1.0 | AdminApiIT |
-| SR-14 | Desk staff shall be able to create a block with a reason (1–200 characters) for an interval that satisfies SR-04 and SR-06 with no maximum length; errors: 422 as SR-04/06, 422 `IN_THE_PAST`, 422 `BEYOND_BOOKING_HORIZON` (SR-28), 409 `ROOM_NOT_AVAILABLE` if it overlaps a booking that holds the room or another block, 400 without reason. Staff can delete a block (204). | S, F, D | UR-06 | M | SR-03 | verified | 1.0 | AdminApiIT, BookingPolicyBlockRulesTest |
+| SR-14 | Desk staff shall be able to create a block with a reason (1–200 characters) for an interval that satisfies SR-04 and SR-06 with no maximum length; errors: 422 as SR-04/06, 422 `IN_THE_PAST`, 422 `BEYOND_BOOKING_HORIZON` (SR-28), 409 `ROOM_NOT_AVAILABLE` if it overlaps a booking that holds the room or another block, 400 without reason. Staff can delete a block before it starts (204, SR-27). | S, F, D | UR-06 | M | SR-03 | verified | 1.0 | AdminApiIT, BookingPolicyBlockRulesTest |
 | SR-15 | Every `/api/**` endpoint shall require sign-in (401); every `/api/admin/**` endpoint shall require role STAFF (403). | S, F | UR-05, UR-06 | M | — | verified | 1.0 | SecurityNfrIT |
 | SR-16 | *(CR-01, revised by CR-04)* A request by a student shall be rejected with 422 `QUOTA_EXCEEDED` when the minutes of the student's bookings that start on the same calendar day and either hold a room or were ended early (counted up to their shortened end) plus the requested minutes exceed 240. Staff are exempt; cancelled, rejected and lapsed bookings do not count. Must hold under concurrent requests (SR-09). | S, F, D | BR-10, CR-01, CR-04 | M | SR-10 | verified (assumption A-04) | 1.3 | BookingPolicyQuotaTest, QuotaApiIT, ConcurrentQuotaIT, FI-02 |
 | SR-17 | *(CR-02)* A student's booking of a `COMPUTER_LAB` shall be stored as `PENDING_APPROVAL`, shall hold the slot and shall count towards the quota (until it lapses, SR-22). | S, F | BR-11, CR-02 | M | SR-10, SR-16 | verified (assumption A-03) | 1.3 | ReservationApprovalTest, LabApprovalApiIT |
@@ -184,6 +184,7 @@ Business rules (BR) are the domain rules behind the system requirements; tests n
 | SR-23 | A booking for a closed (inactive) room shall be rejected with 409 `ROOM_NOT_AVAILABLE` ("Room … is closed"), even if the client knows the room code. | S, F | BR-13, DEF-04 | M | SR-03 | verified | 1.3 | BookingPolicyRoomOpenTest, InactiveRoomApiIT |
 | SR-24 | *(CR-03)* A student's request that overlaps another booking of the same student that holds a room, in any room, shall be rejected with 422 `OVERLAPS_OWN_BOOKING` (checked after SR-03, so a taken room still answers 409). Touching intervals are allowed; staff are exempt. | S, F, D | BR-14, UR-11 | S | SR-03 | verified | 1.3 | OwnOverlapApiIT |
 | SR-25 | *(CR-05)* A student who already has 2 lab requests in `PENDING_APPROVAL` that still hold a room (not lapsed, SR-22) shall get 422 `TOO_MANY_PENDING` for a third `COMPUTER_LAB` request, and nothing is stored (checked after SR-24). Rejected, approved and lapsed requests do not count; study rooms and staff are not limited. | S, F | BR-11, UR-08 | S | SR-17, SR-22 | verified | 1.5 | PendingLimitApiIT |
+| SR-27 | *(CR-07)* Desk staff shall be able to delete a maintenance block only while now ≤ start (at the exact start time, e.g. 10:00:00 for a 10:00 block, deletion is allowed); once `now > start`, deletion shall be rejected with 422 `ALREADY_STARTED` and the block remains unchanged. Students get 403 (SR-15); an unknown block returns 404. | S, F | UR-06 | S | SR-14 | verified | 1.6 | BlockDeleteApiIT |
 | SR-28 | *(CR-08)* The start **date** of a maintenance block shall be at most today + 14, as for bookings (SR-08); later dates are 422 `BEYOND_BOOKING_HORIZON` and no block is stored. | S, F | UR-06, BR-06 | S | SR-14 | verified | 1.4 | BlockHorizonApiIT |
 
 ### 6.1 Form-based specifications
@@ -275,7 +276,7 @@ R7 LabApprovalApiIT · R8 studentBooksAFreeRoom.
 | My bookings | `GET /api/reservations/mine` | signed in | UR-04 |
 | Cancel / end now | `POST /api/reservations/{id}/cancel` · `/end-now` | owner or staff | F-2, SR-12 |
 | Day overview | `GET /api/admin/day?date=` | staff | SR-13 |
-| Blocks | `POST /api/admin/blocks` · `DELETE /api/admin/blocks/{id}` | staff | SR-14 |
+| Blocks | `POST /api/admin/blocks` · `DELETE /api/admin/blocks/{id}` | staff | SR-14, SR-27 |
 | Lab approvals | `GET /api/admin/pending` · `POST /api/admin/reservations/{id}/approve` · `/reject` | staff | SR-18, SR-19 |
 | Operations | `GET /actuator/health`, `/actuator/health/readiness`, `/actuator/info` | public | NFR-04 |
 
@@ -314,5 +315,6 @@ reservation state machine) and the architecture in `../design/architecture.md`.
 | 1.3 | 10 Dec 2026 | CR-03 team requirements (member kits), CR-04 review fixes, independent review 1 (`validation-review.md`) | new UR-09..11, SR-20..24, BR table, glossary; **changed SR-04, SR-08, SR-09, SR-11, SR-12, SR-14, SR-16, SR-18, SR-19**, NFR-01/03/04/06 |
 | 1.4 | 12 Dec 2026 | CR-08 maintenance blocks at most 14 days ahead (member kit K-5, NOOK-22) | new SR-28; **changed SR-14** |
 | 1.5 | 12 Dec 2026 | CR-05 at most 2 pending lab requests per student (member kit K-6, NOOK-23) | new SR-25; F-1 errors and decision table (C6b / R6b) |
+| 1.6 | 13 Dec 2026 | CR-07 a started maintenance block cannot be deleted (member kit K-8, NOOK-25) | new SR-27; **changed SR-14** |
 
 Details, impact and decisions: `change-log.md`.
