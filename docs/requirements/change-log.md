@@ -115,10 +115,10 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Field | Content |
 | :--- | :--- |
 | **Approved change** | new SR-29 (K-7): mandatory 1–200 char rejection reason when rejecting a reservation -> `422 REASON_REQUIRED` on missing/invalid reason; approvals do not require a reason |
-| **Impact** | New `ViolationCode.REASON_REQUIRED` (`422` via `AdminController` `@ExceptionHandler(BookingRuleViolation.class)`), Flyway `V5` migration adding `rejection_reason VARCHAR(200)` on `reservation`, `Reservation.reject(staff, now, reason)` and `ReservationService.reject` enforcing preconditions (`NOT_ALLOWED`, `INVALID_STATE`, `ALREADY_STARTED`) before 1–200 char reason validation (legacy two-arg overloads removed), `AdminController.reject` accepting `RejectRequest(reason)`, and `app.js` forwarding `#desk-reason` from `#day-list` |
+| **Impact** | Existing `ViolationCode.REASON_REQUIRED` (`422`), Flyway `V5` migration adding `rejection_reason VARCHAR(200)` on `reservation`, `Reservation.reject(staff, now, reason)` and `ReservationService.reject` enforcing preconditions (`NOT_ALLOWED`, `INVALID_STATE`, `ALREADY_STARTED`) before 1–200 char reason validation (legacy two-arg overloads removed), `AdminController.reject` accepting `RejectRequest(reason)`, and `app.js` forwarding `#desk-reason` from `#day-list` |
 | **Client confirmation** | pending — to be shown in the next client session |
 | **Implementation** | `NOOK-24 RED` -> `NOOK-24 GREEN` -> `NOOK-24 REFACTOR` on branch `NOOK-24-reject-reason` (`7fbf855`, TDD evidence in `evidence/tdd/kit-K7`) |
-| **Revised tests** | Changed: `ReservationApprovalTest` (1–200 char reason validation and precondition order) and `LabApprovalApiIT` (HTTP 422 `REASON_REQUIRED` and valid rejection flow). New: none. Replaced: none |
+| **Revised tests** | New: `ReservationRejectTest` (1–200 char reason boundaries and missing/blank/null reason checks). Changed: `LabApprovalApiIT` (HTTP 422 `REASON_REQUIRED` and valid rejection flow). Replaced: none |
 | **Regression** | `./mvnw -B test` and `./mvnw -B verify -Dit.test=LabApprovalApiIT -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true` on JDK 21 -> `BUILD SUCCESS` |
 
 ---
