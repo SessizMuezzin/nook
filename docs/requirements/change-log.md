@@ -110,16 +110,18 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Implementation | NOOK-23 RED `791cacd` → GREEN `f6728cd` → REFACTOR `025fa3b` |
 | Revised tests | New: `PendingLimitApiIT` (4). Changed: none. Replaced: none |
 | Regression | full `mvnw verify` after GREEN and after REFACTOR: 81 unit + 77 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker) |
-### CR-09 / NOOK-24 — Mandatory rejection reason (SR-29)
+---
+
+## CR-09 – Mandatory rejection reason (SR-29, member kit K-7, NOOK-24)
 
 | Field | Content |
 | :--- | :--- |
 | **Approved change** | new SR-29 (K-7): mandatory 1–200 char rejection reason when rejecting a reservation -> `422 REASON_REQUIRED` on missing/invalid reason; approvals do not require a reason |
 | **Impact** | Existing `ViolationCode.REASON_REQUIRED` (`422`), Flyway `V5` migration adding `rejection_reason VARCHAR(200)` on `reservation`, `Reservation.reject(staff, now, reason)` and `ReservationService.reject` enforcing preconditions (`NOT_ALLOWED`, `INVALID_STATE`, `ALREADY_STARTED`) before 1–200 char reason validation (legacy two-arg overloads removed), `AdminController.reject` accepting `RejectRequest(reason)`, and `app.js` forwarding `#desk-reason` from `#day-list` |
 | **Client confirmation** | pending — to be shown in the next client session |
-| **Implementation** | `NOOK-24 RED` -> `NOOK-24 GREEN` -> `NOOK-24 REFACTOR` on branch `NOOK-24-reject-reason` (`7fbf855`, TDD evidence in `evidence/tdd/kit-K7`) |
-| **Revised tests** | New: `ReservationRejectTest` (1–200 char reason boundaries and missing/blank/null reason checks). Changed: `LabApprovalApiIT` (HTTP 422 `REASON_REQUIRED` and valid rejection flow). Replaced: none |
-| **Regression** | `./mvnw -B test` and `./mvnw -B verify -Dit.test=LabApprovalApiIT -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true` on JDK 21 -> `BUILD SUCCESS` |
+| **Implementation** | Branch `NOOK-24-reject-reason` (PR #29). The rule was written **code-first** (no TDD cycle, see `../process/ai-usage.md`). Follow-up cycle: the reason in the API answer (`ReservationView.rejectionReason`), RED `61aea9d` → GREEN `a1c7bb2`, evidence `evidence/tdd/kit-K7-reason-view` |
+| **Revised tests** | New: `ReservationRejectTest` (1–200 char reason boundaries and missing/blank/null reason checks). Changed: `LabApprovalApiIT` (HTTP 422 `REASON_REQUIRED`, valid rejection flow, reason in the answer), `ReservationApprovalTest` and `PendingLimitApiIT` (reject calls now pass a reason). Replaced: none |
+| **Regression** | full `mvnw verify` after the follow-up GREEN: 168 tests, 0 failures (1 PostgreSQL test skipped without Docker) |
 
 ---
 
