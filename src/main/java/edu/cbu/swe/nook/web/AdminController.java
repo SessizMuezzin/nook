@@ -1,7 +1,5 @@
 package edu.cbu.swe.nook.web;
 
-import edu.cbu.swe.nook.domain.BookingRuleViolation;
-import edu.cbu.swe.nook.domain.ViolationCode;
 import edu.cbu.swe.nook.service.AdminService;
 import edu.cbu.swe.nook.service.ReservationService;
 import edu.cbu.swe.nook.service.ReservationView;
@@ -14,10 +12,8 @@ import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -62,15 +58,6 @@ public class AdminController {
                                   Principal principal) {
         String reason = request != null ? request.reason() : null;
         return reservations.reject(principal.getName(), id, reason);
-    }
-
-    @ExceptionHandler(BookingRuleViolation.class)
-    public ResponseEntity handleBookingRuleViolation(BookingRuleViolation ex) {        
-        if (ex.code() == ViolationCode.REASON_REQUIRED) {
-            return ResponseEntity.status(422)
-                    .body(Map.of("code", "REASON_REQUIRED", "message", ex.getMessage()));
-        }
-        throw ex;
     }
 
     @GetMapping("/day")
