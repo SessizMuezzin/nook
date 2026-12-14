@@ -35,6 +35,14 @@ Then `tools/smoke.sh`. The rehearsal of the whole path is the **Rollback drill**
 deploy previous → create a booking → upgrade → simulate a failed release → automatic rollback → manual
 rollback → booking still present at every step.
 
+**Drill run on GitHub (15 Dec 2026):** [run 49411962294](https://github.com/SessizMuezzin/nook/actions/runs/49411962294),
+previous `sha-2ad7368` (main after PR #28, schema V4) → current `sha-38dd780` (main after PR #29, adds V5
+`rejection_reason`): upgrade kept the booking, the broken release was detected and rolled back automatically
+after 73 s, and the older release started on the V5 schema – **passed**. Log: `../../evidence/operations/rollback-drill-2026-12-15.log`.
+The images of the tags `v0.1.0`…`v0.3.0` were never published (their release runs failed on DEF-13), so the
+drill used the `sha-…` images that every main run pushes. The final release tag will be pushed after DEF-13/DEF-14
+are fixed, so its image exists and the drill can use it.
+
 ## Data compatibility on rollback
 The database volume is **kept**. Migrations are expand-only (ADR-005) and old versions ignore newer
 migrations (`ignore-migration-patterns: "*:future"`), so v0.1.0 runs on the v0.2.0 schema. Limitation:

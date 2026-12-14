@@ -21,7 +21,7 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | | UML (use case, class, 2 sequence, state), architecture, ADRs | `design/uml.md`, `design/architecture.md`, `design/adr/` |
 | **CI/CD (15 %)** | Pipeline definition | `../.github/workflows/ci.yml`, `rollback-drill.yml` |
 | | Pipeline runs: tests, coverage, image, deploy, smoke, acceptance on deployed system | GitHub → Actions (CI) |
-| | Rollback drill | GitHub → Actions → Rollback drill (CI); `operations/runbook.md` |
+| | Rollback drill | [run 49411962294](https://github.com/SessizMuezzin/nook/actions/runs/49411962294) passed (15 Dec 2026), log `../evidence/operations/rollback-drill-2026-12-15.log`; `operations/runbook.md` |
 | **Git & reviews (10 %)** | Branch per item, RED/GREEN commits, PRs with reviews | GitHub history; `process/git-workflow.md`, `process/review-guide.md` |
 | | Code review of NOOK-2…15 (AI agent) and resulting fixes | `process/reviews/ai-review-NOOK-2-to-15.md`, NOOK-21 |
 | **Delivery (5 %)** | Setup guide + independent attempts (1: AI agent, 203 s, guide fixed; 2: human, to do), runbook, releases v0.1.0 / v0.2.0 / v0.3.0 | `operations/setup-guide.md`, `operations/runbook.md`, git tags |
