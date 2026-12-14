@@ -1,0 +1,120 @@
+# TDD evidence: kit-K7-reason-view / green
+# test class : LabApprovalApiIT
+# branch     : NOOK-24-reject-reason
+# parent     : 61aea9d
+# run at     : 2026-12-14T20:19:24Z
+# command    : ./mvnw -B verify -Dit.test=LabApprovalApiIT -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24890 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24890 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 8 resources from src\main\resources to target\classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 32 source files with javac [debug parameters release 21] to target\classes
+[INFO] skip non existing resourceDirectory C:\Projeler\nook-wt24\src\test\resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 40 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] Replacing main artifact C:\Projeler\nook-wt24\target\nook-0.3.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Projeler\nook-wt24\target\nook-0.3.0.jar.original
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.api.LabApprovalApiIT
+23:19:40.370 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.LabApprovalApiIT]: LabApprovalApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:19:40.501 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.LabApprovalApiIT
+23:19:40.571 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.LabApprovalApiIT]: LabApprovalApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:19:40.572 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:19:40.578 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.LabApprovalApiIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-14T23:19:40.892+03:00  INFO 9192 --- [nook] [           main] edu.cbu.swe.nook.api.LabApprovalApiIT    : Starting LabApprovalApiIT using Java 21.0.10 with PID 9192 (started by Sessiz Müezzin in C:\Projeler\nook-wt24)
+2026-12-14T23:19:40.892+03:00  INFO 9192 --- [nook] [           main] edu.cbu.swe.nook.api.LabApprovalApiIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-14T23:19:41.693+03:00  INFO 9192 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-14T23:19:41.744+03:00  INFO 9192 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 42 ms. Found 4 JPA repository interfaces.
+2026-12-14T23:19:42.551+03:00  INFO 9192 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-14T23:19:43.004+03:00  INFO 9192 --- [nook] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:nook user=SA
+2026-12-14T23:19:43.008+03:00  INFO 9192 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-14T23:19:43.048+03:00  INFO 9192 --- [nook] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:nook (H2 2.4)
+2026-12-14T23:19:43.171+03:00  WARN 9192 --- [nook] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-12-14T23:19:43.234+03:00  INFO 9192 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-14T23:19:43.238+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.033s)
+2026-12-14T23:19:43.254+03:00  INFO 9192 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-14T23:19:43.309+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-14T23:19:43.324+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-14T23:19:43.359+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed synthetic data"
+2026-12-14T23:19:43.376+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - lab approval"
+2026-12-14T23:19:43.412+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - cancel reason"
+2026-12-14T23:19:43.434+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add rejection reason to reservations"
+2026-12-14T23:19:43.455+03:00  INFO 9192 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.077s)
+2026-12-14T23:19:43.658+03:00  INFO 9192 --- [nook] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-14T23:19:43.794+03:00  INFO 9192 --- [nook] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-14T23:19:44.847+03:00  INFO 9192 --- [nook] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-14T23:19:45.020+03:00  INFO 9192 --- [nook] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:nook]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: nook/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-14T23:19:47.185+03:00  INFO 9192 --- [nook] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-14T23:19:47.257+03:00  INFO 9192 --- [nook] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-14T23:19:47.413+03:00  INFO 9192 --- [nook] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-14T23:19:49.526+03:00  INFO 9192 --- [nook] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-14T23:19:50.001+03:00  INFO 9192 --- [nook] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-14T23:19:50.811+03:00  INFO 9192 --- [nook] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-14T23:19:50.812+03:00  INFO 9192 --- [nook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-14T23:19:50.840+03:00  INFO 9192 --- [nook] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-14T23:19:50.860+03:00  INFO 9192 --- [nook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 48 ms
+2026-12-14T23:19:51.140+03:00  INFO 9192 --- [nook] [           main] edu.cbu.swe.nook.api.LabApprovalApiIT    : Started LabApprovalApiIT in 10.506 seconds (process running for 11.551)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Sessiz Müezzin\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-14T23:19:52.880+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=1 room=LAB-1 owner=emre slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:53.167+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : lab booking rejected id=1 by=desk reason=Lab maintenance
+2026-12-14T23:19:53.362+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=2 room=LAB-1 owner=mert slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:53.573+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=3 room=LAB-1 owner=emre slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:53.895+03:00  INFO 9192 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ROOM_NOT_AVAILABLE: Room LAB-1 is not available in this interval.
+2026-12-14T23:19:54.194+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : lab booking approved id=3 by=desk
+2026-12-14T23:19:54.636+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=4 room=LAB-1 owner=emre slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:54.776+03:00  INFO 9192 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation REASON_REQUIRED: Give a reason (1-200 characters) when rejecting a lab booking.
+2026-12-14T23:19:55.092+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=5 room=LAB-2 owner=emre slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:55.530+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=6 room=A-1 owner=emre slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:55.698+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=7 room=LAB-2 owner=emre slot=2026-12-15T10:00..2026-12-15T13:00
+2026-12-14T23:19:55.843+03:00  INFO 9192 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation QUOTA_EXCEEDED: A student can hold at most 4.0 hours of bookings per day; 180 minutes are already booked.
+2026-12-14T23:19:55.981+03:00  INFO 9192 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation ALREADY_STARTED: The booking has already started.
+2026-12-14T23:19:56.173+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=8 room=LAB-1 owner=emre slot=2026-12-16T10:00..2026-12-16T12:00
+2026-12-14T23:19:56.307+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : lab booking rejected id=8 by=desk reason=Lab reserved for an exam
+2026-12-14T23:19:56.617+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=9 room=LAB-2 owner=emre slot=2026-12-15T10:00..2026-12-15T13:00
+2026-12-14T23:19:56.768+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=10 room=LAB-2 owner=mert slot=2026-12-15T11:00..2026-12-15T12:00
+2026-12-14T23:19:56.895+03:00  INFO 9192 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=11 room=A-1 owner=emre slot=2026-12-15T14:00..2026-12-15T17:00
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.73 s -- in edu.cbu.swe.nook.api.LabApprovalApiIT
+[INFO] Results:
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] BUILD SUCCESS
+[INFO] Total time:  30.076 s
+[INFO] Finished at: 2026-12-14T23:19:57+03:00
+# exit status: 0

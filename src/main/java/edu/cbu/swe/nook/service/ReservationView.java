@@ -14,11 +14,12 @@ public record ReservationView(
         LocalDateTime closedAt,
         String closedBy,
         String closedReason,
-        String decidedBy) {
+        String decidedBy,
+        String rejectionReason) {
 
     public static ReservationView of(Reservation r) {
         return new ReservationView(r.getId(), r.getRoom().getCode(), r.getOwner().getUsername(),
                 r.getStartTime(), r.getEndTime(), r.getStatus().name(), r.getClosedAt(), r.getClosedBy(),
-                r.getClosedReason(), r.getDecidedBy());
+                r.getClosedReason(), r.getDecidedBy(), r.getRejectionReason());
     }
 }
