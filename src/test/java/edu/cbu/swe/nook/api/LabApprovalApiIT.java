@@ -38,8 +38,10 @@ class LabApprovalApiIT extends IntegrationTestBase {
     @Test
     void rejectedRequestFreesTheSlot() throws Exception {
         long id = api.bookId("emre", "LAB-1", "2026-12-16T10:00", "2026-12-16T12:00");
-        api.postJson("desk", "/api/admin/reservations/" + id + "/reject", "")
-                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("REJECTED"));
+        api.postJson("desk", "/api/admin/reservations/" + id + "/reject", "{\"reason\":\"Lab maintenance\"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("REJECTED"))
+                .andExpect(jsonPath("$.rejectionReason").value("Lab maintenance"));
         api.book("mert", "LAB-1", "2026-12-16T10:00", "2026-12-16T12:00").andExpect(status().isCreated());
     }
 
