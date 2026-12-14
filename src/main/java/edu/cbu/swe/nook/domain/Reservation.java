@@ -78,8 +78,8 @@ public class Reservation {
     }
 
     /**
-- Creates a booking. Callers must have checked the booking rules first (see ReservationService).
-- CR-02: a student's computer-lab booking waits for approval; everything else is confirmed at once.
+     * Creates a booking. Callers must have checked the booking rules first (see ReservationService).
+     * CR-02: a student's computer-lab booking waits for approval; everything else is confirmed at once.
      */
     public static Reservation book(Room room, AppUser owner, TimeSlot slot, LocalDateTime now) {
         boolean needsApproval = room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff();
@@ -88,15 +88,15 @@ public class Reservation {
     }
 
     /**
-- Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
+     * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
      */
     public void cancel(AppUser actor, LocalDateTime now) {
         cancel(actor, now, null);
     }
 
     /**
-- NOOK-18 / SR-21: staff cancelling a booking they do not own must give a reason (max 200 characters),
-- which is stored with the booking. Owners need no reason.
+     * NOOK-18 / SR-21: staff cancelling a booking they do not own must give a reason (max 200 characters),
+     * which is stored with the booking. Owners need no reason.
      */
     public void cancel(AppUser actor, LocalDateTime now, String reason) {
         if (!holdsRoom()) {
@@ -114,8 +114,8 @@ public class Reservation {
     }
 
     /**
-- Ends a booking that is in progress; the rest of the interval becomes free.
-- Allowed for the owner or staff while start &lt; now &lt; end.
+     * Ends a booking that is in progress; the rest of the interval becomes free.
+     * Allowed for the owner or staff while start &lt; now &lt; end.
      */
     public void endNow(AppUser actor, LocalDateTime now) {
         requireStatus(ReservationStatus.ACTIVE, "Only an active booking can be ended.");
@@ -167,11 +167,6 @@ public class Reservation {
         applyDecision(staff, now, ReservationStatus.ACTIVE);
     }
 
-    /** CR-02: staff refuse a pending computer-lab booking; the slot becomes free. */
-    public void reject(AppUser staff, LocalDateTime now) {
-        reject(staff, now, null);
-    }
-
     /** NOOK-24: staff refusing a pending computer-lab booking must give a reason (1-200 characters). */
     public void reject(AppUser staff, LocalDateTime now, String reason) {
         validateDecisionPreconditions(staff, now);
@@ -200,10 +195,10 @@ public class Reservation {
         return new TimeSlot(startTime, endTime);
     }
 
-    /** True while the reservation keeps its room interval from other bookings. */
     /**
-- NOOK-21 / SR-22: whether the booking blocks its interval at time {@code now}. A pending lab request
-- that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
+     * True while the reservation keeps its room interval from other bookings.
+     * NOOK-21 / SR-22: whether the booking blocks its interval at time {@code now}. A pending lab request
+     * that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
      */
     public boolean holdsRoomAt(LocalDateTime now) {
         return status == ReservationStatus.ACTIVE
