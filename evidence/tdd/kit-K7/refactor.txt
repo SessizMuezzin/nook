@@ -1,0 +1,5 @@
+[NOOK-24 / K-7] TDD REFACTOR PHASE
+Refactoring actions:
+- Removed legacy two-argument reject overloads to prevent ambiguity and enforce explicit reason handling.
+- Kept precondition checks (NOT_ALLOWED, INVALID_STATE, ALREADY_STARTED) cleanly ordered ahead of 1-200 character reason validation.
+- Re-verified test suite after cleanup with ./mvnw -B test.

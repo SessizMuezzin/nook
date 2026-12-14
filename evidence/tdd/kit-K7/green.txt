@@ -1,0 +1,8 @@
+[NOOK-24 / K-7] TDD GREEN PHASE
+Updated components:
+- Reservation.java & ReservationService.java: Enforced preconditions (NOT_ALLOWED, INVALID_STATE, ALREADY_STARTED) before validating 1-200 char rejection reason (HTTP 422 / REASON_REQUIRED).
+- app.js: Forwarded #desk-reason when rejecting via #day-list.
+- ReservationApprovalTest.java: Added/updated unit and integration test cases for 1-200 char reason validation and precondition order.
+Verification commands:
+- ./mvnw -B test -> BUILD SUCCESS
+- ./mvnw -B verify -Dit.test=LabApprovalApiIT -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true -> BUILD SUCCESS
