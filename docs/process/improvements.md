@@ -29,12 +29,21 @@ the observation that triggered it and the artefact that shows the change.
 - **After:** CR-02 added three staff endpoints; `SecurityNfrIT` covered them without being edited and the
   regression stayed green (`evidence/changes/CR-02/regression.txt`).
 
-## P-4 – Review bottleneck (to be measured by the team)
-- **Observation:** all of NOOK-1…NOOK-15 reach Review at once as a stack of 15 PRs, while the WIP limit
-  in Review is 2. This is the expected bottleneck B-1.
-- **Planned action:** reviewers per range (`review-guide.md`) and a fixed review slot in the two weekly
-  afternoons. **Before/after numbers** (PR waiting time) come from `tools/flow_metrics.py` once the PRs are
-  reviewed – fill in the week 6 report with the measured values.
+## P-4 – Review bottleneck (measured)
+- **Observation:** NOOK-10…NOOK-21 reached Review at once as a stack of PRs (#9–#20, all opened on
+  10 Dec 18:36), while the WIP limit in Review is 2. This is the expected bottleneck B-1.
+- **Action:** reviewers per range (`review-guide.md`), one PR per member kit, and a fixed review slot.
+- **Measured** (`tools/flow_metrics.py`, generated `flow-metrics.md`, 15 Dec 2026, numbers from GitHub, not typed):
+
+  | PRs | Review wait (PR opened → merge) |
+  |---|---|
+  | Stack #9–#20 (before) | 38.4–39.6 h each |
+  | Member kits #26, #27, #28 (after) | 3.3 h, 0.2 h, 1.0 h |
+  | #29 (K-7) | 26.7 h – not queueing: two rounds of requested changes (rework, see the PR) |
+
+- **Result:** the queue wait disappeared once work arrived one item at a time; the remaining long wait (#29)
+  is rework after review, so the next improvement target is "fewer review rounds" (smaller PRs, run
+  `mvnw verify` and `tools/tdd-run.sh` before opening the PR).
 
 ## P-5 – Independent review before a release (after DEF-07…DEF-09)
 - **Before:** requirements were marked "verified" when our own tests passed. 87 → 121 green tests, coverage
