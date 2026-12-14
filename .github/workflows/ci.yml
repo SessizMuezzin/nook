@@ -34,12 +34,15 @@ jobs:
           java-version: '21'
           cache: maven
       - name: Build, unit + integration + acceptance tests, coverage gate
+        id: verify
         run: ./mvnw -B verify
+      # DEF-14: a check must not turn green when its tests never ran
       - name: Publish test results
-        if: always()
+        if: always() && steps.verify.outcome != 'skipped'
         uses: mikepenz/action-junit-report@v5
         with:
           check_name: Test results
+          require_tests: true
           report_paths: |
             target/surefire-reports/TEST-*.xml
             target/failsafe-reports/TEST-*.xml
@@ -119,12 +122,16 @@ jobs:
       - name: Smoke test
         run: tools/smoke.sh http://localhost:8080 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Acceptance tests against the deployed release
+        id: acceptance
         run: ./mvnw -B verify -Pacceptance -Dnook.baseUrl=http://localhost:8080
+      # DEF-14: on 12 Dec the deploy failed, the acceptance tests never ran, yet this check showed success.
+      # Publish only when the acceptance step actually ran, and fail the check if it found no test reports.
       - name: Publish acceptance results
-        if: always()
+        if: always() && steps.acceptance.outcome != 'skipped'
         uses: mikepenz/action-junit-report@v5
         with:
           check_name: Acceptance (deployed)
+          require_tests: true
           report_paths: target/failsafe-reports/TEST-*.xml
           include_passed: true
       - name: Collect deployment logs

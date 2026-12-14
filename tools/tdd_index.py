@@ -102,6 +102,11 @@ def summary(path):
     t = totals[-1] if totals else ("?", "?", "?", "?")
     return f"{t[0]} run, {t[1]} failed", first_failure.group(1)[:90] if first_failure else ""
 
+# Which AI assistant helped with a cycle (ai-usage.md). Every cycle so far was AI-assisted;
+# the label is per cycle so a cycle done without AI, or with another assistant, is shown correctly.
+ASSIST = {"kit-K8": "AI-assisted: Gemini"}
+DEFAULT_ASSIST = "AI-assisted: Claude"
+
 def main():
     rows = []
     details = []
@@ -117,7 +122,7 @@ def main():
         green = phases.get("green") or ("?", "? run, ? failed", "", "green.txt", "?", "?")
         refactor = phases.get("refactor")
         ref_text = f"`{refactor[0]}` ({refactor[1]})" if refactor else ("no refactor – see refactor.md" if refactor_note.exists() else "–")
-        rows.append(f"| {n} | {item} | {req} | {tests} | `{red[0]}` ({red[1]}) | `{green[0]}` ({green[1]}) | {ref_text} | {red[4]} (AI-assisted) |")
+        rows.append(f"| {n} | {item} | {req} | {tests} | `{red[0]}` ({red[1]}) | `{green[0]}` ({green[1]}) | {ref_text} | {red[4]} ({ASSIST.get(cycle, DEFAULT_ASSIST)}) |")
         details.append(f"### Cycle {n} – {item}, {req}\n\n{why}\n")
         for stem, (sha, result, failure, name, author, date) in phases.items():
             details.append(f"- **{stem}** – commit `{sha}` ({date}): {result}"

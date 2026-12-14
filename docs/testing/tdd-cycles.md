@@ -15,26 +15,26 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 
 | # | Work item | Requirement | Test | RED commit (result) | GREEN commit (result) | REFACTOR | Committed by |
 |---|---|---|---|---|---|---|---|
-| 1 | NOOK-2 | SR-03 / BR-01 | TimeSlotTest | `4f2c3e4` (5 run, 3 failed) | `76c8095` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 2 | NOOK-3 | SR-04 / BR-02 | BookingPolicyOpeningHoursTest | `2fcbc0a` (8 run, 5 failed) | `aa02451` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 3 | NOOK-3 | SR-05, SR-06 / BR-03, BR-04 | BookingPolicyDurationTest | `48d2ba9` (9 run, 6 failed) | `f1d5cba` (17 run, 0 failed) | `7e50fe3` (17 run, 0 failed) | SessizMuezzin (AI-assisted) |
-| 4 | NOOK-4 | SR-07, SR-08 / BR-05, BR-06 | BookingPolicyTimingTest | `332b87f` (6 run, 3 failed) | `16a60f4` (23 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 5 | NOOK-5 | SR-03, SR-10 | ReservationApiIT (integration) | `b03babb` (10 run, 1 failed) | `fd0cdf7` (10 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 6 | NOOK-7 | SR-11 / BR-07 | ReservationCancelTest | `90edd32` (7 run, 4 failed) | `08708a8` (7 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 7 | NOOK-8 | SR-12 / BR-09 | ReservationEndNowTest | `8ee2f98` (6 run, 6 failed) | `b00edc4` (13 run, 0 failed) | `a27504a` (13 run, 0 failed) | SessizMuezzin (AI-assisted) |
-| 8 | NOOK-14 | SR-16 / BR-10 (CR-01) | BookingPolicyQuotaTest + QuotaApiIT | `7e10545` (5 run, 2 failed) | `d0b0137` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 9 | NOOK-15 | SR-17, SR-18 / BR-11 (CR-02) | ReservationApprovalTest | `bb94b7d` (10 run, 7 failed) | `960e31a` (23 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 10 | NOOK-17 | SR-20 / BR-12 (kit M-1) | BookingPolicyCapacityTest + CapacityApiIT | `99d4493` (4 run, 2 failed) | `07eb65d` (4 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 11 | NOOK-18 | SR-21 (kit M-2) | ReservationCancelReasonTest | `9623c8c` (4 run, 3 failed) | `caa36f9` (4 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 12 | NOOK-19 | SR-23 / BR-13 (kit M-3, DEF-04) | BookingPolicyRoomOpenTest + InactiveRoomApiIT | `270f430` (2 run, 1 failed) | `564c7a9` (2 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 13 | NOOK-20 | SR-24 / BR-14 (kit M-4) | OwnOverlapApiIT (integration) | `b2d3271` (4 run, 1 failed) | `a7940f9` (4 run, 0 failed) | `05e7f19` (4 run, 0 failed) | SessizMuezzin (AI-assisted) |
-| 14 | NOOK-21 | SR-22 (CR-04, review) | ReservationApprovalTest + LabApprovalApiIT | `ad50a81` (13 run, 1 failed) | `f73fbf0` (13 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 15 | NOOK-21 | SR-16 (CR-04, review) | QuotaApiIT | `b518446` (5 run, 1 failed) | `725628f` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 16 | NOOK-21 | SR-16, SR-09 (CR-04, review) | ConcurrentQuotaIT | `e141d4f` (5 run, 5 failed) | `1d2e09a` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
-| 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted) |
-| 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted) |
-| 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted) |
-| 20 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
+| 1 | NOOK-2 | SR-03 / BR-01 | TimeSlotTest | `4f2c3e4` (5 run, 3 failed) | `76c8095` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 2 | NOOK-3 | SR-04 / BR-02 | BookingPolicyOpeningHoursTest | `2fcbc0a` (8 run, 5 failed) | `aa02451` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 3 | NOOK-3 | SR-05, SR-06 / BR-03, BR-04 | BookingPolicyDurationTest | `48d2ba9` (9 run, 6 failed) | `f1d5cba` (17 run, 0 failed) | `7e50fe3` (17 run, 0 failed) | SessizMuezzin (AI-assisted: Claude) |
+| 4 | NOOK-4 | SR-07, SR-08 / BR-05, BR-06 | BookingPolicyTimingTest | `332b87f` (6 run, 3 failed) | `16a60f4` (23 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 5 | NOOK-5 | SR-03, SR-10 | ReservationApiIT (integration) | `b03babb` (10 run, 1 failed) | `fd0cdf7` (10 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 6 | NOOK-7 | SR-11 / BR-07 | ReservationCancelTest | `90edd32` (7 run, 4 failed) | `08708a8` (7 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 7 | NOOK-8 | SR-12 / BR-09 | ReservationEndNowTest | `8ee2f98` (6 run, 6 failed) | `b00edc4` (13 run, 0 failed) | `a27504a` (13 run, 0 failed) | SessizMuezzin (AI-assisted: Claude) |
+| 8 | NOOK-14 | SR-16 / BR-10 (CR-01) | BookingPolicyQuotaTest + QuotaApiIT | `7e10545` (5 run, 2 failed) | `d0b0137` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 9 | NOOK-15 | SR-17, SR-18 / BR-11 (CR-02) | ReservationApprovalTest | `bb94b7d` (10 run, 7 failed) | `960e31a` (23 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 10 | NOOK-17 | SR-20 / BR-12 (kit M-1) | BookingPolicyCapacityTest + CapacityApiIT | `99d4493` (4 run, 2 failed) | `07eb65d` (4 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 11 | NOOK-18 | SR-21 (kit M-2) | ReservationCancelReasonTest | `9623c8c` (4 run, 3 failed) | `caa36f9` (4 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 12 | NOOK-19 | SR-23 / BR-13 (kit M-3, DEF-04) | BookingPolicyRoomOpenTest + InactiveRoomApiIT | `270f430` (2 run, 1 failed) | `564c7a9` (2 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 13 | NOOK-20 | SR-24 / BR-14 (kit M-4) | OwnOverlapApiIT (integration) | `b2d3271` (4 run, 1 failed) | `a7940f9` (4 run, 0 failed) | `05e7f19` (4 run, 0 failed) | SessizMuezzin (AI-assisted: Claude) |
+| 14 | NOOK-21 | SR-22 (CR-04, review) | ReservationApprovalTest + LabApprovalApiIT | `ad50a81` (13 run, 1 failed) | `f73fbf0` (13 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 15 | NOOK-21 | SR-16 (CR-04, review) | QuotaApiIT | `b518446` (5 run, 1 failed) | `725628f` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 16 | NOOK-21 | SR-16, SR-09 (CR-04, review) | ConcurrentQuotaIT | `e141d4f` (5 run, 5 failed) | `1d2e09a` (5 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted: Claude) |
+| 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted: Claude) |
+| 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted: Gemini) |
+| 20 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
