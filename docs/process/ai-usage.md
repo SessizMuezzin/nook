@@ -39,3 +39,5 @@ substantial corrections are identified (§ Responsible use of assistance). This 
 > All tests, fault injections and pipeline runs are real runs. Every change was reviewed by a team member
 > before merging, and each member implemented one rule test-first on their own. We can explain the
 > requirements, the tests and the pipeline in our own words.
+
+- **K-7 / NOOK-24 (SR-29):** K-7 kod önce yazıldı, test-first yapılmadı; testler sonradan eklendi (`evidence/tdd/kit-K7` kanıt dosyaları kaldırıldı).

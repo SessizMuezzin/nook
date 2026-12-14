@@ -34,7 +34,6 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted) |
 | 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted) |
 | 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted) |
-| 20 | K-7 / NOOK-24 | SR-29 / BR-11 | ReservationRejectTest, LabApprovalApiIT | `7fbf855` (5 run, 1 failed) | `7fbf855` (5 run, 0 failed) | `7fbf855` (5 run, 0 failed) | SEMA ÇAKICI (AI-assisted) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
@@ -181,14 +180,11 @@ With two pending lab requests a third one was stored: `Status expected:<422> but
 A block that had already started was still deleted (`Status expected:<422> but was:<204>`) – `AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary (10:00:00) cases passed already, as expected for cases that must stay allowed.
 
 - **green** – commit `fb5a72d` (2026-12-13): 3 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K8/green.txt)
-- **red** – commit `6474b0e` (2026-12-13): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<204>` – [`red.txt`](../../evidence/tdd/kit-K8/red.txt)
+- **red** – commit `6474b0e` (2026-12-13): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<204>
+` – [`red.txt`](../../evidence/tdd/kit-K8/red.txt)
 - **refactor** – commit `932db3b` (2026-12-13): 3 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K8/refactor.txt)
 
-### Cycle 20 – K-7 / NOOK-24, SR-29 / BR-11
 
-Rejecting a pending lab booking without a 1-200 char reason was not enforced with HTTP 422 / REASON_REQUIRED.
+### K-7 / NOOK-24 (SR-29) – Not
 
-- **green** – commit `7fbf855` (2026-12-14): 5 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K7/green.txt)
-- **red** – commit `7fbf855` (2026-12-14): 5 run, 1 failed – [`red.txt`](../../evidence/tdd/kit-K7/red.txt)
-- **refactor** – commit `7fbf855` (2026-12-14): 5 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K7/refactor.txt)
-
+K-7 kod önce yazıldı, test-first yapılmadı; testler sonradan eklendi. Bu nedenle `evidence/tdd/kit-K7` kanıt dosyaları kaldırıldı ve ayrı bir TDD döngüsü sayılmıyor.

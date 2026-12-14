@@ -71,12 +71,7 @@ CYCLES = {
     "kit-K8": ("NOOK-25", "SR-27 (CR-07, kit K-8)", "BlockDeleteApiIT",
         "A block that had already started was still deleted (`Status expected:<422> but was:<204>`) – "
         "`AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary "
-        "(10:00:00) cases passed already, as expected for cases that must stay allowed."),    "kit-K7": (
-        "K-7 / NOOK-24",
-        "SR-29 / BR-11",
-        "ReservationRejectTest, LabApprovalApiIT",
-        "Rejecting a pending lab booking without a 1-200 char reason was not enforced with HTTP 422 / REASON_REQUIRED.",
-    ),
+        "(10:00:00) cases passed already, as expected for cases that must stay allowed."),
 }
 
 
