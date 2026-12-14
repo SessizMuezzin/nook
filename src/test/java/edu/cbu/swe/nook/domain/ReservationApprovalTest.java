@@ -7,10 +7,10 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.Test;
 
 /**
-- CR-02 / SR-17..SR-19 / BR-11 (instructor change challenge, Topic 1: approval requirement for a
-- resource category). A student's booking of a COMPUTER_LAB starts as PENDING_APPROVAL and holds the
-- slot; staff approve (-> ACTIVE) or reject (-> REJECTED, slot free) before the start.
-- Study rooms and staff bookings are confirmed immediately, as before the change.
+ * CR-02 / SR-17..SR-19 / BR-11 (instructor change challenge, Topic 1: approval requirement for a
+ * resource category). A student's booking of a COMPUTER_LAB starts as PENDING_APPROVAL and holds the
+ * slot; staff approve (-> ACTIVE) or reject (-> REJECTED, slot free) before the start.
+ * Study rooms and staff bookings are confirmed immediately, as before the change.
  */
 class ReservationApprovalTest {
 
