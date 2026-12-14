@@ -48,6 +48,50 @@ class ReservationRejectTest {
     }
 
     @Test
+    void reject_withNullReason_throwsReasonRequired() {
+        LocalDateTime now = LocalDateTime.of(2026, 12, 15, 10, 0);
+        Reservation reservation = Reservation.book(computerLab(), studentUser(), futureSlot(now), now);
+
+        BookingRuleViolation ex = assertThrows(
+                BookingRuleViolation.class,
+                () -> reservation.reject(staffUser(), now, null)
+        );
+
+        assertEquals(ViolationCode.REASON_REQUIRED, ex.code());
+        assertEquals(ReservationStatus.PENDING_APPROVAL, reservation.getStatus());
+    }
+
+    @Test
+    void reject_withBoundaryLengths1And200_succeeds() {
+        LocalDateTime now = LocalDateTime.of(2026, 12, 15, 10, 0);
+
+        Reservation r1 = Reservation.book(computerLab(), studentUser(), futureSlot(now), now);
+        r1.reject(staffUser(), now, "x");
+        assertEquals(ReservationStatus.REJECTED, r1.getStatus());
+        assertEquals("x", r1.getRejectionReason());
+
+        Reservation r200 = Reservation.book(computerLab(), studentUser(), futureSlot(now), now);
+        String exact200 = "a".repeat(200);
+        r200.reject(staffUser(), now, exact200);
+        assertEquals(ReservationStatus.REJECTED, r200.getStatus());
+        assertEquals(exact200, r200.getRejectionReason());
+    }
+
+    @Test
+    void reject_with201Chars_throwsReasonRequired() {
+        LocalDateTime now = LocalDateTime.of(2026, 12, 15, 10, 0);
+        Reservation reservation = Reservation.book(computerLab(), studentUser(), futureSlot(now), now);
+
+        BookingRuleViolation ex = assertThrows(
+                BookingRuleViolation.class,
+                () -> reservation.reject(staffUser(), now, "a".repeat(201))
+        );
+
+        assertEquals(ViolationCode.REASON_REQUIRED, ex.code());
+        assertEquals(ReservationStatus.PENDING_APPROVAL, reservation.getStatus());
+    }
+
+    @Test
     void reject_withValidReason_setsRejectedAndSavesReason() {
         LocalDateTime now = LocalDateTime.of(2026, 12, 15, 10, 0);
         Reservation reservation = Reservation.book(computerLab(), studentUser(), futureSlot(now), now);
