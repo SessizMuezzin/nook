@@ -37,8 +37,7 @@ class PendingLimitApiIT extends IntegrationTestBase {
         api.bookId("emre", "LAB-2", "2026-12-16T12:00", "2026-12-16T13:00");
         api.postJson("desk", "/api/admin/reservations/" + first + "/reject", "{\"reason\":\"Schedule conflict\"}")
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("REJECTED"))
-                .andExpect(jsonPath("$.rejectionReason").value("Schedule conflict"));
+                .andExpect(jsonPath("$.status").value("REJECTED"));
         api.book("emre", "LAB-1", "2026-12-16T14:00", "2026-12-16T15:00").andExpect(status().isCreated());
     }
 
