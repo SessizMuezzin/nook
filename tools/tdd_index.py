@@ -72,7 +72,12 @@ CYCLES = {
         "A block that had already started was still deleted (`Status expected:<422> but was:<204>`) – "
         "`AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary "
         "(10:00:00) cases passed already, as expected for cases that must stay allowed."),
+    "kit-K7-reason-view": ("NOOK-24", "SR-29 (CR-09, follow-up of kit K-7)", "LabApprovalApiIT",
+        "After a reject with a reason the answer had no `rejectionReason` (`No value at JSON path \"$.rejectionReason\"`) – "
+        "`ReservationView` did not carry the field although app.js already showed it. K-7 itself was written code-first "
+        "and is not counted as a cycle; this follow-up was done by Claude."),
 }
+
 
 
 def git(*args):

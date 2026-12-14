@@ -186,7 +186,7 @@ Business rules (BR) are the domain rules behind the system requirements; tests n
 | SR-25 | *(CR-05)* A student who already has 2 lab requests in `PENDING_APPROVAL` that still hold a room (not lapsed, SR-22) shall get 422 `TOO_MANY_PENDING` for a third `COMPUTER_LAB` request, and nothing is stored (checked after SR-24). Rejected, approved and lapsed requests do not count; study rooms and staff are not limited. | S, F | BR-11, UR-08 | S | SR-17, SR-22 | verified | 1.5 | PendingLimitApiIT |
 | SR-27 | *(CR-07)* Desk staff shall be able to delete a maintenance block only while now ≤ start (at the exact start time, e.g. 10:00:00 for a 10:00 block, deletion is allowed); once `now > start`, deletion shall be rejected with 422 `ALREADY_STARTED` and the block remains unchanged. Students get 403 (SR-15); an unknown block returns 404. | S, F | UR-06 | S | SR-14 | verified | 1.6 | BlockDeleteApiIT |
 | SR-28 | *(CR-08)* The start **date** of a maintenance block shall be at most today + 14, as for bookings (SR-08); later dates are 422 `BEYOND_BOOKING_HORIZON` and no block is stored. | S, F | UR-06, BR-06 | S | SR-14 | verified | 1.4 | BlockHorizonApiIT |
-
+| SR-29 | (K-7) When staff rejects a reservation, a non-blank rejection reason of 1 to 200 characters (after trimming) shall be required; missing, blank, or >200-character reasons shall return HTTP 422 with `REASON_REQUIRED` and keep the reservation in `PENDING_APPROVAL`, while valid reasons set status to `REJECTED` and store `rejection_reason` (`VARCHAR(200)`). Approving a reservation does not require a reason. | S, F | BR-11 | M | SR-22 | verified | 1.0 | `ReservationApprovalTest`, `LabApprovalApiIT` |
 ### 6.1 Form-based specifications
 
 **F-1 Book a room** (SR-03..SR-10, SR-16, SR-17)

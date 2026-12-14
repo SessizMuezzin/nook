@@ -58,8 +58,9 @@ class ReservationApprovalTest {
     @Test
     void staffRejectsAndTheSlotIsReleased() {
         Reservation r = labBooking();
-        r.reject(DESK, START.minusHours(1));
+        r.reject(DESK, START.minusHours(1), "Lab maintenance");
         assertThat(r.getStatus()).isEqualTo(ReservationStatus.REJECTED);
+        assertThat(r.getRejectionReason()).isEqualTo("Lab maintenance");
         assertThat(r.getDecidedBy()).isEqualTo("desk");
         assertThat(r.holdsRoom()).isFalse();
     }
@@ -69,7 +70,7 @@ class ReservationApprovalTest {
         Reservation r = labBooking();
         assertThatThrownBy(() -> r.approve(MERT, START.minusHours(1)))
                 .extracting("code").isEqualTo(ViolationCode.NOT_ALLOWED);
-        assertThatThrownBy(() -> r.reject(EMRE, START.minusHours(1)))
+        assertThatThrownBy(() -> r.reject(EMRE, START.minusHours(1), "Not allowed"))
                 .extracting("code").isEqualTo(ViolationCode.NOT_ALLOWED);
         assertThat(r.getStatus()).isEqualTo(ReservationStatus.PENDING_APPROVAL);
     }
@@ -87,7 +88,7 @@ class ReservationApprovalTest {
         r.approve(DESK, START.minusHours(2));
         assertThatThrownBy(() -> r.approve(DESK, START.minusHours(1)))
                 .extracting("code").isEqualTo(ViolationCode.INVALID_STATE);
-        assertThatThrownBy(() -> r.reject(DESK, START.minusHours(1)))
+        assertThatThrownBy(() -> r.reject(DESK, START.minusHours(1), "Already decided"))
                 .extracting("code").isEqualTo(ViolationCode.INVALID_STATE);
     }
 

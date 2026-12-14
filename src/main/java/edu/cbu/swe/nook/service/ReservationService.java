@@ -117,12 +117,12 @@ public class ReservationService {
         return ReservationView.of(reservation);
     }
 
-    /** CR-02: staff reject a pending computer-lab booking; the slot becomes free. */
+    /** NOOK-24: staff reject a pending computer-lab booking with a 1-200 char reason; the slot becomes free. */
     @Transactional
-    public ReservationView reject(String staffUsername, Long reservationId) {
+    public ReservationView reject(String staffUsername, Long reservationId, String reason) {
         Reservation reservation = reservation(reservationId);
-        reservation.reject(user(staffUsername), LocalDateTime.now(clock));
-        log.info("lab booking rejected id={} by={}", reservationId, staffUsername);
+        reservation.reject(user(staffUsername), LocalDateTime.now(clock), reason);
+        log.info("lab booking rejected id={} by={} reason={}", reservationId, staffUsername, reservation.getRejectionReason());
         return ReservationView.of(reservation);
     }
 

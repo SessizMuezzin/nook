@@ -38,9 +38,21 @@ class LabApprovalApiIT extends IntegrationTestBase {
     @Test
     void rejectedRequestFreesTheSlot() throws Exception {
         long id = api.bookId("emre", "LAB-1", "2026-12-16T10:00", "2026-12-16T12:00");
-        api.postJson("desk", "/api/admin/reservations/" + id + "/reject", "")
-                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("REJECTED"));
+        api.postJson("desk", "/api/admin/reservations/" + id + "/reject", "{\"reason\":\"Lab maintenance\"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("REJECTED"));
         api.book("mert", "LAB-1", "2026-12-16T10:00", "2026-12-16T12:00").andExpect(status().isCreated());
+    }
+
+    @Test
+    void rejectionReasonIsReturnedToTheStudent() throws Exception {
+        // NOOK-24 / SR-29: the stored reason is part of the API answer, so the page can show it to the student
+        long id = api.bookId("emre", "LAB-1", "2026-12-16T10:00", "2026-12-16T12:00");
+        api.postJson("desk", "/api/admin/reservations/" + id + "/reject", "{\"reason\":\"Lab reserved for an exam\"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.rejectionReason").value("Lab reserved for an exam"));
+        api.get("emre", "/api/reservations/mine")
+                .andExpect(jsonPath("$[0].rejectionReason").value("Lab reserved for an exam"));
     }
 
     @Test
@@ -73,5 +85,13 @@ class LabApprovalApiIT extends IntegrationTestBase {
         CLOCK.set(LocalDateTime.parse("2026-12-15T10:30"));
         api.book("mert", "LAB-2", "2026-12-15T11:00", "2026-12-15T12:00").andExpect(status().isCreated());
         api.book("emre", "A-1", "2026-12-15T14:00", "2026-12-15T17:00").andExpect(status().isCreated());
+    }
+    @Test
+    void rejectWithoutReasonReturns422AndKeepsPendingApproval() throws Exception {
+        long id = api.bookId("emre", "LAB-1", "2026-12-16T10:00", "2026-12-16T12:00");
+        api.postJson("desk", "/api/admin/reservations/" + id + "/reject", "{}")
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("REASON_REQUIRED"));
+        api.get("desk", "/api/admin/pending").andExpect(jsonPath("$[0].id").value(id));
     }
 }

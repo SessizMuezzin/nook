@@ -93,17 +93,19 @@ function row(r, withOwner) {
   if (r.status === 'PENDING_APPROVAL') actions = withOwner && isStaff
     ? `<button class="small" data-act="approve" data-id="${r.id}">Approve</button> <button class="small secondary" data-act="reject" data-id="${r.id}">Reject</button>`
     : `<button class="small secondary" data-act="cancel" data-id="${r.id}">Withdraw</button>`;
+  const reasonNote = r.closedReason || r.rejectionReason;
   return `<tr><td>${esc(r.roomCode)}</td><td>${r.start.substring(0, 10)} ${hhmm(r.start)}–${hhmm(r.end)}</td>` +
     (withOwner ? `<td>${esc(r.owner)}</td>` : '') + `<td>${esc(r.status.replace('_', ' ').toLowerCase())}` +
-    (r.closedReason ? ` <small>(${esc(r.closedReason)})</small>` : '') + `</td><td>${actions}</td></tr>`;
+    (reasonNote ? ` <small>(${esc(reasonNote)})</small>` : '') + `</td><td>${actions}</td></tr>`;
 }
 async function onAction(e) {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const staffAct = b.dataset.act === 'approve' || b.dataset.act === 'reject';
   const url = staffAct ? `/api/admin/reservations/${b.dataset.id}/${b.dataset.act}` : `/api/reservations/${b.dataset.id}/${b.dataset.act}`;
   const done = { cancel: 'Booking cancelled.', 'end-now': 'Booking ended; the rest of the slot is free.', approve: 'Lab booking approved.', reject: 'Lab booking rejected.' };
-  // NOOK-18: in the desk list, cancelling someone else's booking sends the reason typed above the list
-  const body = b.dataset.act === 'cancel' && b.closest('#day-list') ? { reason: $('#desk-reason').value } : undefined;
+  // NOOK-18 & NOOK-24: in the desk list, cancelling someone else's booking or rejecting a lab request sends the reason typed above the list
+  const needsDeskReason = (b.dataset.act === 'cancel' || b.dataset.act === 'reject') && b.closest('#day-list');
+  const body = needsDeskReason ? { reason: $('#desk-reason').value } : undefined;
   try { await api('POST', url, body); say(done[b.dataset.act]); }
   catch (err) { say(err.message, false); }
   refresh();

@@ -34,6 +34,7 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted) |
 | 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted) |
 | 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted) |
+| 20 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
@@ -182,4 +183,11 @@ A block that had already started was still deleted (`Status expected:<422> but w
 - **green** – commit `fb5a72d` (2026-12-13): 3 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K8/green.txt)
 - **red** – commit `6474b0e` (2026-12-13): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<204>` – [`red.txt`](../../evidence/tdd/kit-K8/red.txt)
 - **refactor** – commit `932db3b` (2026-12-13): 3 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K8/refactor.txt)
+
+### Cycle 20 – NOOK-24, SR-29 (CR-09, follow-up of kit K-7)
+
+After a reject with a reason the answer had no `rejectionReason` (`No value at JSON path "$.rejectionReason"`) – `ReservationView` did not carry the field although app.js already showed it. K-7 itself was written code-first and is not counted as a cycle; this follow-up was done by Claude.
+
+- **green** – commit `a1c7bb2` (2026-12-14): 8 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K7-reason-view/green.txt)
+- **red** – commit `61aea9d` (2026-12-14): 8 run, 1 failed – first failure: `java.lang.AssertionError: No value at JSON path "$.rejectionReason"` – [`red.txt`](../../evidence/tdd/kit-K7-reason-view/red.txt)
 

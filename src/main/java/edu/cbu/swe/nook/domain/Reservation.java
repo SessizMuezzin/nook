@@ -53,6 +53,9 @@ public class Reservation {
     @Column(name = "closed_reason")
     private String closedReason;
 
+    @Column(name = "rejection_reason", length = 200)
+    private String rejectionReason;
+
     @Column(name = "decided_by")
     private String decidedBy;
 
@@ -129,10 +132,13 @@ public class Reservation {
     }
 
     private static String requireReason(String reason) {
+        return requireReason(reason, "Give a reason (1-200 characters) when cancelling someone else's booking.");
+    }
+
+    private static String requireReason(String reason, String message) {
         String trimmed = reason == null ? "" : reason.strip();
         if (trimmed.isEmpty() || trimmed.length() > 200) {
-            throw new BookingRuleViolation(ViolationCode.REASON_REQUIRED,
-                    "Give a reason (1-200 characters) when cancelling someone else's booking.");
+            throw new BookingRuleViolation(ViolationCode.REASON_REQUIRED, message);
         }
         return trimmed;
     }
@@ -157,15 +163,19 @@ public class Reservation {
 
     /** CR-02: staff confirm a pending computer-lab booking before it starts. */
     public void approve(AppUser staff, LocalDateTime now) {
-        decide(staff, now, ReservationStatus.ACTIVE);
+        validateDecisionPreconditions(staff, now);
+        applyDecision(staff, now, ReservationStatus.ACTIVE);
     }
 
-    /** CR-02: staff refuse a pending computer-lab booking; the slot becomes free. */
-    public void reject(AppUser staff, LocalDateTime now) {
-        decide(staff, now, ReservationStatus.REJECTED);
+    /** NOOK-24: staff refusing a pending computer-lab booking must give a reason (1-200 characters). */
+    public void reject(AppUser staff, LocalDateTime now, String reason) {
+        validateDecisionPreconditions(staff, now);
+        String validatedReason = requireReason(reason, "Give a reason (1-200 characters) when rejecting a lab booking.");
+        applyDecision(staff, now, ReservationStatus.REJECTED);
+        this.rejectionReason = validatedReason;
     }
 
-    private void decide(AppUser staff, LocalDateTime now, ReservationStatus outcome) {
+    private void validateDecisionPreconditions(AppUser staff, LocalDateTime now) {
         requireStatus(ReservationStatus.PENDING_APPROVAL, "Only a booking waiting for approval can be approved or rejected.");
         if (!staff.isStaff()) {
             throw new BookingRuleViolation(ViolationCode.NOT_ALLOWED, "Only staff may approve or reject lab bookings.");
@@ -173,6 +183,9 @@ public class Reservation {
         if (now.isAfter(startTime)) {
             throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED, "The booking has already started.");
         }
+    }
+
+    private void applyDecision(AppUser staff, LocalDateTime now, ReservationStatus outcome) {
         status = outcome;
         decidedBy = staff.getUsername();
         decidedAt = now;
@@ -182,8 +195,8 @@ public class Reservation {
         return new TimeSlot(startTime, endTime);
     }
 
-    /** True while the reservation keeps its room interval from other bookings. */
     /**
+     * True while the reservation keeps its room interval from other bookings.
      * NOOK-21 / SR-22: whether the booking blocks its interval at time {@code now}. A pending lab request
      * that nobody decided before its start has lapsed (assumption A-05) and no longer holds the room.
      */
@@ -231,6 +244,10 @@ public class Reservation {
 
     public String getClosedReason() {
         return closedReason;
+    }
+
+    public String getRejectionReason() {
+        return rejectionReason;
     }
 
     public LocalDateTime getClosedAt() {

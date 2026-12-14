@@ -31,6 +31,9 @@ public class AdminController {
                                @NotBlank @Size(max = 200) String reason) {
     }
 
+    public record RejectRequest(String reason) {
+    }
+
     private final AdminService service;
     private final ReservationService reservations;
 
@@ -50,8 +53,11 @@ public class AdminController {
     }
 
     @PostMapping("/reservations/{id}/reject")
-    public ReservationView reject(@PathVariable Long id, Principal principal) {
-        return reservations.reject(principal.getName(), id);
+    public ReservationView reject(@PathVariable Long id,
+                                  @RequestBody(required = false) RejectRequest request,
+                                  Principal principal) {
+        String reason = request != null ? request.reason() : null;
+        return reservations.reject(principal.getName(), id, reason);
     }
 
     @GetMapping("/day")
