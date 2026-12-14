@@ -35,4 +35,4 @@ their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenar
 | SR-25 | `BookingPolicy.checkPendingLimit`, `ReservationRepository.countPendingOwnedFrom` | – | PendingLimitApiIT | NOOK-23 (`791cacd`→`f6728cd`→`025fa3b`), CR-05 | verified |
 | SR-27 | `AdminService.unblock` | – | BlockDeleteApiIT | NOOK-25 (6474b0e→fb5a72d), CR-07 | verified |
 | SR-28 | `AdminService.block` → `BookingPolicy.checkTiming` | – | BlockHorizonApiIT | NOOK-22 (`8741247`→`85ed0f9`→`8122d28`), CR-08 | verified |
-| SR-29 | `Reservation.reject(staff, now, reason)`, `ReservationService.reject`, `AdminController.reject`, `V5` `rejection_reason` | `ReservationRejectTest` | — |
+| SR-29 | `Reservation.reject(staff, now, reason)`, `ReservationService.reject`, `AdminController.reject`, `V5` `rejection_reason`, `app.js` | `ReservationApprovalTest` | `LabApprovalApiIT` | `NOOK-24` (`NOOK-24-reject-reason`, `7fbf855`) | verified |
