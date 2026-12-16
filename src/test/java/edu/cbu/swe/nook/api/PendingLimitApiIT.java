@@ -31,6 +31,15 @@ class PendingLimitApiIT extends IntegrationTestBase {
                 .andExpect(jsonPath("$.code").value("TOO_MANY_PENDING"));
     }
 
+    // Review of PR #27: the lower side of the limit, stated on its own instead of only through bookId above
+    @Test
+    void aSecondPendingRequestIsStillAllowed() throws Exception {
+        api.bookId("emre", "LAB-1", "2026-12-16T10:00", "2026-12-16T11:00");
+        api.book("emre", "LAB-2", "2026-12-16T12:00", "2026-12-16T13:00")
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.status").value("PENDING_APPROVAL"));
+    }
+
     @Test
     void aRejectedRequestNoLongerCounts() throws Exception {
         long first = api.bookId("emre", "LAB-1", "2026-12-16T10:00", "2026-12-16T11:00");
