@@ -89,8 +89,13 @@ public class BookingPolicy {
      *
      * @param pendingRequests the owner's pending requests that still hold a room (lapsed ones do not count, SR-22)
      */
+    /** NOOK-23 / SR-25: only a student's computer-lab request waits for approval, so only it is limited. */
+    public boolean pendingLimitApplies(AppUser owner, Room room) {
+        return room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff();
+    }
+
     public void checkPendingLimit(AppUser owner, Room room, long pendingRequests) {
-        if (room.getType() == RoomType.COMPUTER_LAB && !owner.isStaff() && pendingRequests >= MAX_PENDING_LAB_REQUESTS) {
+        if (pendingLimitApplies(owner, room) && pendingRequests >= MAX_PENDING_LAB_REQUESTS) {
             throw new BookingRuleViolation(ViolationCode.TOO_MANY_PENDING,
                     "You already have " + MAX_PENDING_LAB_REQUESTS + " lab requests waiting for approval.");
         }
