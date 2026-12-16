@@ -81,7 +81,10 @@ public class ReservationService {
         policy.checkNoOwnOverlap(owner,
                 reservations.findOwnedOverlapping(owner.getId(), start, end, HOLDING_STATUSES).stream()
                         .anyMatch(r -> r.holdsRoomAt(now)));
-        policy.checkPendingLimit(owner, room, reservations.countPendingOwnedFrom(owner.getId(), now));
+        // Review of PR #27: count pending requests only when the limit applies, not for study rooms or staff
+        if (policy.pendingLimitApplies(owner, room)) {
+            policy.checkPendingLimit(owner, room, reservations.countPendingOwnedFrom(owner.getId(), now));
+        }
         Reservation saved = reservations.save(Reservation.book(room, owner, slot, now));
         log.info("booking created id={} room={} owner={} slot={}..{}", saved.getId(), roomCode, username, start, end);
         return ReservationView.of(saved);
