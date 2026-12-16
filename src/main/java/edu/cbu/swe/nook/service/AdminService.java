@@ -68,12 +68,18 @@ public class AdminService {
         return new DayOverview(date, all, dayBlocks);
     }
 
+    /** The block that the Location header of POST /api/admin/blocks points to (review of PR #8). */
+    @Transactional(readOnly = true)
+    public BlockView block(Long blockId) {
+        return BlockView.of(blocks.findById(blockId).orElseThrow(() -> new NotFoundException("Unknown block " + blockId)));
+    }
+
     @Transactional
     public void unblock(String staffUsername, Long blockId) {
         RoomBlock block = blocks.findById(blockId).orElseThrow(() -> new NotFoundException("Unknown block " + blockId));
         LocalDateTime now = LocalDateTime.now(clock);
         if (now.isAfter(block.slot().start())) {
-                throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED, "Cannot delete a block that has already started.");
+            throw new BookingRuleViolation(ViolationCode.ALREADY_STARTED, "Cannot delete a block that has already started.");
         }
         blocks.delete(block);
         log.info("room block removed id={} by={}", blockId, staffUsername);
@@ -85,7 +91,7 @@ public class AdminService {
         TimeSlot slot = new TimeSlot(start, end);
         policy.checkBlockRules(slot);
         LocalDateTime now = LocalDateTime.now(clock);
-        policy.checkTiming(slot, now);   // not in the past; NOOK-22 / SR-28: at most 14 days ahead, like a booking
+        policy.checkTiming(slot, now, "block");   // not in the past; NOOK-22 / SR-28: at most 14 days ahead, like a booking
         List<Reservation> clashing = reservations.findOverlapping(room.getId(), start, end, ReservationService.HOLDING_STATUSES)
                 .stream().filter(r -> r.holdsRoomAt(now)).toList();
         if (!clashing.isEmpty() || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {

@@ -30,6 +30,16 @@ class CapacityApiIT extends IntegrationTestBase {
     }
 
     @Test
+    void groupOfZeroOrNegativeIsRefusedWith422() throws Exception {
+        // review of PR #16: the lower boundary through the API
+        for (int size : new int[] {0, -1}) {
+            api.postJson("ayse", "/api/reservations", body(size))
+                    .andExpect(status().isUnprocessableContent())
+                    .andExpect(jsonPath("$.code").value("INVALID_GROUP_SIZE"));
+        }
+    }
+
+    @Test
     void groupThatFitsIsBooked() throws Exception {
         api.postJson("ayse", "/api/reservations", body(4)).andExpect(status().isCreated());
     }

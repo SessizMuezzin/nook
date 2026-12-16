@@ -19,16 +19,19 @@ class InactiveRoomApiIT extends IntegrationTestBase {
     RoomRepository rooms;
 
     ApiClient api;
+    boolean wasActive;
 
+    // review of PR #18: put B-3 back into the state it had before the test, not always "active"
     @BeforeEach
     void closeB3() {
         api = new ApiClient(mvc);
+        wasActive = rooms.findByCode("B-3").orElseThrow().isActive();
         setActive(false);
     }
 
     @AfterEach
-    void reopenB3() {
-        setActive(true);
+    void restoreB3() {
+        setActive(wasActive);
     }
 
     private void setActive(boolean active) {

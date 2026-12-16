@@ -65,6 +65,11 @@ public class AdminController {
         return service.day(date);
     }
 
+    @GetMapping("/blocks/{id}")
+    public AdminService.BlockView getBlock(@PathVariable Long id) {
+        return service.block(id);
+    }
+
     @DeleteMapping("/blocks/{id}")
     public ResponseEntity<Void> unblock(@PathVariable Long id, Principal principal) {
         service.unblock(principal.getName(), id);

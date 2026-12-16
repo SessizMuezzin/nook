@@ -102,12 +102,20 @@ public class BookingPolicy {
      * {@code now} comes from an injected clock so the rule can be tested at exact boundaries.
      */
     public void checkTiming(TimeSlot requested, LocalDateTime now) {
+        checkTiming(requested, now, "booking");
+    }
+
+    /**
+     * Same rule for bookings and blocks (SR-07, SR-08, SR-28); {@code what} names the thing in the message,
+     * so a student reads about a booking and staff about a block (review of PR #26).
+     */
+    public void checkTiming(TimeSlot requested, LocalDateTime now, String what) {
         if (requested.start().isBefore(now)) {
-            throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A booking or block cannot start in the past.");
+            throw new BookingRuleViolation(ViolationCode.IN_THE_PAST, "A " + what + " cannot start in the past.");
         }
         if (requested.start().toLocalDate().isAfter(now.toLocalDate().plusDays(rules.horizonDays()))) {
             throw new BookingRuleViolation(ViolationCode.BEYOND_BOOKING_HORIZON,
-                    "Bookings and blocks can start at most " + rules.horizonDays() + " days ahead.");
+                    "A " + what + " can start at most " + rules.horizonDays() + " days ahead.");
         }
     }
 

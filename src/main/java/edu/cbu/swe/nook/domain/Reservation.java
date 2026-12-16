@@ -88,7 +88,8 @@ public class Reservation {
     }
 
     /**
-     * Cancels the booking. Allowed for the owner or staff, up to and including the start minute.
+     * Cancels the booking. Allowed for the owner or staff up to and including the start <em>instant</em>: for a 14:00 start,
+     * 14:00:00 is still allowed and 14:00:30 is already too late (review of PR #6, test in ReservationCancelTest).
      */
     public void cancel(AppUser actor, LocalDateTime now) {
         cancel(actor, now, null);

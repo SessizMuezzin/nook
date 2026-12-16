@@ -72,6 +72,22 @@ class ReservationLifecycleApiIT extends IntegrationTestBase {
     }
 
     @Test
+    void anotherStudentMayNotEndSomeonesBookingEither() throws Exception {
+        // review of PR #7: end-now had no 403 test, only cancel had
+        long id = api.bookId("zeynep", "A-1", "2026-12-15T14:00", "2026-12-15T16:00");
+        CLOCK.set(LocalDateTime.parse("2026-12-15T15:10"));
+        api.endNow("mert", id).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("NOT_ALLOWED"));
+        api.get("zeynep", "/api/reservations/mine").andExpect(jsonPath("$[0].status").value("ACTIVE"));
+    }
+
+    @Test
+    void zeroLengthIntervalIsRefused() throws Exception {
+        // review of PR #1: 10:00-10:00 must not be accepted (TimeSlot itself allows it; the policy refuses it)
+        api.book("ayse", "B-2", "2026-12-15T10:00", "2026-12-15T10:00").andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("INVALID_INTERVAL"));
+    }
+
+    @Test
     void unknownReservationReturns404() throws Exception {
         api.cancel("ayse", 999_999).andExpect(status().isNotFound());
     }

@@ -9,7 +9,7 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | | Meetings / client sessions every two weeks (screenshots) | `process/meetings.md`, Word reports |
 | | Risk register, defect log, process improvements | `process/risk-register.md`, `process/defect-log.md`, `process/improvements.md` |
 | | AI-usage statement | `process/ai-usage.md` |
-| **TDD & test quality (25 %)** | 16 RED→GREEN(→REFACTOR) cycles with raw output and commit hashes | `testing/tdd-cycles.md`, `../evidence/tdd/` |
+| **TDD & test quality (25 %)** | 20 RED→GREEN(→REFACTOR) cycles with raw output and commit hashes. The raw outputs are kept unchanged, so some contain the local path of the computer that ran them (e.g. `C:\\Users\\…`); they were not edited afterwards (review of PR #19) | `testing/tdd-cycles.md`, `../evidence/tdd/` |
 | | One cycle per member | `testing/member-tdd-kits.md` (K-5…K-8, to be done by the members; M-1…M-4 were done by the AI) |
 | | Test strategy, coverage scope, NFR results | `testing/test-strategy.md` |
 | | Fault injection (test sensitivity) | `../evidence/fault-injection/FI-01…`, `FI-02…` |
@@ -21,7 +21,7 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | | UML (use case, class, 2 sequence, state), architecture, ADRs | `design/uml.md`, `design/architecture.md`, `design/adr/` |
 | **CI/CD (15 %)** | Pipeline definition | `../.github/workflows/ci.yml`, `rollback-drill.yml` |
 | | Pipeline runs: tests, coverage, image, deploy, smoke, acceptance on deployed system | GitHub → Actions (CI) |
-| | Rollback drill | GitHub → Actions → Rollback drill (CI); `operations/runbook.md` |
+| | Rollback drill | [run 49411962294](https://github.com/SessizMuezzin/nook/actions/runs/49411962294) passed (15 Dec 2026), log `../evidence/operations/rollback-drill-2026-12-15.log`; `operations/runbook.md` |
 | **Git & reviews (10 %)** | Branch per item, RED/GREEN commits, PRs with reviews | GitHub history; `process/git-workflow.md`, `process/review-guide.md` |
 | | Code review of NOOK-2…15 (AI agent) and resulting fixes | `process/reviews/ai-review-NOOK-2-to-15.md`, NOOK-21 |
 | **Delivery (5 %)** | Setup guide + independent attempts (1: AI agent, 203 s, guide fixed; 2: human, to do), runbook, releases v0.1.0 / v0.2.0 / v0.3.0 | `operations/setup-guide.md`, `operations/runbook.md`, git tags |

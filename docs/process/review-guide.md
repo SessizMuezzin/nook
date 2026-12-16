@@ -50,5 +50,18 @@ own PR, so the other three members review them:
 | NOOK-11 – NOOK-16 (web page, Docker/CI, NFR, CR-01, CR-02, documents) | Sinem Işık |
 | NOOK-17 – NOOK-21 (capacity, cancel reason, closed room, own overlap, review fixes) | Umut Türk + Sema Çakıcı |
 
+**What actually happened** (from the GitHub reviews; the plan above was changed during the work – review of PR #15):
+
+| PRs | Items | Reviewed by |
+|---|---|---|
+| #1 – #8 | NOOK-2 … NOOK-9 | Sinem Işık |
+| #9 – #15 | NOOK-10 … NOOK-16 | Umut Türk (review comments, AI-assisted – `ai-usage.md`) |
+| #16 – #20 | NOOK-17 … NOOK-21 | Sema Çakıcı |
+| #21, #22, #24, #25 | NOOK-26, NOOK-27, transfer PRs | Sinem Işık |
+| #23 | transfer of NOOK-16 into `main` (stacked-PR fix) | merged without a separate review |
+| #26 | NOOK-22 (kit K-5, Muhammet) | Sinem Işık |
+| #27, #28, #29 | NOOK-23, NOOK-25, NOOK-24 (kits K-6, K-8, K-7) | Muhammet Gülden (drafts by Claude – `ai-usage.md`) |
+| #30 | NOOK-29 (review findings, written by Claude) | Umut Türk |
+
 A review must be a real reading of the change. If you find a problem, request changes – that is
 useful evidence (defect log, process improvement).

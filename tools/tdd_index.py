@@ -51,7 +51,9 @@ CYCLES = {
         "`checkRoomOpen` was empty: the closed-room case failed, the open-room case passed."),
     "cycle-13-M4-own-overlap": ("NOOK-20", "SR-24 / BR-14 (kit M-4)", "OwnOverlapApiIT (integration)",
         "No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other "
-        "student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order)."),
+        "student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order). Note: the commit labelled REFACTOR "
+        "(`05e7f19`) is therefore **not a pure refactoring** – it also fixes DEF-05 and changes behaviour (the own-overlap "
+        "check moved after the room check); the label is kept because commits are not rewritten."),
     "cycle-14-pending-lapses": ("NOOK-21", "SR-22 (CR-04, review)", "ReservationApprovalTest + LabApprovalApiIT",
         "`holdsRoomAt` still returned `holdsRoom()`: a request 1 minute after its start was still holding "
         "(`Expecting value to be false but was true`); through the API Mert got 409 for a lab nobody had approved."),
@@ -72,6 +74,11 @@ CYCLES = {
         "A block that had already started was still deleted (`Status expected:<422> but was:<204>`) – "
         "`AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary "
         "(10:00:00) cases passed already, as expected for cases that must stay allowed."),
+    "nook29-timing-message": ("NOOK-29", "SR-08, SR-28 (review of PR #26)", "BlockHorizonApiIT",
+        "The horizon message said \"Bookings and blocks can start at most 14 days ahead.\" to students as well "
+        "(`expected:<A booking can start at most 14 days ahead.>`). The two late-hour boundary tests of the same "
+        "review (29 Dec 20:00-22:00 in, 30 Dec 08:00 out) passed at once, as expected for a calendar-day rule. "
+        "Planned as Muhammet's own task; done by Claude at the team's request."),
     "kit-K7-reason-view": ("NOOK-24", "SR-29 (CR-09, follow-up of kit K-7)", "LabApprovalApiIT",
         "After a reject with a reason the answer had no `rejectionReason` (`No value at JSON path \"$.rejectionReason\"`) – "
         "`ReservationView` did not carry the field although app.js already showed it. K-7 itself was written code-first "
@@ -102,6 +109,11 @@ def summary(path):
     t = totals[-1] if totals else ("?", "?", "?", "?")
     return f"{t[0]} run, {t[1]} failed", first_failure.group(1)[:90] if first_failure else ""
 
+# Which AI assistant helped with a cycle (ai-usage.md). Every cycle so far was AI-assisted;
+# the label is per cycle so a cycle done without AI, or with another assistant, is shown correctly.
+ASSIST = {"kit-K8": "AI-assisted: Gemini"}
+DEFAULT_ASSIST = "AI-assisted: Claude"
+
 def main():
     rows = []
     details = []
@@ -117,7 +129,7 @@ def main():
         green = phases.get("green") or ("?", "? run, ? failed", "", "green.txt", "?", "?")
         refactor = phases.get("refactor")
         ref_text = f"`{refactor[0]}` ({refactor[1]})" if refactor else ("no refactor – see refactor.md" if refactor_note.exists() else "–")
-        rows.append(f"| {n} | {item} | {req} | {tests} | `{red[0]}` ({red[1]}) | `{green[0]}` ({green[1]}) | {ref_text} | {red[4]} (AI-assisted) |")
+        rows.append(f"| {n} | {item} | {req} | {tests} | `{red[0]}` ({red[1]}) | `{green[0]}` ({green[1]}) | {ref_text} | {red[4]} ({ASSIST.get(cycle, DEFAULT_ASSIST)}) |")
         details.append(f"### Cycle {n} – {item}, {req}\n\n{why}\n")
         for stem, (sha, result, failure, name, author, date) in phases.items():
             details.append(f"- **{stem}** – commit `{sha}` ({date}): {result}"

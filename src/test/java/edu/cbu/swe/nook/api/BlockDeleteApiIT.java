@@ -24,7 +24,7 @@ class BlockDeleteApiIT extends IntegrationTestBase {
     @Test
     void baslamamisBlokSilinir() throws Exception {
         String created = api.postJson("desk", "/api/admin/blocks",
-                        "{\"roomCode\":\"A-1\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T12:00\",\"reason\":\"BakÄ±m\"}")
+                        "{\"roomCode\":\"A-1\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T12:00\",\"reason\":\"Bakım\"}")
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         int id = JsonPath.read(created, "$.id");
@@ -40,7 +40,7 @@ class BlockDeleteApiIT extends IntegrationTestBase {
     @Test
     void baslamisBlokSilinemezVeYerindeKalir() throws Exception {
         String created = api.postJson("desk", "/api/admin/blocks",
-                        "{\"roomCode\":\"A-1\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T12:00\",\"reason\":\"BakÄ±m\"}")
+                        "{\"roomCode\":\"A-1\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T12:00\",\"reason\":\"Bakım\"}")
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         int id = JsonPath.read(created, "$.id");
