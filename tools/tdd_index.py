@@ -74,6 +74,11 @@ CYCLES = {
         "A block that had already started was still deleted (`Status expected:<422> but was:<204>`) – "
         "`AdminService.unblock` had no start-time check. The future-block and exact-start-time boundary "
         "(10:00:00) cases passed already, as expected for cases that must stay allowed."),
+    "nook29-timing-message": ("NOOK-29", "SR-08, SR-28 (review of PR #26)", "BlockHorizonApiIT",
+        "The horizon message said \"Bookings and blocks can start at most 14 days ahead.\" to students as well "
+        "(`expected:<A booking can start at most 14 days ahead.>`). The two late-hour boundary tests of the same "
+        "review (29 Dec 20:00-22:00 in, 30 Dec 08:00 out) passed at once, as expected for a calendar-day rule. "
+        "Planned as Muhammet's own task; done by Claude at the team's request."),
     "kit-K7-reason-view": ("NOOK-24", "SR-29 (CR-09, follow-up of kit K-7)", "LabApprovalApiIT",
         "After a reject with a reason the answer had no `rejectionReason` (`No value at JSON path \"$.rejectionReason\"`) – "
         "`ReservationView` did not carry the field although app.js already showed it. K-7 itself was written code-first "

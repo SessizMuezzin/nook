@@ -34,7 +34,8 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 17 | NOOK-22 | SR-28 (CR-08, kit K-5) | BlockHorizonApiIT | `8741247` (3 run, 1 failed) | `85ed0f9` (3 run, 0 failed) | `8122d28` (3 run, 0 failed) | SessizMuezzin (AI-assisted: Claude) |
 | 18 | NOOK-23 | SR-25 (CR-05, kit K-6) | PendingLimitApiIT | `791cacd` (4 run, 1 failed) | `f6728cd` (4 run, 0 failed) | `025fa3b` (4 run, 0 failed) | Sinem Işık (AI-assisted: Claude) |
 | 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted: Gemini) |
-| 20 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 20 | NOOK-29 | SR-08, SR-28 (review of PR #26) | BlockHorizonApiIT | `60f27b0` (6 run, 1 failed) | `695c65e` (6 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 21 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
@@ -184,7 +185,14 @@ A block that had already started was still deleted (`Status expected:<422> but w
 - **red** – commit `6474b0e` (2026-12-13): 3 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<204>` – [`red.txt`](../../evidence/tdd/kit-K8/red.txt)
 - **refactor** – commit `932db3b` (2026-12-13): 3 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K8/refactor.txt)
 
-### Cycle 20 – NOOK-24, SR-29 (CR-09, follow-up of kit K-7)
+### Cycle 20 – NOOK-29, SR-08, SR-28 (review of PR #26)
+
+The horizon message said "Bookings and blocks can start at most 14 days ahead." to students as well (`expected:<A booking can start at most 14 days ahead.>`). The two late-hour boundary tests of the same review (29 Dec 20:00-22:00 in, 30 Dec 08:00 out) passed at once, as expected for a calendar-day rule. Planned as Muhammet's own task; done by Claude at the team's request.
+
+- **green** – commit `695c65e` (2026-12-16): 6 run, 0 failed – [`green.txt`](../../evidence/tdd/nook29-timing-message/green.txt)
+- **red** – commit `60f27b0` (2026-12-16): 6 run, 1 failed – first failure: `java.lang.AssertionError: JSON path "$.detail" expected:<A booking can start at most 14 da` – [`red.txt`](../../evidence/tdd/nook29-timing-message/red.txt)
+
+### Cycle 21 – NOOK-24, SR-29 (CR-09, follow-up of kit K-7)
 
 After a reject with a reason the answer had no `rejectionReason` (`No value at JSON path "$.rejectionReason"`) – `ReservationView` did not carry the field although app.js already showed it. K-7 itself was written code-first and is not counted as a cycle; this follow-up was done by Claude.
 
