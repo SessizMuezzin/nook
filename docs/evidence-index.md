@@ -9,7 +9,7 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | | Meetings / client sessions every two weeks (screenshots) | `process/meetings.md`, Word reports |
 | | Risk register, defect log, process improvements | `process/risk-register.md`, `process/defect-log.md`, `process/improvements.md` |
 | | AI-usage statement | `process/ai-usage.md` |
-| **TDD & test quality (25 %)** | 16 RED→GREEN(→REFACTOR) cycles with raw output and commit hashes | `testing/tdd-cycles.md`, `../evidence/tdd/` |
+| **TDD & test quality (25 %)** | 20 RED→GREEN(→REFACTOR) cycles with raw output and commit hashes. The raw outputs are kept unchanged, so some contain the local path of the computer that ran them (e.g. `C:\\Users\\…`); they were not edited afterwards (review of PR #19) | `testing/tdd-cycles.md`, `../evidence/tdd/` |
 | | One cycle per member | `testing/member-tdd-kits.md` (K-5…K-8, to be done by the members; M-1…M-4 were done by the AI) |
 | | Test strategy, coverage scope, NFR results | `testing/test-strategy.md` |
 | | Fault injection (test sensitivity) | `../evidence/fault-injection/FI-01…`, `FI-02…` |

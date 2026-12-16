@@ -51,7 +51,9 @@ CYCLES = {
         "`checkRoomOpen` was empty: the closed-room case failed, the open-room case passed."),
     "cycle-13-M4-own-overlap": ("NOOK-20", "SR-24 / BR-14 (kit M-4)", "OwnOverlapApiIT (integration)",
         "No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other "
-        "student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order)."),
+        "student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order). Note: the commit labelled REFACTOR "
+        "(`05e7f19`) is therefore **not a pure refactoring** – it also fixes DEF-05 and changes behaviour (the own-overlap "
+        "check moved after the room check); the label is kept because commits are not rewritten."),
     "cycle-14-pending-lapses": ("NOOK-21", "SR-22 (CR-04, review)", "ReservationApprovalTest + LabApprovalApiIT",
         "`holdsRoomAt` still returned `holdsRoom()`: a request 1 minute after its start was still holding "
         "(`Expecting value to be false but was true`); through the API Mert got 409 for a lab nobody had approved."),

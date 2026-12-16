@@ -68,6 +68,12 @@ public class AdminService {
         return new DayOverview(date, all, dayBlocks);
     }
 
+    /** The block that the Location header of POST /api/admin/blocks points to (review of PR #8). */
+    @Transactional(readOnly = true)
+    public BlockView block(Long blockId) {
+        return BlockView.of(blocks.findById(blockId).orElseThrow(() -> new NotFoundException("Unknown block " + blockId)));
+    }
+
     @Transactional
     public void unblock(String staffUsername, Long blockId) {
         RoomBlock block = blocks.findById(blockId).orElseThrow(() -> new NotFoundException("Unknown block " + blockId));

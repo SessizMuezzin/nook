@@ -58,6 +58,15 @@ class ReservationCancelTest {
     }
 
     @Test
+    void thirtySecondsAfterTheStartIsAlreadyTooLate() {
+        // review of PR #6/#7: the rule compares instants, not minutes
+        Reservation r = booking();
+        assertThatThrownBy(() -> r.cancel(AYSE, START.plusSeconds(30)))
+                .isInstanceOf(BookingRuleViolation.class)
+                .extracting("code").isEqualTo(ViolationCode.ALREADY_STARTED);
+    }
+
+    @Test
     void cancellingAfterTheStartIsRefused() {
         Reservation r = booking();
         assertThatThrownBy(() -> r.cancel(AYSE, START.plusMinutes(1)))

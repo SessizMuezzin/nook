@@ -131,7 +131,7 @@ The new `cancel(actor, now, reason)` ignored the reason: 3 of 4 failed (blank re
 
 ### Cycle 13 – NOOK-20, SR-24 / BR-14 (kit M-4)
 
-No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order).
+No own-overlap check: `Status expected:<422> but was:<201>` for Ayşe's second room; touching, other student and staff cases passed. The refactor run of the full suite exposed DEF-05 (check order). Note: the commit labelled REFACTOR (`05e7f19`) is therefore **not a pure refactoring** – it also fixes DEF-05 and changes behaviour (the own-overlap check moved after the room check); the label is kept because commits are not rewritten.
 
 - **green** – commit `a7940f9` (2026-12-10): 4 run, 0 failed – [`green.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/green.txt)
 - **red** – commit `b2d3271` (2026-12-10): 4 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<201>` – [`red.txt`](../../evidence/tdd/cycle-13-M4-own-overlap/red.txt)

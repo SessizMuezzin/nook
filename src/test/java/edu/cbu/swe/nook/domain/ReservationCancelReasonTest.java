@@ -45,6 +45,22 @@ class ReservationCancelReasonTest {
     }
 
     @Test
+    void reasonOfExactly200CharactersIsAccepted() {
+        // review of PR #17: the upper boundary itself
+        Reservation r = aysesBooking();
+        r.cancel(DESK, NOW, "x".repeat(200));
+        assertThat(r.getClosedReason()).hasSize(200);
+    }
+
+    @Test
+    void reasonIsTrimmedBeforeItsLengthIsChecked() {
+        // review of PR #17: 200 characters plus surrounding spaces is still 200 characters
+        Reservation r = aysesBooking();
+        r.cancel(DESK, NOW, "  " + "x".repeat(200) + "  ");
+        assertThat(r.getClosedReason()).hasSize(200);
+    }
+
+    @Test
     void ownerNeedsNoReason() {
         Reservation r = aysesBooking();
         r.cancel(AYSE, NOW, null);

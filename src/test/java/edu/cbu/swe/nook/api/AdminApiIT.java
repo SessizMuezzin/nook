@@ -89,6 +89,18 @@ class AdminApiIT extends IntegrationTestBase {
     }
 
     @Test
+    void theLocationOfACreatedBlockCanBeRead() throws Exception {
+        // review of PR #8: POST answered with a Location that had no GET behind it
+        String location = api.postJson("desk", "/api/admin/blocks", BLOCK_A1_MORNING)
+                .andExpect(status().isCreated()).andReturn().getResponse().getHeader("Location");
+        api.get("desk", location).andExpect(status().isOk())
+                .andExpect(jsonPath("$.roomCode").value("A-1"))
+                .andExpect(jsonPath("$.createdBy").value("desk"));
+        api.get("ayse", location).andExpect(status().isForbidden());
+        api.get("desk", "/api/admin/blocks/999999").andExpect(status().isNotFound());
+    }
+
+    @Test
     void blockInThePastIsRefused() throws Exception {
         api.postJson("desk", "/api/admin/blocks", """
                 {"roomCode":"B-1","start":"2026-12-15T08:00","end":"2026-12-15T09:00","reason":"Too late"}""")
