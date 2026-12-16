@@ -91,7 +91,7 @@ public class AdminService {
         TimeSlot slot = new TimeSlot(start, end);
         policy.checkBlockRules(slot);
         LocalDateTime now = LocalDateTime.now(clock);
-        policy.checkTiming(slot, now);   // not in the past; NOOK-22 / SR-28: at most 14 days ahead, like a booking
+        policy.checkTiming(slot, now, "block");   // not in the past; NOOK-22 / SR-28: at most 14 days ahead, like a booking
         List<Reservation> clashing = reservations.findOverlapping(room.getId(), start, end, ReservationService.HOLDING_STATUSES)
                 .stream().filter(r -> r.holdsRoomAt(now)).toList();
         if (!clashing.isEmpty() || !blocks.findOverlapping(room.getId(), start, end).isEmpty()) {
