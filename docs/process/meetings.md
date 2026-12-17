@@ -18,7 +18,7 @@
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting |
 | What we looked at | |
-| Decisions | |
+| Decisions | no written notes were kept |
 | Flow review: WIP, oldest item, bottleneck | |
 | Action items (owner, due) | |
 
@@ -34,7 +34,7 @@
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting |
 | What we looked at | CR-01 / CR-02 with the client, prototype walk-through (interview 2) |
-| Decisions | |
+| Decisions | no written notes were kept |
 | Flow review: WIP, oldest item, bottleneck | |
 | Action items (owner, due) | |
 
@@ -54,6 +54,6 @@
 | Participants | Muhammet Gülden (shown as "Sessiz Müezzin"), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 (Meet counts 6 because it adds the two shared screens) |
 | Type | team meeting with demo |
 | What we looked at | Demo by Umut on his own computer (`mvnw spring-boot:run`): booking and cancelling a room, blocking a room, the `REASON_REQUIRED` rule when the desk cancels someone else's booking. His copy was on the branch `NOOK-25-started-block`, not on the newest `main`. Muhammet shared the task plan for the remaining work |
-| Decisions | *to be added by the team* – the client's answers were not recorded here; Sinem gave them in writing on 17 Dec 2026 (GitHub issue #32) |
+| Decisions | The team talked about the presentation and the remaining tasks (see action items). The client's answers followed in writing on 17 Dec 2026 (GitHub issue #32) |
 | Flow review: WIP, oldest item, bottleneck | Board at 21:58: Backlog 6, Ready 0, In Progress 2 (limit 3), Review 1 (limit 2), Done 27 – within the WIP limits. Waiting times and the review bottleneck are in `flow-metrics.md` |
 | Action items (owner, due) | From the shared task plan: usability test NOOK-30 (Sinem, 19 Dec) · client answers into the documents NOOK-28 (Sema, 18 Dec) · independent requirements review NOOK-36 (Sema, 19 Dec) · independent setup NOOK-31 (Umut, 19 Dec) · merges and final package (Muhammet, 21–23 Dec) |
