@@ -25,7 +25,7 @@ their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenar
 | NFR-01 | – | – | PerformanceNfrAcceptanceIT | NOOK-13 | verified (build); CI pending |
 | NFR-04 | `tools/deploy.sh`, `rollback_drill.sh`, ADR-005 | – | smoke + acceptance in `deploy-test` job | NOOK-12 (`c5078a5`) | implemented; CI pending |
 | NFR-05 | JaCoCo gate in `pom.xml` | all | all | NOOK-1 | verified |
-| NFR-06 | web page | – | usability test (`../testing/usability-test.md`) | – | **not measured** |
+| NFR-06 | web page | – | usability test (`../testing/usability-test.md`) | – | **not met** (1 of 3 within target, 17 Dec 2026) |
 | UR-04 | `ReservationService.mine` | – | ReservationApiIT | NOOK-5 | verified |
 | UR-09 / SR-20 | `BookingPolicy.checkCapacity`, `BookingRequest.groupSize` | BookingPolicyCapacityTest | CapacityApiIT | NOOK-17 (`99d4493`→`07eb65d`), CR-03 | verified |
 | UR-10 / SR-21 | `Reservation.cancel(actor, now, reason)`, V4 `closed_reason`, desk reason field | ReservationCancelReasonTest | ReservationLifecycleApiIT, `ui_walkthrough_desk.py` | NOOK-18 (`9623c8c`→`caa36f9`), NOOK-21 UI | verified |
