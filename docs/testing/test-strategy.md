@@ -49,4 +49,4 @@ DEF-09) and `PostgresPersistenceIT` (8 requests on PostgreSQL 17; made truly con
 | NFR-03 security | `SecurityNfrIT`, `tools/ui_walkthrough_desk.py` | 12/12 endpoints 401 anonymous, 6/6 staff endpoints 403 for students, all passwords bcrypt; HTML in a block reason shown as text, script not run |
 | NFR-04 deploy/recovery | `deploy-test` job, `rollback-drill` workflow | to be read from the first CI runs |
 | NFR-05 coverage | JaCoCo gate | met |
-| NFR-06 usability | `usability-test.md` | **not measured yet** (needs participants) |
+| NFR-06 usability | `usability-test.md` | **not met** – 1 of 3 within target (17 Dec 2026) |

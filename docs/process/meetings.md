@@ -40,14 +40,20 @@
 
 ## Weeks 5–6
 
-**Meeting screenshot:** `[ PASTE SCREENSHOT – weeks 5–6 ]` → file: `docs/meetings/weeks-5-6.png`
+**Meeting screenshots:**
+
+![Meeting 16 Dec 2026, 21:31 – demo, desk view with a blocked room](../meetings/weeks-5-6-meeting-2026-12-16-a.jpg)
+
+![Meeting 16 Dec 2026, 21:32 – demo, booking as a student](../meetings/weeks-5-6-meeting-2026-12-16-b.jpg)
+
+![Jira board, 16 Dec 2026, 21:58](../meetings/weeks-5-6-board-2026-12-16.png)
 
 | Field | Fill in |
 |---|---|
-| Date(s) | |
-| Participants | |
-| Type | |
-| What we looked at | release v0.2.0, rollback drill, usability test, final demo rehearsal |
-| Decisions | |
-| Flow review: WIP, oldest item, bottleneck | |
-| Action items (owner, due) | |
+| Date(s) | 16 Dec 2026; screenshots at 21:31 and 21:32 (online, Google Meet) |
+| Participants | Muhammet Gülden (shown as "Sessiz Müezzin"), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 (Meet counts 6 because it adds the two shared screens) |
+| Type | team meeting with demo |
+| What we looked at | Demo by Umut on his own computer (`mvnw spring-boot:run`): booking and cancelling a room, blocking a room, the `REASON_REQUIRED` rule when the desk cancels someone else's booking. His copy was on the branch `NOOK-25-started-block`, not on the newest `main`. Muhammet shared the task plan for the remaining work |
+| Decisions | *to be added by the team* – the client's answers were not recorded here; Sinem gave them in writing on 17 Dec 2026 (GitHub issue #32) |
+| Flow review: WIP, oldest item, bottleneck | Board at 21:58: Backlog 6, Ready 0, In Progress 2 (limit 3), Review 1 (limit 2), Done 27 – within the WIP limits. Waiting times and the review bottleneck are in `flow-metrics.md` |
+| Action items (owner, due) | From the shared task plan: usability test NOOK-30 (Sinem, 19 Dec) · client answers into the documents NOOK-28 (Sema, 18 Dec) · independent requirements review NOOK-36 (Sema, 19 Dec) · independent setup NOOK-31 (Umut, 19 Dec) · merges and final package (Muhammet, 21–23 Dec) |

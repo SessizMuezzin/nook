@@ -1,7 +1,7 @@
 # Usability test (NFR-06)
 
-> **To be done by the team with real participants.** Nobody from the team, 3 students who have not seen
-> Nook. Record the real times; if the target is missed, that is a finding, not a failure of the report.
+> **Done on 17 Dec 2026 with real participants:** nobody from the team, 3 students who had not seen
+> Nook. Rule for this test: record the real times; if the target is missed, that is a finding, not a failure of the report.
 
 **Target (NFR-06):** each participant completes the task in **≤ 2 minutes** with **≤ 1 error**.
 
@@ -25,6 +25,7 @@ seen Nook before.
 **Result:** 1 of 3 within target → **NFR-06 not met.** P2 finished without hesitation but over 2 minutes;
 P3 needed twice the target and hesitated at the cancel step. The observers recorded no errors for P1 and P2;
 P3's errors were not counted, so only P3's time is used for the result. **Change made because of the test:**
-none yet. Finding: cancelling a booking is the slow step; it is a candidate improvement for after the MVP.
+none yet. Finding: one of three participants hesitated at the cancel step, so it is a candidate improvement
+for after the MVP; why P2 was over the target was not recorded.
 
 **Screenshot of the session (optional):** none taken.
