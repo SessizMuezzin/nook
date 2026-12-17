@@ -15,10 +15,16 @@ details on a card: user `mert`, password `nook-demo`. One observer with a stopwa
 
 | Participant (initials only) | Date | Time (mm:ss) | Errors | Done? | Comment / where they hesitated |
 |---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
+| P1 – A.N.G. | 17 Dec 2026 | 01:30 | 0 | yes | No hesitation |
+| P2 – E.I. | 17 Dec 2026 | 02:30 | 0 | yes | No hesitation; over the time target |
+| P3 – B.U. | 17 Dec 2026 | 04:00 | not counted | yes | Hesitated when cancelling the booking |
 
-**Result:** __ of 3 within target → NFR-06 met / not met. **Change made because of the test:** __
+**Observers:** Umut Türk and Sinem Işık (stopwatch). Participants are students outside the team who had not
+seen Nook before.
 
-**Screenshot of the session (optional):** `[ PASTE SCREENSHOT ]`
+**Result:** 1 of 3 within target → **NFR-06 not met.** P2 finished without hesitation but over 2 minutes;
+P3 needed twice the target and hesitated at the cancel step. The observers recorded no errors for P1 and P2;
+P3's errors were not counted, so only P3's time is used for the result. **Change made because of the test:**
+none yet. Finding: cancelling a booking is the slow step; it is a candidate improvement for after the MVP.
+
+**Screenshot of the session (optional):** none taken.
