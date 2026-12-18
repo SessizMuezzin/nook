@@ -61,7 +61,9 @@ own PR, so the other three members review them:
 | #23 | transfer of NOOK-16 into `main` (stacked-PR fix) | merged without a separate review |
 | #26 | NOOK-22 (kit K-5, Muhammet) | Sinem Işık |
 | #27, #28, #29 | NOOK-23, NOOK-25, NOOK-24 (kits K-6, K-8, K-7) | Muhammet Gülden (drafts by Claude – `ai-usage.md`) |
-| #30 | NOOK-29 (review findings, written by Claude) | Umut Türk |
+| #30 | NOOK-29 (review findings, written by Claude) | Umut Türk, **after** the merge |
+| #31 | NOOK-29 (suggestions of PR #27, written by Claude) | Sinem Işık |
+| #33 | NOOK-30 (usability test, Sinem) | merged without a separate review |
 
 A review must be a real reading of the change. If you find a problem, request changes – that is
 useful evidence (defect log, process improvement).
