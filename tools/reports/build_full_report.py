@@ -78,6 +78,14 @@ def pic_grid(d, items, width=7.8):
             q.runs[0].font.size = Pt(8.5)
 
 
+def tr_cell(s):
+    if LANG == "en":
+        return s
+    return (s.replace("(in Sema's PR #29)", "(Sema'nın #29 PR'ında)")
+             .replace("no other member – #29 approved by Muhammet", "başka üye yok – #29'u Muhammet onayladı")
+             .replace("K-7 follow-up", "K-7 devamı"))
+
+
 def page_break(d):
     d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
@@ -158,28 +166,28 @@ CR = [
 
 # no, item, rule, test, RED commit (run/failed), GREEN, refactor, author
 CYCLES = [
-    (1, "NOOK-2", "SR-03", "TimeSlotTest", "4f2c3e4 (5/3)", "76c8095", "–", "Claude"),
-    (2, "NOOK-3", "SR-04", "BookingPolicyOpeningHoursTest", "2fcbc0a (8/5)", "aa02451", "–", "Claude"),
-    (3, "NOOK-3", "SR-05, SR-06", "BookingPolicyDurationTest", "48d2ba9 (9/6)", "f1d5cba", "7e50fe3", "Claude"),
-    (4, "NOOK-4", "SR-07, SR-08", "BookingPolicyTimingTest", "332b87f (6/3)", "16a60f4", "–", "Claude"),
-    (5, "NOOK-5", "SR-03, SR-10", "ReservationApiIT", "b03babb (10/1)", "fd0cdf7", "–", "Claude"),
-    (6, "NOOK-7", "SR-11", "ReservationCancelTest", "90edd32 (7/4)", "08708a8", "–", "Claude"),
-    (7, "NOOK-8", "SR-12", "ReservationEndNowTest", "8ee2f98 (6/6)", "b00edc4", "a27504a", "Claude"),
-    (8, "NOOK-14", "SR-16 (CR-01)", "BookingPolicyQuotaTest + QuotaApiIT", "7e10545 (5/2)", "d0b0137", "–", "Claude"),
-    (9, "NOOK-15", "SR-17, SR-18 (CR-02)", "ReservationApprovalTest", "bb94b7d (10/7)", "960e31a", "–", "Claude"),
-    (10, "NOOK-17", "SR-20 (M-1)", "BookingPolicyCapacityTest + CapacityApiIT", "99d4493 (4/2)", "07eb65d", "–", "Claude"),
-    (11, "NOOK-18", "SR-21 (M-2)", "ReservationCancelReasonTest", "9623c8c (4/3)", "caa36f9", "–", "Claude"),
-    (12, "NOOK-19", "SR-23 (M-3)", "BookingPolicyRoomOpenTest + InactiveRoomApiIT", "270f430 (2/1)", "564c7a9", "–", "Claude"),
-    (13, "NOOK-20", "SR-24 (M-4)", "OwnOverlapApiIT", "b2d3271 (4/1)", "a7940f9", "05e7f19", "Claude"),
-    (14, "NOOK-21", "SR-22 (CR-04)", "ReservationApprovalTest + LabApprovalApiIT", "ad50a81 (13/1)", "f73fbf0", "–", "Claude"),
-    (15, "NOOK-21", "SR-16 (CR-04)", "QuotaApiIT", "b518446 (5/1)", "725628f", "–", "Claude"),
-    (16, "NOOK-21", "SR-16, SR-09 (CR-04)", "ConcurrentQuotaIT", "e141d4f (5/5)", "1d2e09a", "–", "Claude"),
-    (17, "NOOK-22", "SR-28 (K-5)", "BlockHorizonApiIT", "8741247 (3/1)", "85ed0f9", "8122d28", "Muhammet + Claude"),
-    (18, "NOOK-23", "SR-25 (K-6)", "PendingLimitApiIT", "791cacd (4/1)", "f6728cd", "025fa3b", "Sinem + Claude"),
-    (19, "NOOK-25", "SR-27 (K-8)", "BlockDeleteApiIT", "6474b0e (3/1)", "fb5a72d", "932db3b", "Umut + Gemini"),
-    (20, "NOOK-29", "SR-08, SR-28", "BlockHorizonApiIT", "60f27b0 (6/1)", "695c65e", "–", "Claude"),
-    (21, "NOOK-24", "SR-29 (K-7 follow-up)", "LabApprovalApiIT", "61aea9d (8/1)", "a1c7bb2", "–", "Claude"),
-    (22, "NOOK-37", "SR-30 (K-7b)", "EndNowReasonApiIT", "36489d7 (1/1)", "cc35955", "e172852", "Sema + Gemini"),
+    (1, "NOOK-2", "SR-03", "TimeSlotTest", "4f2c3e4 (5/3)", "76c8095", "–", "Muhammet + Claude", "Sinem (#1)"),
+    (2, "NOOK-3", "SR-04", "BookingPolicyOpeningHoursTest", "2fcbc0a (8/5)", "aa02451", "–", "Muhammet + Claude", "Sinem (#2)"),
+    (3, "NOOK-3", "SR-05, SR-06", "BookingPolicyDurationTest", "48d2ba9 (9/6)", "f1d5cba", "7e50fe3", "Muhammet + Claude", "Sinem (#2)"),
+    (4, "NOOK-4", "SR-07, SR-08", "BookingPolicyTimingTest", "332b87f (6/3)", "16a60f4", "–", "Muhammet + Claude", "Sinem (#3)"),
+    (5, "NOOK-5", "SR-03, SR-10", "ReservationApiIT", "b03babb (10/1)", "fd0cdf7", "–", "Muhammet + Claude", "Sinem (#4)"),
+    (6, "NOOK-7", "SR-11", "ReservationCancelTest", "90edd32 (7/4)", "08708a8", "–", "Muhammet + Claude", "Sinem (#6)"),
+    (7, "NOOK-8", "SR-12", "ReservationEndNowTest", "8ee2f98 (6/6)", "b00edc4", "a27504a", "Muhammet + Claude", "Sinem (#7)"),
+    (8, "NOOK-14", "SR-16 (CR-01)", "BookingPolicyQuotaTest + QuotaApiIT", "7e10545 (5/2)", "d0b0137", "–", "Muhammet + Claude", "Umut (#13)"),
+    (9, "NOOK-15", "SR-17, SR-18 (CR-02)", "ReservationApprovalTest", "bb94b7d (10/7)", "960e31a", "–", "Muhammet + Claude", "Umut (#14)"),
+    (10, "NOOK-17", "SR-20 (M-1)", "BookingPolicyCapacityTest + CapacityApiIT", "99d4493 (4/2)", "07eb65d", "–", "Muhammet + Claude", "Sema (#16)"),
+    (11, "NOOK-18", "SR-21 (M-2)", "ReservationCancelReasonTest", "9623c8c (4/3)", "caa36f9", "–", "Muhammet + Claude", "Sema (#17)"),
+    (12, "NOOK-19", "SR-23 (M-3)", "BookingPolicyRoomOpenTest + InactiveRoomApiIT", "270f430 (2/1)", "564c7a9", "–", "Muhammet + Claude", "Sema (#18)"),
+    (13, "NOOK-20", "SR-24 (M-4)", "OwnOverlapApiIT", "b2d3271 (4/1)", "a7940f9", "05e7f19", "Muhammet + Claude", "Sema (#19), Sinem (#25)"),
+    (14, "NOOK-21", "SR-22 (CR-04)", "ReservationApprovalTest + LabApprovalApiIT", "ad50a81 (13/1)", "f73fbf0", "–", "Muhammet + Claude", "Sema (#20)"),
+    (15, "NOOK-21", "SR-16 (CR-04)", "QuotaApiIT", "b518446 (5/1)", "725628f", "–", "Muhammet + Claude", "Sema (#20)"),
+    (16, "NOOK-21", "SR-16, SR-09 (CR-04)", "ConcurrentQuotaIT", "e141d4f (5/5)", "1d2e09a", "–", "Muhammet + Claude", "Sema (#20)"),
+    (17, "NOOK-22", "SR-28 (K-5)", "BlockHorizonApiIT", "8741247 (3/1)", "85ed0f9", "8122d28", "Muhammet + Claude", "Sinem (#26)"),
+    (18, "NOOK-23", "SR-25 (K-6)", "PendingLimitApiIT", "791cacd (4/1)", "f6728cd", "025fa3b", "Sinem + Claude", "Muhammet (#27)"),
+    (19, "NOOK-25", "SR-27 (K-8)", "BlockDeleteApiIT", "6474b0e (3/1)", "fb5a72d", "932db3b", "Umut + Gemini", "Muhammet (#28)"),
+    (20, "NOOK-29", "SR-08, SR-28", "BlockHorizonApiIT", "60f27b0 (6/1)", "695c65e", "–", "Muhammet + Claude", "Umut (#30), Sinem (#31)"),
+    (21, "NOOK-24", "SR-29 (K-7 follow-up)", "LabApprovalApiIT", "61aea9d (8/1)", "a1c7bb2", "–", "Muhammet + Claude (in Sema's PR #29)", "no other member – #29 approved by Muhammet"),
+    (22, "NOOK-37", "SR-30 (K-7b)", "EndNowReasonApiIT", "36489d7 (1/1)", "cc35955", "e172852", "Sema + Gemini", "Muhammet (#36)"),
 ]
 
 DEFECTS = [
@@ -420,7 +428,13 @@ def report(lang):
               "ham çıktıyı dal ve üst commit bilgisiyle evidence/tdd/ altına kaydeder; böylece RED koşusu git geçmişinde "
               "doğrulanabilir. Bir döngü ancak RED commit'i GREEN commit'inden önceyse sayılır."))
     table(d, ["#", L("Item", "İş"), L("Rule", "Kural"), "Test", L("RED (run/failed)", "RED (koşan/düşen)"), "GREEN", "REFACTOR",
-              L("By", "Yapan")], [[str(c[0]), *c[1:]] for c in CYCLES], [0.7, 1.6, 2.6, 4.2, 2.4, 1.5, 1.6, 2.4])
+              L("Written by", "Yazan"), L("Reviewed by (PR)", "İnceleyen (PR)")],
+          [[str(c[0]), *[tr_cell(x) for x in c[1:]]] for c in CYCLES], [0.6, 1.5, 2.2, 3.6, 2.1, 1.4, 1.5, 2.1, 2.4])
+    para(d, L("“Written by” is the account that made the commits and the AI that helped; “Reviewed by” is the team member "
+              "who reviewed and approved the pull request (GitHub review or review comment). Every cycle except 21 was "
+              "reviewed by another member (cycle 21 was added to Sema's PR #29, which Muhammet approved).",
+              "“Yazan”, commit'leri yapan hesap ve yardım eden yapay zekâdır; “İnceleyen”, PR'ı inceleyip onaylayan ekip "
+              "üyesidir (GitHub incelemesi ya da inceleme yorumu). 21. döngü dışında her döngüyü başka bir üye inceledi (21. döngü Sema'nın #29 numaralı PR'ına eklendi; o PR'ı Muhammet onayladı)."))
     para(d, L("Each member owns one cycle: Muhammet K-5 (17), Sinem K-6 (18), Umut K-8 (19), Sema K-7b (22). K-7 was "
               "written code-first and is not counted; cycle 21 adds its missing RED step.",
               "Her üyenin bir döngüsü var: Muhammet K-5 (17), Sinem K-6 (18), Umut K-8 (19), Sema K-7b (22). K-7 önce "
