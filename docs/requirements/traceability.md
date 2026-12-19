@@ -35,5 +35,5 @@ their comments, so `grep -r "SR-16" src/test` finds them. AS = acceptance scenar
 | SR-25 | `BookingPolicy.checkPendingLimit`, `ReservationRepository.countPendingOwnedFrom` | – | PendingLimitApiIT | NOOK-23 (`791cacd`→`f6728cd`→`025fa3b`), CR-05 | verified |
 | SR-27 | `AdminService.unblock` | – | BlockDeleteApiIT | NOOK-25 (6474b0e→fb5a72d), CR-07 | verified |
 | SR-28 | `AdminService.block` → `BookingPolicy.checkTiming` | – | BlockHorizonApiIT | NOOK-22 (`8741247`→`85ed0f9`→`8122d28`), CR-08 | verified |
-| SR-29 | `Reservation.reject(staff, now, reason)`, `ReservationService.reject`, `AdminController.reject`, `V5` `rejection_reason`, `app.js` | `ReservationApprovalTest` | `LabApprovalApiIT` | NOOK-24 (code-first), reason in API `61aea9d`→`a1c7bb2`, CR-09 | verified |
+| SR-29 | `Reservation.reject(staff, now, reason)`, `ReservationService.reject`, `AdminController.reject`, `V5` `rejection_reason`, `app.js` | `ReservationRejectTest`, `ReservationApprovalTest` | `LabApprovalApiIT` | NOOK-24 (code-first), reason in API `61aea9d`→`a1c7bb2`, CR-09 | verified |
 | SR-30 | `Reservation.endNow(actor, now, reason)`, `ReservationService.endNow`, `ReservationController.endNow`, `app.js` | `ReservationEndNowTest` | `EndNowReasonApiIT` | NOOK-37 RED `36489d7` → GREEN `cc35955` → REFACTOR `e172852`, CR-10 | verified |
