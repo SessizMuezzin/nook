@@ -1,0 +1,9 @@
+{
+ "shots": "../../../docs/screenshots",
+ "out": "../../../docs/reports/Nook-Presentation.pptx",
+ "unit": 89,
+ "it": 94,
+ "deployShort": "test environment with PostgreSQL, healthy in 29 s (limit 90 s)",
+ "drillShort": "bad release rolled back automatically in 75 s, data kept",
+ "runShort": "run 50542493818 – 89 + 94 tests, image ghcr.io/sessizmuezzin/nook:v1.0.0, deployed in 29 s, smoke + 5 acceptance tests green; rollback drill run 50542949852 passed."
+}
