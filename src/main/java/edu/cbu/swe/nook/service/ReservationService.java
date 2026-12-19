@@ -105,9 +105,14 @@ public class ReservationService {
 
     @Transactional
     public ReservationView endNow(String username, Long reservationId) {
+        return endNow(username, reservationId, null);
+    }
+
+    @Transactional
+    public ReservationView endNow(String username, Long reservationId, String reason) {
         Reservation reservation = reservation(reservationId);
-        reservation.endNow(user(username), LocalDateTime.now(clock));
-        log.info("booking ended early id={} by={}", reservationId, username);
+        reservation.endNow(user(username), LocalDateTime.now(clock), reason);
+        log.info("booking ended early id={} by={} reason={}", reservationId, username, reservation.getClosedReason());
         return ReservationView.of(reservation);
     }
 

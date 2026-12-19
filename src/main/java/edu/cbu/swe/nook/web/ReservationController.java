@@ -38,8 +38,9 @@ public class ReservationController {
     }
 
     @PostMapping("/{id}/end-now")
-    public ReservationView endNow(@PathVariable Long id, Principal principal) {
-        return service.endNow(principal.getName(), id);
+    public ReservationView endNow(@PathVariable Long id, @RequestBody(required = false) CancelRequest body,
+                                  Principal principal) {
+        return service.endNow(principal.getName(), id, body == null ? null : body.reason());
     }
 
     @GetMapping("/mine")
