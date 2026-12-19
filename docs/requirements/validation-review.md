@@ -45,7 +45,7 @@ real behaviour defects hidden behind "verified" statuses. → Lesson L-05 in `..
 | A-7 | V-2 | §2 prose said `HTTP`, §2 Mermaid diagram said `HTTPS JSON /api` | Changed diagram label to `HTTP JSON /api` |
 | A-8 | V-4 | `SR-22` and `SR-29` lacked direct `UR` references | Added `UR-08` to both |
 | A-9 | V-5 | `NFR-01`/`NFR-02`/`NFR-04` still lacked updated CI timings/results; `NFR-03` endpoint counts and `NFR-05` date pre-date NOOK-24 | Left unchanged (no fresh CI/Docker run performed in this session) |
-| A-10 | V-6 | `CR-10` (accepted in issue #32, tracked as `NOOK-37`) is not yet in `srs.md` | Left for `NOOK-37` implementation PR |
+| A-10 | V-6 | `CR-10` (accepted in issue #32, tracked as `NOOK-37`) is not yet in `srs.md` | Left for `NOOK-37`; added since as `SR-30` (PR #36) |
 
 ## Review 2 – human reviewer (required)
 

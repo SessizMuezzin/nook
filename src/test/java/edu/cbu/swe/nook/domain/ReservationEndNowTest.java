@@ -39,9 +39,10 @@ class ReservationEndNowTest {
     @Test
     void staffMayEndSomeoneElsesBooking() {
         Reservation r = booking();
-        r.endNow(DESK, START.plusMinutes(30));
+        r.endNow(DESK, START.plusMinutes(30), "Room maintenance");
         assertThat(r.getStatus()).isEqualTo(ReservationStatus.ENDED_EARLY);
         assertThat(r.getClosedBy()).isEqualTo("desk");
+        assertThat(r.getClosedReason()).isEqualTo("Room maintenance");
     }
 
     @Test

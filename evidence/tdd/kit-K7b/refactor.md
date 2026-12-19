@@ -1,0 +1,1 @@
+No further code refactoring was needed because `Reservation.endNow` reuses the existing `requireReason` helper from K-7 and `ReservationController.endNow` reuses `CancelRequest`. Boundary tests (owner without reason, 200-char reason, 201-char reason) were added to `EndNowReasonApiIT` and verified green.

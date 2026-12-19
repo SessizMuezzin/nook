@@ -1,0 +1,105 @@
+# TDD evidence: kit-K7b / green
+# test class : EndNowReasonApiIT
+# branch     : NOOK-37-end-now-reason
+# parent     : 36489d7
+# run at     : 2026-12-19T19:04:21Z
+# command    : ./mvnw -B verify -Dit.test=EndNowReasonApiIT -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+# note       : this file is committed together with the code it describes
+
+[INFO] Loaded 24970 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO]   from pom.xml
+[INFO] Loaded 24970 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to MavenFeed (https://red-gate.pkgs.visualstudio.com/MavenFeed/_packaging/MavenFeed/maven/v1/): HTTP Status: 401
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 8 resources from src/main/resources to target/classes
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 32 source files with javac [debug parameters release 21] to target/classes
+[INFO] skip non existing resourceDirectory /Users/semacakici/.gemini/antigravity/scratch/nook/src/test/resources
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 41 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] Replacing main artifact /Users/semacakici/.gemini/antigravity/scratch/nook/target/nook-0.3.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/semacakici/.gemini/antigravity/scratch/nook/target/nook-0.3.0.jar.original
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]  T E S T S
+[INFO] Running edu.cbu.swe.nook.api.EndNowReasonApiIT
+22:04:25.445 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.EndNowReasonApiIT]: EndNowReasonApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:04:25.493 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.EndNowReasonApiIT
+22:04:25.517 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.api.EndNowReasonApiIT]: EndNowReasonApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:04:25.517 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.swe.nook.support.IntegrationTestBase]: IntegrationTestBase does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:04:25.519 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.swe.nook.NookApplication for test class edu.cbu.swe.nook.api.EndNowReasonApiIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-19T22:04:25.639+03:00  INFO 6498 --- [nook] [           main] edu.cbu.swe.nook.api.EndNowReasonApiIT   : Starting EndNowReasonApiIT using Java 21.0.13.1 with PID 6498 (started by semacakici in /Users/semacakici/.gemini/antigravity/scratch/nook)
+2026-12-19T22:04:25.640+03:00  INFO 6498 --- [nook] [           main] edu.cbu.swe.nook.api.EndNowReasonApiIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-19T22:04:25.954+03:00  INFO 6498 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-19T22:04:25.976+03:00  INFO 6498 --- [nook] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 16 ms. Found 4 JPA repository interfaces.
+2026-12-19T22:04:26.206+03:00  INFO 6498 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-19T22:04:26.264+03:00  INFO 6498 --- [nook] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:nook user=SA
+2026-12-19T22:04:26.265+03:00  INFO 6498 --- [nook] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-19T22:04:26.269+03:00  INFO 6498 --- [nook] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:nook (H2 2.4)
+2026-12-19T22:04:26.288+03:00  WARN 6498 --- [nook] [           main] o.f.c.internal.database.base.Database    : Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026-12-19T22:04:26.298+03:00  INFO 6498 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-19T22:04:26.300+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 5 migrations (execution time 00:00.005s)
+2026-12-19T22:04:26.302+03:00  INFO 6498 --- [nook] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-19T22:04:26.316+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-19T22:04:26.320+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-19T22:04:26.329+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed synthetic data"
+2026-12-19T22:04:26.332+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - lab approval"
+2026-12-19T22:04:26.342+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - cancel reason"
+2026-12-19T22:04:26.346+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - add rejection reason to reservations"
+2026-12-19T22:04:26.351+03:00  INFO 6498 --- [nook] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v5 (execution time 00:00.017s)
+2026-12-19T22:04:26.383+03:00  INFO 6498 --- [nook] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-19T22:04:26.401+03:00  INFO 6498 --- [nook] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-19T22:04:26.534+03:00  INFO 6498 --- [nook] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-19T22:04:26.569+03:00  INFO 6498 --- [nook] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:nook]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: nook/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-19T22:04:26.851+03:00  INFO 6498 --- [nook] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-19T22:04:26.858+03:00  INFO 6498 --- [nook] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-19T22:04:26.884+03:00  INFO 6498 --- [nook] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-19T22:04:27.251+03:00  INFO 6498 --- [nook] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-19T22:04:27.332+03:00  INFO 6498 --- [nook] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-19T22:04:27.470+03:00  INFO 6498 --- [nook] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-19T22:04:27.470+03:00  INFO 6498 --- [nook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-19T22:04:27.475+03:00  INFO 6498 --- [nook] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-19T22:04:27.478+03:00  INFO 6498 --- [nook] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 8 ms
+2026-12-19T22:04:27.525+03:00  INFO 6498 --- [nook] [           main] edu.cbu.swe.nook.api.EndNowReasonApiIT   : Started EndNowReasonApiIT in 1.987 seconds (process running for 2.357)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/semacakici/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-19T22:04:28.014+03:00  INFO 6498 --- [nook] [           main] e.c.swe.nook.service.ReservationService  : booking created id=1 room=A-1 owner=ayse slot=2026-12-15T10:00..2026-12-15T12:00
+2026-12-19T22:04:28.092+03:00  INFO 6498 --- [nook] [           main] e.cbu.swe.nook.web.ApiExceptionHandler   : rule violation REASON_REQUIRED: Give a reason (1-200 characters) when ending someone else's booking early.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.716 s -- in edu.cbu.swe.nook.api.EndNowReasonApiIT
+[INFO] Results:
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] BUILD SUCCESS
+[INFO] Total time:  6.262 s
+[INFO] Finished at: 2026-12-19T22:04:28+03:00
+# exit status: 0
