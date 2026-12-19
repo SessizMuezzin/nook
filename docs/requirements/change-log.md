@@ -142,7 +142,7 @@ requirement for a resource category"*. We implemented both parts as separate req
 
 ---
 
-## CR-10 – Mandatory reason when staff end someone else's booking early (planned)
+## CR-10 – Mandatory reason when staff end someone else's booking early (NOOK-37)
 
 | Field | Value |
 |---|---|
@@ -150,8 +150,11 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Requester | Role-played client (Sinem Işık), written client session on 17 Dec 2026 (GitHub issue #32) |
 | Reason | Consistency with staff cancellation (SR-21) and lab rejection (SR-29): the owner should know why desk staff ended their booking early |
 | Original criterion (SR-12) | Ending an active booking early did not require a reason when performed by desk staff on someone else's booking |
-| Approved change | Desk staff must provide a reason when ending another user's booking early |
-| Affected requirements | To be specified and traced under **NOOK-37** (impacts SR-12) |
-| Impact | New work item **NOOK-37** (not yet implemented) |
-| Client confirmation | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32) → tracked as new task **NOOK-37** |
-| Status | Planned / accepted (not yet implemented) |
+| Approved change | new SR-30: desk staff must provide a 1–200 char reason (trimmed) when ending another user's booking early → 422 `REASON_REQUIRED` if missing/blank/>200 chars; owners need no reason; **changed SR-12** |
+| Affected requirements | new SR-30; **changed SR-12** |
+| Impact | Domain: `Reservation.endNow(actor, now, reason)` reuses `requireReason` and stores `closedReason`. Service: `ReservationService.endNow(username, id, reason)`. API: `ReservationController.endNow` accepts optional `CancelRequest(reason)` body. UI: `app.js` includes `'end-now'` in `needsDeskReason`. No DB migration needed (`closed_reason` already exists) |
+| Client confirmation | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32) |
+| Implementation | Branch `NOOK-37-end-now-reason`; RED `36489d7` → GREEN `cc35955` → REFACTOR `e172852`; evidence `evidence/tdd/kit-K7b` |
+| Revised tests | New: `EndNowReasonApiIT` (4: missing reason 422, owner without reason 200, 200-char reason accepted, 201-char reason 422). Changed: `ReservationEndNowTest.staffMayEndSomeoneElsesBooking` now passes a reason and asserts `closedReason`. Replaced: none |
+| Regression | Full `./mvnw -B verify` after GREEN: 89 unit + 91 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker), coverage gate met |
+| Status | Implemented on branch `NOOK-37-end-now-reason` |

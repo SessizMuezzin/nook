@@ -24,7 +24,7 @@ Each is a small, real rule that does **not** exist in the code yet (checked on 1
 |---|---|---|---|
 | K-5 | Muhammet Gülden | NOOK-22 | A maintenance block may start at most 14 days ahead (like bookings) – **done 12 Dec 2026 with AI assistance** (`ai-usage.md`), SR-28 / CR-08, evidence `evidence/tdd/kit-K5` |
 | K-6 | Sinem Işık | NOOK-23 | A student may have at most 2 pending lab requests at a time – **done 12 Dec 2026 with AI assistance** (`ai-usage.md`), SR-25 / CR-05, evidence `evidence/tdd/kit-K6` |
-| K-7 | Sema Çakıcı | NOOK-24 | Staff must give a reason when rejecting a lab request – **written code-first, not counted as a TDD cycle** (`ai-usage.md`), SR-29 / CR-09; follow-up cycle by Claude in `evidence/tdd/kit-K7-reason-view` |
+| K-7 | Sema Çakıcı | NOOK-24 | Staff must give a reason when rejecting a lab request – **written code-first, not counted as a TDD cycle** (`ai-usage.md`), SR-29 / CR-09; follow-up cycle by Claude in `evidence/tdd/kit-K7-reason-view`; own cycle: **NOOK-37** (SR-30 / CR-10, `evidence/tdd/kit-K7b`, AI-assisted) |
 | K-8 | Umut Türk | NOOK-25 | A block that has already started cannot be deleted |
 
 ---

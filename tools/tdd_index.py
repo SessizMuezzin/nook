@@ -83,6 +83,10 @@ CYCLES = {
         "After a reject with a reason the answer had no `rejectionReason` (`No value at JSON path \"$.rejectionReason\"`) – "
         "`ReservationView` did not carry the field although app.js already showed it. K-7 itself was written code-first "
         "and is not counted as a cycle; this follow-up was done by Claude."),
+    "kit-K7b": ("NOOK-37", "SR-30 (CR-10, kit K-7b)", "EndNowReasonApiIT",
+        "`Reservation.endNow(actor, now)` did not accept or require a reason, so desk staff ending someone else's booking "
+        "early without a body returned `Status expected:<422> but was:<200>`. After GREEN, boundary tests (owner without "
+        "reason, 200-char accepted, 201-char 422) were added and verified."),
 }
 
 
@@ -111,7 +115,7 @@ def summary(path):
 
 # Which AI assistant helped with a cycle (ai-usage.md). Every cycle so far was AI-assisted;
 # the label is per cycle so a cycle done without AI, or with another assistant, is shown correctly.
-ASSIST = {"kit-K8": "AI-assisted: Gemini"}
+ASSIST = {"kit-K8": "AI-assisted: Gemini", "kit-K7b": "AI-assisted: Gemini (Antigravity)"}
 DEFAULT_ASSIST = "AI-assisted: Claude"
 
 def main():
