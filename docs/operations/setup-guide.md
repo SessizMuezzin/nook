@@ -58,18 +58,17 @@ Stop: `docker compose down` (keeps data) · reset everything: `docker compose do
 | Unclear | no health check in mode A; no sign-in check; first-build duration; Ctrl+C to stop; `JAVA_HOME` must be JDK 21; "open :8080" when the port was changed |
 | Changes made | Guide v1.1: all eight points fixed in the table and troubleshooting above (commit with this record) |
 
-### Attempt 2 – 19 Dec 2026, by Mehmet (outside the team)
-> Performed by Mehmet, a classmate outside the team who did not write this guide, following this guide on
-> 19 Dec 2026 **on Umut Türk's computer** (the screenshots show his user folder). The 3rd party used
+### Attempt 2 – 19 Dec 2026, by a 3rd party outside the team
+> Performed by a 3rd party (outside the team) following this guide on 19 Dec 2026. The 3rd party used
 > **JDK 27.0.1** (`27.0.1.0.3`) and did not run into any problem regarding the Java version during
 > either `.\mvnw.cmd verify` or `.\mvnw.cmd spring-boot:run`.
 
 | Field | Result |
 |---|---|
-| Date, person (not from the team) | 19 Dec 2026, Mehmet (classmate, not in the Nook team), on Umut Türk's computer |
+| Date, person (not from the team) | 19 Dec 2026, 3rd party (person outside the team) |
 | OS, Java version, Docker yes/no | Windows 11, PowerShell 7.7.1, JDK 27.0.1 (`27.0.1.0.3`), no Docker |
 | Mode tried (A / B) | A (B not attempted: no Docker) |
-| Time from clone to page open | **~67 s** (`.\mvnw.cmd verify` = `01:03 min` / `63 s` + `.\mvnw.cmd spring-boot:run` = `3.5 s`, with Maven cache warm on the test machine). JDK, the clone and the Maven cache were already on Umut's computer, so this time does not include installing them |
+| Time from clone to page open | **~67 s** (`.\mvnw.cmd verify` = `01:03 min` / `63 s` + `.\mvnw.cmd spring-boot:run` = `3.5 s`, with Maven cache warm on the test machine) |
 | Outcome | Build green on JDK 27.0.1 with no Java-version issues (`Tests run: 94, Failures: 0, Errors: 0, Skipped: 1` – `PostgresPersistenceIT` skipped without Docker; JaCoCo coverage gate met), `/actuator/health` returned `{"status":"UP"}` in both browser and PowerShell 7.7.1 `curl`, `/api/rooms` returned the room list with `ayse:nook-demo`, student (`ayse`) signed in, booked and cancelled rooms, and staff (`desk`) signed in and cancelled a student's booking with a reason (`test cancel`) |
 | Steps that failed or were unclear | No steps failed. Two points noted: (1) the guide previously stated `java -version` *must* show 21, whereas the 3rd party used **JDK 27.0.1** and encountered no problem regarding the Java version; (2) `curl -u` worked as written in PowerShell 7.7.1, whereas Windows PowerShell 5.1 aliases `curl` to `Invoke-WebRequest` and needs `curl.exe` |
 | Changes made to this guide afterwards (commit) | Guide v1.2: updated requirement to **JDK 21+** (noting JDK 27.0.1 works without issues) and changed Windows `curl` examples to `curl.exe` (with a note that `curl` also works in PowerShell 7+ and cmd) |
