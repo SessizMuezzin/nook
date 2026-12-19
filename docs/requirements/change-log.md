@@ -18,7 +18,7 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Approved change | A student may hold at most 240 minutes of bookings that hold a room per calendar day; staff exempt; cancelled time is given back. 240 is a working assumption (Q-02) |
 | Affected requirements | new UR-07, SR-16; SR-10 (acceptance now also depends on SR-16); decision table §6.2 rule R5 |
 | Impact analysis | Domain: new rule in `BookingPolicy` and new `BookingRules.dailyQuotaMinutes`. Service: sum of the owner's held minutes on the day (new repository query). API: new 422 code `QUOTA_EXCEEDED`. UI: shows the message. Tests: new unit + integration tests; existing tests re-run as regression. Risk: tests that book many hours as one student – checked: none did (performance test books as staff). |
-| Decision | Accepted (instructor requirement); parameter value pending client confirmation |
+| Decision | Accepted (instructor requirement); parameter value (240 min/day) confirmed by client on 17 Dec 2026 (written session, GitHub issue #32, Q-02) |
 | Implementation | Branch `NOOK-14-CR01-daily-quota`; RED `7e10545`, GREEN `d0b0137`; TDD cycle 08 |
 | Revised tests | New: `BookingPolicyQuotaTest` (5), `QuotaApiIT` (4). Replaced: none – no existing test expected a student to exceed 4 h in a day |
 | Regression | Full `./mvnw verify`: 57 unit + 49 integration/acceptance tests green, coverage gate met (`../../evidence/changes/CR-01/regression.txt`) |
@@ -57,7 +57,7 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Original criterion | None of these rules existed; SR-11 required no reason from staff |
 | Approved change | new SR-20 (capacity), SR-21 (staff cancel reason), SR-23 (closed room), SR-24 (own overlap); **changed SR-11** (reason added to the error order) |
 | Impact | API: optional `groupSize` in booking, optional `{reason}` body on cancel; DB: V4 adds nullable `closed_reason` (expand-only); UI: reason field in the desk view (added in NOOK-21 after the change broke desk cancelling – see DEF-06) |
-| Client confirmation | **pending** – to be shown in the next client session (Q-06) |
+| Client confirmation | **Confirmed** – 17 Dec 2026 (written client session, GitHub issue #32, Q-06): approved all three rules (capacity, staff cancel reason, one student one room at a time) |
 | Implementation | NOOK-17 `99d4493`→`07eb65d` · NOOK-18 `9623c8c`→`caa36f9` · NOOK-19 `270f430`→`564c7a9` · NOOK-20 `b2d3271`→`a7940f9`→`05e7f19` |
 | Revised tests | Changed: `ReservationCancelTest.staffCancelsSomeoneElsesBooking` and `ReservationLifecycleApiIT.deskStaffCancelsOnSomeonesBehalf` now pass a reason (old expectation contradicted SR-21); acceptance clean-up sends a reason. Replaced: none |
 | Regression | full `mvnw verify` green after each item |
@@ -89,7 +89,7 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Original criterion (SR-14) | Errors for a new block: 422 as SR-04/06, 422 `IN_THE_PAST`, 409 `ROOM_NOT_AVAILABLE`, 400 without reason – no limit on how far ahead |
 | Approved change | new SR-28; **changed SR-14** (422 `BEYOND_BOOKING_HORIZON` added to its errors) |
 | Impact | Service only: `AdminService.block` reuses `BookingPolicy.checkTiming` (same 14-day parameter as bookings, `BookingRules.horizonDays`). No API shape change, no migration, no UI change (the desk view already shows the server's message). The two messages of `checkTiming` now say "booking or block" |
-| Client confirmation | **pending** – to be shown in the next client session (Q-06) |
+| Client confirmation | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32) |
 | Implementation | NOOK-22 RED `8741247` → GREEN `85ed0f9` → REFACTOR `8122d28` |
 | Revised tests | New: `BlockHorizonApiIT` (3). Changed: none – `AdminApiIT.blockInThePastIsRefused` still expects `IN_THE_PAST` and passes. Replaced: none |
 | Regression | full `mvnw verify` after GREEN and after REFACTOR: 154 tests, 0 failures (1 PostgreSQL test skipped without Docker) |
@@ -106,7 +106,7 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Original criterion (SR-17) | A student's lab booking is stored as `PENDING_APPROVAL` and holds the slot – no limit on how many at a time |
 | Approved change | new SR-25: a third pending lab request that still holds a room → 422 `TOO_MANY_PENDING`; F-1 error list and decision table (C6b / R6b) extended |
 | Impact | New `ViolationCode.TOO_MANY_PENDING` (422 through the existing default in `ApiExceptionHandler`), count query `ReservationRepository.countPendingOwnedFrom`, rule `BookingPolicy.checkPendingLimit` (limit `MAX_PENDING_LAB_REQUESTS` = 2) called from `ReservationService.book` after SR-24. No API shape change, no migration, no UI change (the page already shows the server's message). Concurrency: `book` locks the user row (`findByUsernameForUpdate`), so two requests of the same student are counted one after the other |
-| Client confirmation | **pending** – to be shown in the next client session |
+| Client confirmation | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32) |
 | Implementation | NOOK-23 RED `791cacd` → GREEN `f6728cd` → REFACTOR `025fa3b` |
 | Revised tests | New: `PendingLimitApiIT` (4). Changed: none. Replaced: none |
 | Regression | full `mvnw verify` after GREEN and after REFACTOR: 81 unit + 77 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker) |
@@ -118,7 +118,7 @@ requirement for a resource category"*. We implemented both parts as separate req
 | :--- | :--- |
 | **Approved change** | new SR-29 (K-7): mandatory 1–200 char rejection reason when rejecting a reservation -> `422 REASON_REQUIRED` on missing/invalid reason; approvals do not require a reason |
 | **Impact** | Existing `ViolationCode.REASON_REQUIRED` (`422`), Flyway `V5` migration adding `rejection_reason VARCHAR(200)` on `reservation`, `Reservation.reject(staff, now, reason)` and `ReservationService.reject` enforcing preconditions (`NOT_ALLOWED`, `INVALID_STATE`, `ALREADY_STARTED`) before 1–200 char reason validation (legacy two-arg overloads removed), `AdminController.reject` accepting `RejectRequest(reason)`, and `app.js` forwarding `#desk-reason` from `#day-list` |
-| **Client confirmation** | pending — to be shown in the next client session |
+| **Client confirmation** | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32; mandatory rejection reason, visible to the student) |
 | **Implementation** | Branch `NOOK-24-reject-reason` (PR #29). The rule was written **code-first** (no TDD cycle, see `../process/ai-usage.md`). Follow-up cycle: the reason in the API answer (`ReservationView.rejectionReason`), RED `61aea9d` → GREEN `a1c7bb2`, evidence `evidence/tdd/kit-K7-reason-view` |
 | **Revised tests** | New: `ReservationRejectTest` (1–200 char reason boundaries and missing/blank/null reason checks). Changed: `LabApprovalApiIT` (HTTP 422 `REASON_REQUIRED`, valid rejection flow, reason in the answer), `ReservationApprovalTest` and `PendingLimitApiIT` (reject calls now pass a reason). Replaced: none |
 | **Regression** | full `mvnw verify` after the follow-up GREEN: 168 tests, 0 failures (1 PostgreSQL test skipped without Docker) |
@@ -135,7 +135,23 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Original criterion (SR-14) | "Staff can delete a block (204)." – `AdminService.unblock` removed any existing block regardless of whether its start time had passed |
 | Approved change | new SR-27: desk staff may delete a maintenance block only while `now ≤ start` (deletion at the exact start time, e.g. 10:00:00 for a 10:00 block, is allowed); once `now > start`, `DELETE /api/admin/blocks/{id}` is rejected with 422 `ALREADY_STARTED`; **changed SR-14** |
 | Impact | Service only: `AdminService.unblock` checks `now.isAfter(block.slot().start())` using the injected `Clock` after loading the block (so unknown IDs still return 404) and throws `BookingRuleViolation(ViolationCode.ALREADY_STARTED, …)`. Reuses existing `ALREADY_STARTED` (422); no API shape change, no migration, no UI change |
-| Client confirmation | **pending** – to be shown in the next client session |
+| Client confirmation | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32) |
 | Implementation | Branch `NOOK-25-started-block`; RED `6474b0e` → GREEN `fb5a72d` → REFACTOR `274b3cc` (`BlockDeleteApiIT`) |
 | Revised tests | New: `BlockDeleteApiIT`. Changed: none – `staffRemovesABlockAndTheRoomIsBookableAgain` uses a future block and continues to pass. Replaced: none |
 | Regression | full `mvnw verify` after GREEN: 81 unit + 80 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker) |
+
+---
+
+## CR-10 – Mandatory reason when staff end someone else's booking early (planned)
+
+| Field | Value |
+|---|---|
+| Request ID | CR-10 |
+| Requester | Role-played client (Sinem Işık), written client session on 17 Dec 2026 (GitHub issue #32) |
+| Reason | Consistency with staff cancellation (SR-21) and lab rejection (SR-29): the owner should know why desk staff ended their booking early |
+| Original criterion (SR-12) | Ending an active booking early did not require a reason when performed by desk staff on someone else's booking |
+| Approved change | Desk staff must provide a reason when ending another user's booking early |
+| Affected requirements | To be specified and traced under **NOOK-37** (impacts SR-12) |
+| Impact | New work item **NOOK-37** (not yet implemented) |
+| Client confirmation | **Accepted** – 17 Dec 2026 (written client session, GitHub issue #32) → tracked as new task **NOOK-37** |
+| Status | Planned / accepted (not yet implemented) |
