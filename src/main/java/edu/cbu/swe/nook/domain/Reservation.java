@@ -119,10 +119,22 @@ public class Reservation {
      * Allowed for the owner or staff while start &lt; now &lt; end.
      */
     public void endNow(AppUser actor, LocalDateTime now) {
+        endNow(actor, now, null);
+    }
+
+    /**
+     * NOOK-37 / SR-30: staff ending a booking they do not own early must give a reason (1-200 characters),
+     * stored in {@code closedReason}. Owners need no reason.
+     */
+    public void endNow(AppUser actor, LocalDateTime now, String reason) {
         requireStatus(ReservationStatus.ACTIVE, "Only an active booking can be ended.");
         requireOwnerOrStaff(actor);
         if (!now.isAfter(startTime) || !now.isBefore(endTime)) {
             throw new BookingRuleViolation(ViolationCode.NOT_IN_PROGRESS, "Only a booking in progress can be ended now.");
+        }
+        if (!isOwnedBy(actor)) {
+            closedReason = requireReason(reason,
+                    "Give a reason (1-200 characters) when ending someone else's booking early.");
         }
         endTime = now;
         close(ReservationStatus.ENDED_EARLY, actor, now);

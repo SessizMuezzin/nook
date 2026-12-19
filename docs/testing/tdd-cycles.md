@@ -36,6 +36,7 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 19 | NOOK-25 | SR-27 (CR-07, kit K-8) | BlockDeleteApiIT | `6474b0e` (3 run, 1 failed) | `fb5a72d` (3 run, 0 failed) | `932db3b` (3 run, 0 failed) | Umut (AI-assisted: Gemini) |
 | 20 | NOOK-29 | SR-08, SR-28 (review of PR #26) | BlockHorizonApiIT | `60f27b0` (6 run, 1 failed) | `695c65e` (6 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
 | 21 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
+| 22 | NOOK-37 | SR-30 (CR-10, kit K-7b) | EndNowReasonApiIT | `36489d7` (1 run, 1 failed) | `cc35955` (1 run, 0 failed) | `e172852` (4 run, 0 failed) | semacakici994-pixel (AI-assisted: Gemini (Antigravity)) |
 | K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
@@ -198,4 +199,12 @@ After a reject with a reason the answer had no `rejectionReason` (`No value at J
 
 - **green** – commit `a1c7bb2` (2026-12-14): 8 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K7-reason-view/green.txt)
 - **red** – commit `61aea9d` (2026-12-14): 8 run, 1 failed – first failure: `java.lang.AssertionError: No value at JSON path "$.rejectionReason"` – [`red.txt`](../../evidence/tdd/kit-K7-reason-view/red.txt)
+
+### Cycle 22 – NOOK-37, SR-30 (CR-10, kit K-7b)
+
+`Reservation.endNow(actor, now)` did not accept or require a reason, so desk staff ending someone else's booking early without a body returned `Status expected:<422> but was:<200>`. After GREEN, boundary tests (owner without reason, 200-char accepted, 201-char 422) were added and verified.
+
+- **green** – commit `cc35955` (2026-12-19): 1 run, 0 failed – [`green.txt`](../../evidence/tdd/kit-K7b/green.txt)
+- **red** – commit `36489d7` (2026-12-19): 1 run, 1 failed – first failure: `java.lang.AssertionError: Status expected:<422> but was:<200>` – [`red.txt`](../../evidence/tdd/kit-K7b/red.txt)
+- **refactor** – commit `e172852` (2026-12-19): 4 run, 0 failed – [`refactor.txt`](../../evidence/tdd/kit-K7b/refactor.txt)
 

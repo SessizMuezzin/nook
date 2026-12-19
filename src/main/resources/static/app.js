@@ -103,8 +103,8 @@ async function onAction(e) {
   const staffAct = b.dataset.act === 'approve' || b.dataset.act === 'reject';
   const url = staffAct ? `/api/admin/reservations/${b.dataset.id}/${b.dataset.act}` : `/api/reservations/${b.dataset.id}/${b.dataset.act}`;
   const done = { cancel: 'Booking cancelled.', 'end-now': 'Booking ended; the rest of the slot is free.', approve: 'Lab booking approved.', reject: 'Lab booking rejected.' };
-  // NOOK-18 & NOOK-24: in the desk list, cancelling someone else's booking or rejecting a lab request sends the reason typed above the list
-  const needsDeskReason = (b.dataset.act === 'cancel' || b.dataset.act === 'reject') && b.closest('#day-list');
+  // NOOK-18, NOOK-24 & NOOK-37: in the desk list, cancelling, ending early or rejecting sends the reason typed above the list
+  const needsDeskReason = (b.dataset.act === 'cancel' || b.dataset.act === 'reject' || b.dataset.act === 'end-now') && b.closest('#day-list');
   const body = needsDeskReason ? { reason: $('#desk-reason').value } : undefined;
   try { await api('POST', url, body); say(done[b.dataset.act]); }
   catch (err) { say(err.message, false); }
