@@ -29,6 +29,24 @@ Because the client role-player (Sinem Işık) is also a team member, the course 
 decision table matches the code; not to be signed off before #1–#4, #11, #14 are fixed. Three findings were
 real behaviour defects hidden behind "verified" statuses. → Lesson L-05 in `../process/defect-log.md`.
 
+## AI pre-check – 19 Dec 2026 (SRS 1.6 → 1.7)
+> **Labelled AI check — NOT the required human Review 2.** Performed by an AI assistant at Sema Çakıcı's
+> request to catch document inconsistencies before sending `srs.md` to an external human reviewer.
+> Review 2 below remains intentionally blank until completed by a real reviewer outside the Nook team.
+
+| # | Check area | Finding (verified against files/code) | Action taken in SRS 1.7 |
+|---|---|---|---|
+| A-1 | V-1 / V-2 | `SR-18` and `F-3` omitted `SR-29` (mandatory rejection reason, `422 REASON_REQUIRED`, `rejectionReason` output) | Updated `SR-18` and `F-3` |
+| A-2 | V-1 / V-4 | `ReservationRejectTest.java` existed in `src/test/` but was missing from `SR-29` and `traceability.md` | Added `ReservationRejectTest` to both |
+| A-3 | V-2 | `SR-11`, `SR-16`, `SR-17`, `SR-22` and `A-02`…`A-05` still read `working assumption` after NOOK-28 (issue #32, PR #35) confirmed `Q-01`…`Q-04` | Updated statuses to confirmed (17 Dec 2026, issue #32) |
+| A-4 | V-2 | SRS header and §11 omitted CR-09 (`SR-29`); `SR-29` version read `1.0`; `SR-14` version still read `1.0` after CR-07/CR-08 | Updated versions and added §11 row 1.7 |
+| A-5 | V-2 | `F-1` `Action` list skipped `SR-25` (`TOO_MANY_PENDING`), although `Errors` and §6.2 (`C6b`/`R6b`) included it | Added step 10 (`SR-25`) to `F-1` |
+| A-6 | V-2 | `SR-14` returns HTTP `400` (`@NotBlank @Size(max = 200)` in `AdminController.BlockRequest`) while `SR-21`/`SR-29` return `422 REASON_REQUIRED` | Documented explicitly in `SR-14` (code unchanged) |
+| A-7 | V-2 | §2 prose said `HTTP`, §2 Mermaid diagram said `HTTPS JSON /api` | Changed diagram label to `HTTP JSON /api` |
+| A-8 | V-4 | `SR-22` and `SR-29` lacked direct `UR` references | Added `UR-08` to both |
+| A-9 | V-5 | `NFR-01`/`NFR-02`/`NFR-04` still lacked updated CI timings/results; `NFR-03` endpoint counts and `NFR-05` date pre-date NOOK-24 | Left unchanged (no fresh CI/Docker run performed in this session) |
+| A-10 | V-6 | `CR-10` (accepted in issue #32, tracked as `NOOK-37`) is not yet in `srs.md` | Left for `NOOK-37` implementation PR |
+
 ## Review 2 – human reviewer (required)
 > **To be completed with the real reviewer.** Do not fill in findings that were not given.
 
@@ -38,7 +56,7 @@ real behaviour defects hidden behind "verified" statuses. → Lesson L-05 in `..
 |---|---|
 | Date | |
 | Reviewer (name, role) – not a Nook team member | |
-| Version reviewed | SRS 1.2 |
+| Version reviewed | SRS 1.7 |
 
 ## Checklist given to the reviewer
 | # | Question | Finding (reviewer) | Action / requirement changed |
