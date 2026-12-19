@@ -48,26 +48,27 @@ real behaviour defects hidden behind "verified" statuses. → Lesson L-05 in `..
 | A-10 | V-6 | `CR-10` (accepted in issue #32, tracked as `NOOK-37`) is not yet in `srs.md` | Left for `NOOK-37` implementation PR |
 
 ## Review 2 – human reviewer (required)
-> **To be completed with the real reviewer.** Do not fill in findings that were not given.
 
-**Screenshot / photo of the review:** `[ PASTE SCREENSHOT – validation review ]`
+**Screenshot / photo of the review:**
 
-| Field | Fill in |
+![Validation review – 19 Dec 2026 (Berra Söyler)](../meetings/validation-review-2026-12-19.png)
+
+| Field | Value |
 |---|---|
-| Date | |
-| Reviewer (name, role) – not a Nook team member | |
-| Version reviewed | SRS 1.7 |
+| Date | 19 Dec 2026 |
+| Reviewer (name, role) – not a Nook team member | Berra Söyler – external reviewer (outside the Nook team) |
+| Version reviewed | SRS 1.6 |
 
 ## Checklist given to the reviewer
 | # | Question | Finding (reviewer) | Action / requirement changed |
 |---|---|---|---|
-| V-1 | Is every SR testable (clear pass/fail)? | | |
-| V-2 | Are any two requirements in conflict? | | |
-| V-3 | Are the boundaries clear (22:00, 180 min, day 14, 240 min, start minute)? | | |
-| V-4 | Does every SR trace to a UR or a change request? | | |
-| V-5 | Are the NFRs measurable (number, unit, conditions)? | | |
-| V-6 | Is anything the client said missing? (compare with `client-brief.md`) | | |
-| V-7 | Are the assumptions A-01…A-05 acceptable or must they be confirmed first? | | |
+| V-1 | Is every SR testable (clear pass/fail)? | Most SRs are testable with expected behaviour, error codes, bounds, and tests (especially SR-04, SR-05, SR-08). Minor gap: SR-10 does not specify the exact format of the `Location` header. | Clarified `SR-10` (`Location: /api/reservations/{id}`, matching `ReservationController.book`) in SRS 1.7. |
+| V-2 | Are any two requirements in conflict? | No direct conflict found. Minor timing ambiguity between SR-18 and SR-22: SR-18 allows approval at the exact start time, while SR-22 lapses undecided requests after start; priority when both happen concurrently should be explained. | Noted: `approve` evaluates `now ≤ start` against the server `Clock` instant (`Reservation.validateDecisionPreconditions`); exact start is allowed, anything after returns `ALREADY_STARTED`. |
+| V-3 | Are the boundaries clear (22:00, 180 min, day 14, 240 min, start minute)? | Yes, boundaries are generally clear (08:00–22:00, 30–180 min, 14 days, 240-min daily quota, start-time rules for cancel and block deletion). Concurrent boundary enforcement could be clarified slightly. | Noted alongside V-2 (all time checks compare against the server `Clock` instant). |
+| V-4 | Does every SR trace to a UR or a change request? | Most sources are stated, but some UR/CR links are missing or implicit: SR-03, SR-04…SR-08, SR-09, and SR-23 could show `UR-02` more explicitly; SR-22 should cite `CR-04`; SR-29 could link to `UR-08` or its CR. Traceability table should be re-checked. | Added `CR-04` to `SR-22`, `UR-02` to `SR-23`, and `UR-08, CR-09` to `SR-29` in SRS 1.7 (`traceability.md` updated for `SR-29` test ref). Further explicit `UR-02` links for SR-03…SR-09 noted as optional polish. |
+| V-5 | Are the NFRs measurable (number, unit, conditions)? | Yes, most NFRs are measurable (NFR-01 `< 1000 ms`, NFR-02 `8 concurrent × 5`, NFR-05 `≥ 80%` coverage). NFR-06 is measurable via user tests (1 of 3 met target). NFR-03 security test scope could be described in more detail. | Noted (NFR-03 tests runtime-discovered `/api` and `/api/admin` endpoints, bcrypt hashes, and UI escaping via `tools/ui_walkthrough_desk.py`). |
+| V-6 | Is anything the client said missing? (compare with `client-brief.md`) | Core expectations from `client-brief.md` are covered (6 study rooms + 2 labs, hours, durations, overlap prevention, desk day view, end-early, cancel). Daily 240-min quota, staff exemptions, and start-minute cancellation were assumptions needing confirmation; CR-02/CR-03 changes also benefit from client validation. How the student is notified on lab approval/rejection could be defined more clearly. | Client confirmed Q-01…Q-04 and Q-06 on 17 Dec 2026 (issue #32, PR #35). Email/push notifications remain deferred post-MVP (issue #32); status is currently visible in `GET /api/reservations/mine`. |
+| V-7 | Are the assumptions A-01…A-05 acceptable or must they be confirmed first? | Generally reasonable, but business-rule assumptions need client confirmation: A-01 (timezone & midnight rule), A-02 (cancel until start), A-03 (staff exemptions), A-04 (240-min quota), A-05 (auto-lapse after start). | A-02…A-05 confirmed by client on 17 Dec 2026 (issue #32, Q-01…Q-04); A-01 remains partly confirmed (local time in brief). |
 
 ## Self-check done by the team before the review (10 Dec 2026)
 - Every SR has at least one automated test (traceability matrix) except NFR-06 (usability, needs people).
