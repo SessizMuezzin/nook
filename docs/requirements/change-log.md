@@ -157,4 +157,4 @@ requirement for a resource category"*. We implemented both parts as separate req
 | Implementation | Branch `NOOK-37-end-now-reason`; RED `36489d7` → GREEN `cc35955` → REFACTOR `e172852`; evidence `evidence/tdd/kit-K7b` |
 | Revised tests | New: `EndNowReasonApiIT` (4: missing reason 422, owner without reason 200, 200-char reason accepted, 201-char reason 422). Changed: `ReservationEndNowTest.staffMayEndSomeoneElsesBooking` now passes a reason and asserts `closedReason`. Replaced: none |
 | Regression | Full `./mvnw -B verify` after GREEN: 89 unit + 91 integration/acceptance, 0 failures (1 PostgreSQL test skipped without Docker), coverage gate met |
-| Status | Implemented on branch `NOOK-37-end-now-reason` |
+| Status | Implemented (PR #36, 19 Dec 2026), in release **v1.0.0** |

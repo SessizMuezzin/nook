@@ -31,17 +31,24 @@ automatically** and exit with status 1.
 tools/deploy.sh "$(cat .deploy/previous)"      # or name the tag: tools/deploy.sh ghcr.io/<owner>/nook:v0.1.0
 ```
 Then `tools/smoke.sh`. The rehearsal of the whole path is the **Rollback drill** workflow
-(GitHub → Actions → *Rollback drill* → Run workflow, inputs current `v0.3.0`, previous `v0.2.0` – or `v0.2.0` / `v0.1.0`):
+(GitHub → Actions → *Rollback drill* → Run workflow, inputs current `v1.0.0`, previous an older image such as `sha-2ad7368`):
 deploy previous → create a booking → upgrade → simulate a failed release → automatic rollback → manual
 rollback → booking still present at every step.
 
 **Drill run on GitHub (15 Dec 2026):** [run 49411962294](https://github.com/SessizMuezzin/nook/actions/runs/49411962294),
 previous `sha-2ad7368` (main after PR #28, schema V4) → current `sha-38dd780` (main after PR #29, adds V5
 `rejection_reason`): upgrade kept the booking, the broken release was detected and rolled back automatically
-after 73 s, and the older release started on the V5 schema – **passed**. Log: `../../evidence/operations/rollback-drill-2026-12-15.log`.
+after 73 s, and the older release started on the V5 schema – **passed**. Log: `../../evidence/operations/rollback-drill-2026-12-15.txt`.
 The images of the tags `v0.1.0`…`v0.3.0` were never published (their release runs failed on DEF-13), so the
-drill used the `sha-…` images that every main run pushes. The final release tag will be pushed after DEF-13/DEF-14
-are fixed, so its image exists and the drill can use it.
+drill used the `sha-…` images that every main run pushes.
+
+**Drill with the final release (19 Dec 2026, 21:38 UTC):** [run 50542949852](https://github.com/SessizMuezzin/nook/actions/runs/50542949852),
+previous `sha-2ad7368` (schema V4) → current `v1.0.0` (schema V5, image pushed by the release run
+[50542493818](https://github.com/SessizMuezzin/nook/actions/runs/50542493818)): upgrade healthy after 14 s with the
+booking kept; the broken release was detected and rolled back automatically after 75 s; the older release started
+on the V5 schema and still showed the booking – **passed**. Log: `../../evidence/operations/rollback-drill-v1.0.0.txt`.
+Note: the image reports `app.version = v1.0.0`; the Maven project version inside it (`build.version`) was left at
+0.3.0 – the release is identified by the tag and the image tag.
 
 ## Data compatibility on rollback
 The database volume is **kept**. Migrations are expand-only (ADR-005) and old versions ignore newer

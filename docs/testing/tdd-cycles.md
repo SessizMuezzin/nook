@@ -7,11 +7,12 @@ raw Maven output. It is committed **in the same commit** as the code it describe
 hash below is the revision that produced the output. Red revisions are kept on their branches and
 merged with merge commits (never squashed), so they stay reachable from `main`.
 
-**Authorship.** All cycles below (1–16) were produced with an AI assistant (Claude) and committed from
-Muhammet Gülden's account; every commit carries a `Co-Authored-By: Claude` trailer. Cycles 10–13 are
-the kits M-1…M-4, implemented by the AI at the team's request – they are therefore **not** the members'
-own cycles. The course requires every member to own one identifiable cycle: see the new kits K-5…K-8 in
-`member-tdd-kits.md`.
+**Authorship.** Cycles 1–17, 20 and 21 were produced with an AI assistant (Claude) and committed from
+Muhammet Gülden's account; every commit carries a `Co-Authored-By: Claude` trailer. Cycles 10–13 are the
+kits M-1…M-4, implemented by the AI at the team's request, so they are **not** the members' own cycles.
+Each member's own cycle (`member-tdd-kits.md`): Muhammet K-5 (cycle 17, with Claude), Sinem K-6 (cycle 18,
+with Claude), Umut K-8 (cycle 19, with Gemini), Sema K-7b (cycle 22, with Gemini). Sema's K-7 was written
+code-first and is not counted as a cycle; cycle 21 is its follow-up, done by Claude.
 
 | # | Work item | Requirement | Test | RED commit (result) | GREEN commit (result) | REFACTOR | Committed by |
 |---|---|---|---|---|---|---|---|
@@ -37,7 +38,6 @@ own cycles. The course requires every member to own one identifiable cycle: see 
 | 20 | NOOK-29 | SR-08, SR-28 (review of PR #26) | BlockHorizonApiIT | `60f27b0` (6 run, 1 failed) | `695c65e` (6 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
 | 21 | NOOK-24 | SR-29 (CR-09, follow-up of kit K-7) | LabApprovalApiIT | `61aea9d` (8 run, 1 failed) | `a1c7bb2` (8 run, 0 failed) | no refactor – see refactor.md | SessizMuezzin (AI-assisted: Claude) |
 | 22 | NOOK-37 | SR-30 (CR-10, kit K-7b) | EndNowReasonApiIT | `36489d7` (1 run, 1 failed) | `cc35955` (1 run, 0 failed) | `e172852` (4 run, 0 failed) | semacakici994-pixel (AI-assisted: Gemini (Antigravity)) |
-| K-5..K-8 | NOOK-22..25 | see kits | see kits | *to be done by each member* | | | each member |
 
 ## Why each red run shows missing behaviour
 

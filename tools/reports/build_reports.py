@@ -1,6 +1,8 @@
 """Builds the week-3 progress report and the final report (Word) from the repository.
 
-    python tools/reports/build_reports.py            -> docs/reports/*.docx
+    python tools/reports/build_full_report.py        -> docs/reports/Nook-Final-Report.docx (+ -TR.docx)
+    python tools/reports/build_reports.py short      -> the earlier short final report
+    python tools/reports/build_reports.py all        -> also the week-3 progress report
 
 Yellow boxes are placeholders the team fills in (meeting screenshots, client answers, CI run links).
 """
@@ -109,6 +111,14 @@ MEETINGS = {
         "date": "10 Dec 2026, 20:25 (online, Google Meet)",
         "participants": "Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4",
     },
+    "Weeks 5–6": {
+        "images": ["weeks-5-6-meeting-2026-12-16-a.jpg", "weeks-5-6-board-2026-12-16.png"],
+        "date": "16 Dec 2026, 21:31 (online, Google Meet)",
+        "participants": "Muhammet Gülden, Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4",
+        "type": "team meeting with demo",
+        "decisions": "Presentation and remaining tasks discussed; owners and dates from the task plan "
+                     "(usability test, client answers, validation review, independent setup, final package)",
+    },
 }
 
 
@@ -124,7 +134,8 @@ def screenshot_slot(d, title, hint):
         cap.runs[0].italic = True
         cap.runs[0].font.size = Pt(9)
         table(d, ["Date", "Participants", "Type", "Decisions / actions"],
-              [[m["date"], m["participants"], "team meeting", "[FILL]"]],
+              [[m["date"], m["participants"], m.get("type", "team meeting"),
+                m.get("decisions", "no written notes were kept")]],
               [2.5, 4, 4, 6.5])
         return
     t = d.add_table(rows=1, cols=1)
@@ -156,7 +167,7 @@ def image(d, name, caption, width=15):
         c.runs[0].font.size = Pt(9)
 
 
-def cover(d, title, subtitle):
+def cover(d, title, subtitle, final=False):
     d.add_paragraph()
     h = d.add_heading(title, 0)
     h.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -167,9 +178,15 @@ def cover(d, title, subtitle):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     table(d, ["Member", "Student no.", "Kanban role"], [list(m) for m in TEAM], [6, 4, 5])
     para(d, "Method: Kanban (with XP practices: test-first, pairing on the rule core).")
-    para(d, "Repository: ", None).add_run("[FILL: GitHub URL]").font.highlight_color = WD_COLOR_INDEX.YELLOW
-    para(d, "Board: ", None).add_run("[FILL: GitHub Projects / Jira URL]").font.highlight_color = WD_COLOR_INDEX.YELLOW
-    para(d, "Instructor access to repository and board: ", None).add_run("[FILL: granted on … / not requested]").font.highlight_color = WD_COLOR_INDEX.YELLOW
+    if final:
+        para(d, "Repository: https://github.com/SessizMuezzin/nook (public)")
+        para(d, "Board: Jira project NOOK, https://nook-swe.atlassian.net")
+        para(d, "Instructor access: the repository is public since 20 Dec 2026, so no account is needed; "
+                "access to the Jira board is given on request.")
+    else:
+        para(d, "Repository: ", None).add_run("[FILL: GitHub URL]").font.highlight_color = WD_COLOR_INDEX.YELLOW
+        para(d, "Board: ", None).add_run("[FILL: GitHub Projects / Jira URL]").font.highlight_color = WD_COLOR_INDEX.YELLOW
+        para(d, "Instructor access to repository and board: ", None).add_run("[FILL: granted on … / not requested]").font.highlight_color = WD_COLOR_INDEX.YELLOW
 
 
 def ai_statement(d):
@@ -298,20 +315,37 @@ def progress_report():
 
 
 # ---------------------------------------------------------------------------------------------
+# Results of release v1.0.0, copied from the local `mvnw verify`, the GitHub Actions runs and
+# tools/flow_metrics.py on 20 Dec 2026 (sources in docs/evidence-index.md).
+R = {
+    "unit": "89", "it": "94",
+    "cov_domain": "99.2 %", "cov_service": "98.0 %",
+    "image": "ghcr.io/sessizmuezzin/nook:v1.0.0 (and sha-fed27be)", "run": "GitHub Actions run 50542493818 (19 Dec 2026): build, 89 unit + 94 integration tests, image, deploy, smoke and acceptance – all green", "deploy": "healthy after 29 s (limit 90 s)", "accept": "smoke test + 5 acceptance tests (AS-1…AS-3, NFR-01) passed in run 50542493818", "drill": "run 50542949852 (19 Dec 2026): sha-2ad7368 → v1.0.0 → broken release rolled back automatically after 75 s → back to sha-2ad7368; booking kept – passed",
+    "merged": "37", "median_wait": "1.9 h", "median_cycle": "18.3 h",
+    "throughput": "28 PRs in week 50, 9 in week 51", "flow_date": "19 Dec 2026",
+}
+
+
 def final_report():
     d = new_doc()
-    cover(d, "Nook", "Final report – project week 6")
-    para(d, "Release for assessment: ", None).add_run("v0.3.0 (tag), source revision "
-                                                     f"{git('rev-parse', '--short', 'v0.3.0')} – [FILL: or the newer tag if members' cycles are released]")
-    para(d, "Evidence index: docs/evidence-index.md (maps every rubric item to its evidence).")
+    cover(d, "Nook", "Final report – project week 6", final=True)
+    para(d, "Release for assessment: ", None).add_run(
+        f"v1.0.0 (tag), source revision {git('rev-parse', '--short', 'v1.0.0^{commit}')}, "
+        f"image {R['image']}")
+    para(d, "Evidence index: docs/evidence-index.md (maps every rubric item to its evidence). "
+            "All numbers below come from the repository, GitHub Actions or tools/flow_metrics.py.")
 
     d.add_heading("1. Product scope", 1)
-    para(d, "Delivered: availability grid; booking with twelve rules (overlap, opening hours, duration, grid, not in the "
-            "past, 14-day horizon, daily quota, lab approval, group size, closed rooms, one place at a time, lapse of "
-            "undecided lab requests); cancel (staff give a reason) and end-now; my bookings; desk day overview, "
-            "maintenance blocks and lab approvals; sign-in with two roles; health/info endpoints; Docker package.")
-    para(d, "Deferred (explicitly): recurring bookings, reminders, no-show penalty. Out of scope: university SSO, real "
-            "calendars, door hardware, real personal data.")
+    para(d, "Delivered: availability grid; booking with the rules SR-03…SR-30 (overlap, opening hours 08:00–22:00, "
+            "30–180 min on a 30-min grid, not in the past, 14-day horizon, 240-min daily quota, lab approval, group "
+            "size, closed rooms, one place at a time, lapse of undecided lab requests, at most 2 pending lab "
+            "requests); cancel and end-now (desk staff give a reason when they act on someone else's booking); my "
+            "bookings; desk day overview, maintenance blocks (at most 14 days ahead, a started block cannot be "
+            "deleted) and lab approvals with a mandatory rejection reason; sign-in with two roles; health/info "
+            "endpoints; Docker package.")
+    para(d, "Deferred (explicitly, confirmed by the client on 17 Dec 2026): no-show tracking and e-mail/notifications "
+            "(Q-05), recurring bookings. Out of scope: university SSO, real calendars, door hardware, real personal "
+            "data.")
     image(d, "ui-2-student.png", "Student view: availability grid and own bookings")
     image(d, "ui-3-desk.png", "Desk view: day overview, blocks")
 
@@ -328,53 +362,76 @@ def final_report():
     bullets(d, [
         "Exclusion constraint (proposal) replaced by a row lock – ADR-002.",
         "Both variants of the change challenge (quota and approval) were implemented, not one.",
-        "Work items NOOK-1…21 were built as a chain of branches and reached Review together (bottleneck B-1).",
-        "Kits M-1…M-4 were implemented by the AI at the team's request; members do K-5…K-8 instead.",
-        "[FILL] any further deviation (e.g. dates, members' cycles, client answers that changed a rule).",
+        "Work items NOOK-10…21 were built as a chain of branches and reached Review together (bottleneck B-1, P-4).",
+        "Kits M-1…M-4 were implemented by the AI at the team's request; the members did K-5…K-8 instead.",
+        "K-7 (Sema) was written code-first and is not counted as a TDD cycle; her own cycle is K-7b (NOOK-37).",
+        "The client sessions were not held in weeks 1–3: the role-played client answered all prepared questions in "
+        "writing on 17 Dec 2026 (GitHub issue #32), after the rules had been implemented. This is recorded, not hidden.",
+        "Pull requests #23, #30, #33 and #34 were merged without a prior member review (#30 was reviewed after the "
+        "merge) – see review-guide.md.",
     ])
 
     d.add_heading("4. Requirement changes", 1)
-    para(d, "CR-01 (daily quota) and CR-02 (lab approval) came from the instructor's change challenge; CR-03 (team rules) "
-            "and CR-04 (fixes after the independent reviews) followed. Requester, reason, original and revised criteria, "
-            "impact and regression evidence: docs/requirements/change-log.md. CR-02 and CR-04 changed implemented and "
-            "tested rules (SR-10, SR-11, SR-16); regression after each change: full suite green (57+49 after CR-01, "
-            "67+54 after CR-02, 81+70 after CR-04).")
+    para(d, "Ten change requests are recorded in docs/requirements/change-log.md with requester, reason, original and "
+            "revised criteria, impact and regression evidence. CR-01 and CR-02 are instructor requirements (the "
+            "240-min value was confirmed by the client); CR-03 and CR-05…CR-10 were accepted by the client on 17 Dec "
+            "2026; the lapse rule of CR-04 was confirmed through Q-04.")
+    table(d, ["CR", "Change", "Requester", "Rule"], [
+        ["CR-01", "daily booking quota (240 min)", "instructor (change challenge)", "SR-16"],
+        ["CR-02", "staff approval for computer labs (changed an implemented rule)", "instructor", "SR-10, SR-17, SR-18"],
+        ["CR-03", "group size, cancel reason, closed rooms, one place at a time", "team (kits M-1…M-4)", "SR-20…SR-24"],
+        ["CR-04", "fixes after the independent reviews (changed implemented rules)", "reviews", "SR-16, SR-22"],
+        ["CR-05", "at most 2 pending lab requests", "team (K-6, Sinem)", "SR-25"],
+        ["CR-07", "a started block cannot be deleted", "team (K-8, Umut)", "SR-27"],
+        ["CR-08", "blocks at most 14 days ahead", "team (K-5, Muhammet)", "SR-28"],
+        ["CR-09", "mandatory reason when rejecting a lab request", "team (K-7, Sema)", "SR-29"],
+        ["CR-10", "reason when staff end someone else's booking early", "client (17 Dec 2026)", "SR-30"],
+    ], [1.6, 8, 4.2, 3.2])
     image(d, "ui-4-lab-pending.png", "CR-02: a student's lab request waits for approval", 13)
-    image(d, "ui-6-desk-cancel-reason.png", "CR-03/NOOK-21: desk cancels with a reason; HTML in a block reason is shown as text", 13)
+    image(d, "ui-6-desk-cancel-reason.png", "CR-03: desk cancels with a reason; HTML in a block reason is shown as text", 13)
 
     d.add_heading("5. Testing outcomes", 1)
     table(d, ["Level", "Count / result"], [
-        ["Unit", "81, all green"],
-        ["Integration (API + database)", "65 green; 1 of them (PostgreSQL 17) runs only where Docker exists – CI"],
-        ["Acceptance (REST Assured, AS-1…AS-3 + NFR-01)", "5, green in build; against deployed system: [FILL CI run]"],
-        ["TDD cycles", "16 AI-assisted (incl. kits M-1…M-4) + members' own K-5…K-8: [FILL]"],
+        ["Unit", f"{R['unit']}, all green"],
+        ["Integration and acceptance in the build (API + database)",
+         f"{R['it']} run, 0 failed; locally 1 skipped (PostgreSQL 17 test needs Docker), in CI all {R['it']} ran"],
+        ["Acceptance against the deployed release (CI, PostgreSQL)", R["accept"]],
+        ["TDD cycles", "22 RED→GREEN(→REFACTOR) cycles with raw output (testing/tdd-cycles.md). Members' own: "
+                       "K-5 Muhammet (17), K-6 Sinem (18), K-8 Umut (19), K-7b Sema (22)"],
         ["Fault injection", "FI-01 lock removed → 5/5 runs fail; FI-02 quota `>=` → boundary test fails"],
-        ["Independent reviews (AI agents)", "requirements: 14 findings; code: 5 bugs + test/CI issues → all fixed in v0.3.0"],
-        ["Coverage (core)", "domain 99 %, service 99 % (gate 80 %)"],
-        ["Usability (NFR-06)", "[FILL: x of 3 participants within 2 min]"],
+        ["Independent reviews", "requirements review 1 (AI agent, 14 findings) and review 2 (Berra Söyler, classmate, "
+                                "19 Dec 2026, 7 questions → SRS 1.7); code review (AI agent): 5 bugs → fixed in v0.3.0"],
+        ["Coverage (core)", f"domain {R['cov_domain']}, service {R['cov_service']} (gate 80 %)"],
+        ["Usability (NFR-06)", "1 of 3 participants within 2 min (1:30, 2:30, 4:00) on 17 Dec 2026 → NFR-06 not met; "
+                               "the cancel step was slow for one participant"],
+        ["Defects", "DEF-01…DEF-14 logged with cause and fix (process/defect-log.md)"],
     ], [7, 10])
 
     d.add_heading("6. CI/CD, delivery and recovery", 1)
-    para(d, "Pipeline stages and evidence: docs/testing/test-strategy.md, docs/operations/runbook.md.")
-    table(d, ["Evidence", "Run / link"], [
-        ["Build + tests + coverage on main", "[FILL run URL]"],
-        ["Image pushed (sha + version tag)", "[FILL ghcr.io/…/nook:v0.2.0]"],
-        ["Deploy to test environment ≤ 90 s (NFR-04)", "[FILL seconds from job summary]"],
-        ["Smoke + acceptance against deployed release", "[FILL run URL]"],
-        ["Rollback drill v0.3.0 → v0.2.0, data kept", "[FILL run URL]"],
-        ["A real pipeline failure and its fix", "[FILL run URL, cause, fix commit – or labelled exercise]"],
-        ["Independent setup attempt", "1: AI agent, 203 s, two PowerShell commands fixed in the guide; 2 (human): [FILL]"],
-    ], [8, 9])
+    para(d, "Pipeline: build + unit/integration/acceptance tests + coverage gate → image to GitHub Container Registry → "
+            "deploy to a test environment (docker compose + PostgreSQL) → smoke and acceptance tests against the "
+            "deployed release. Details: docs/testing/test-strategy.md, docs/operations/runbook.md.")
+    table(d, ["Evidence", "Run / result"], [
+        ["Release v1.0.0: build, tests, image, deploy, acceptance", R["run"]],
+        ["Image pushed (sha + version tag)", R["image"]],
+        ["Deploy to the test environment ≤ 90 s (NFR-04)", R["deploy"]],
+        ["Rollback drill with v1.0.0, data kept", R["drill"]],
+        ["Earlier rollback drill", "run 49411962294 (15 Dec 2026) passed, automatic rollback after 73 s"],
+        ["Real pipeline failures and their fixes", "DEF-13 (`mvnw` not executable, run 48624003686 → PR #22); DEF-14 "
+                                                    "(acceptance check green without tests → fixed in PR #30)"],
+        ["Independent setup", "1: AI agent, 203 s, guide fixed to v1.1; 2: 19 Dec 2026, ~67 s on JDK 27.0.1, guide v1.2"],
+    ], [7, 10])
 
     d.add_heading("7. Unresolved limitations", 1)
     bullets(d, [
+        "NFR-06 (usability) is not met: 1 of 3 participants within 2 minutes; the cancel step is a candidate "
+        "improvement after the MVP.",
         "The quota is per student, so a group can combine its members' quotas (A-06).",
         "A lapsed lab request still shows 'pending approval' in the student's list (it no longer blocks the lab).",
         "The demo accounts are loaded in every environment – acceptable for a synthetic test environment only.",
         "Rollback below v0.2.0 cannot read PENDING_APPROVAL/REJECTED rows; pending requests must be decided first.",
-        "Quota value (240 min) and staff exemptions are assumptions until the client confirms (Q-02, Q-03).",
         "HTTP Basic sends the password on each request – production would need HTTPS.",
-        "[FILL] anything found in the final client session or usability test.",
+        "Not built (client, 17 Dec 2026): no-show tracking and notifications.",
     ])
 
     d.add_heading("8. Process learning", 1)
@@ -382,37 +439,62 @@ def final_report():
         ["P-1 UI walkthrough in DoD", "DEF-01 passed 87 green tests → page checked with screenshots on every UI change", "d30c0e9, 8ea1f68"],
         ["P-2 Fault injection", "test passed on first run → proven to fail without the lock (FI-01), reused for FI-02", "evidence/fault-injection"],
         ["P-3 Endpoint discovery in security test", "hand-written list → new CR-02 endpoints covered automatically", "SecurityNfrIT"],
-        ["P-4 Review bottleneck", "[FILL measured review wait before/after]", "flow-metrics.md"],
-        ["P-5 Independent review before release", "'verified' hid 3 defects → found by reviews, reproduced RED, fixed; DoD rule 9", "validation-review.md, cycles 14–16"],
+        ["P-4 Review bottleneck", f"stacked PRs #9–#20 waited 38.4–39.6 h → one item at a time: median review wait "
+                                  f"{R['median_wait']} over {R['merged']} merged PRs", "flow-metrics.md"],
+        ["P-5 Independent review before release", "'verified' hid 3 defects → found by reviews, reproduced RED, fixed; "
+                                                   "human review 2 on 19 Dec 2026", "validation-review.md, cycles 14–16"],
     ], [4.5, 8.5, 4])
-    fill(d, "Flow metrics at week 6 (WIP, median cycle time, throughput per week) from tools/flow_metrics.py.")
+    para(d, f"Flow at the end (tools/flow_metrics.py, {R['flow_date']}): WIP 0 open pull requests; cycle time median "
+            f"{R['median_cycle']}; review wait median {R['median_wait']}; throughput {R['throughput']}. "
+            "What we would do differently: open the client sessions in week 1 instead of answering them late, and "
+            "never merge a pull request before its review.")
 
     d.add_heading("9. Meetings and client sessions", 1)
     screenshot_slot(d, "Weeks 1–2", "Team meeting / client session in weeks 1–2")
     screenshot_slot(d, "Weeks 3–4", "Team meeting / client session in weeks 3–4")
     screenshot_slot(d, "Weeks 5–6", "Team meeting / client acceptance in weeks 5–6")
+    para(d, "Client session (role-played by Sinem Işık): written answers to I1-1…I1-10, I2-1…I2-4, Q-01…Q-06 and "
+            "CR-05…CR-10 on 17 Dec 2026 (GitHub issue #32), recorded by Sema Çakıcı in elicitation.md (PR #35). "
+            "The client accepted the MVP and named two gaps: no-show tracking and notifications.")
 
     d.add_heading("10. Contributions", 1)
+    para(d, "Counted from GitHub (pull requests merged into main; a review is an approval or a written review comment).")
     table(d, ["Member", "Role", "Own TDD cycle", "PRs reviewed", "Other contributions"], [
-        [TEAM[0][0], TEAM[0][2], "K-5 block horizon – [FILL commits]", "[FILL]", "[FILL]"],
-        [TEAM[1][0], TEAM[1][2], "K-6 pending limit – [FILL]", "[FILL]", "client role-play – [FILL]"],
-        [TEAM[2][0], TEAM[2][2], "K-7 reject reason – [FILL]", "[FILL]", "[FILL]"],
-        [TEAM[3][0], TEAM[3][2], "K-8 started block – [FILL]", "[FILL]", "[FILL]"],
-    ], [3.2, 2.8, 4, 2.5, 4.5])
+        [TEAM[0][0], TEAM[0][2], "K-5 block horizon, cycle 17 (with Claude)",
+         "#27, #28, #29, #36", "flow keeper: meetings, Jira board, merges; most code and documents with Claude"],
+        [TEAM[1][0], TEAM[1][2], "K-6 pending limit, cycle 18 (with Claude)",
+         "#1–#8, #21, #22, #24–#26, #31, #35", "client role and written client session; usability test (PR #33)"],
+        [TEAM[2][0], TEAM[2][2], "K-7b end-now reason, cycle 22 (with Gemini); K-7 code-first",
+         "#16–#20, #38", "client session record (PR #35); validation review 2 with Berra Söyler (PR #37)"],
+        [TEAM[3][0], TEAM[3][2], "K-8 started block, cycle 19 (with Gemini)",
+         "#9–#15, #30, #37", "demo in the 16 Dec meeting; usability test observer; independent setup record (PR #38)"],
+    ], [3.2, 2.6, 4.2, 3, 4.5])
 
     d.add_heading("11. Quick-start guide", 1)
-    para(d, "Developer mode (JDK 21): mvnw.cmd verify, then mvnw.cmd spring-boot:run (Linux/macOS: ./mvnw …), open "
+    para(d, "Developer mode (JDK 21+): mvnw.cmd verify, then mvnw.cmd spring-boot:run (Linux/macOS: ./mvnw …), open "
             "http://localhost:8080. Docker mode: docker compose up -d. Accounts: ayse, mert, zeynep, emre (students), "
             "desk (staff); password nook-demo. Full guide: docs/operations/setup-guide.md.")
     para(d, "Students: pick a day, click a free start slot and an end slot, press Book. Cancel works until the start; "
-            "afterwards use End now. Desk: Day overview, Block room, Approve/Reject lab requests.")
-    ai_statement(d)
+            "afterwards use End now. Desk: Day overview, Block room, Approve/Reject lab requests; a reason is needed "
+            "when the desk cancels, ends early or rejects someone else's booking.")
+
+    d.add_heading("Use of AI assistance", 1)
+    para(d, "We used AI assistants: Claude (Anthropic) wrote most of the code, tests and first drafts of the documents; "
+            "Umut Türk and Sema Çakıcı used Gemini for their own cycles. Every test, fault injection and pipeline run "
+            "reported here is a real run whose raw output is in the repository; commits made with Claude carry a "
+            "Co-Authored-By trailer. Meetings, client answers, the usability test, review 2 and the setup attempts "
+            "were done by people; nothing was invented. Details per work item: docs/process/ai-usage.md.")
     return d
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, builder in [("Nook-Week3-Progress-Report.docx", progress_report),
-                          ("Nook-Final-Report.docx", final_report)]:
+    import sys
+    # The week-3 report was handed in already; rebuild it only on request ("all").
+    # The detailed final report (EN + TR) is built by build_full_report.py; this short version is kept for reference.
+    builders = [("Nook-Final-Report-short.docx", final_report)] if "short" in sys.argv[1:] else []
+    if "all" in sys.argv[1:]:
+        builders.insert(0, ("Nook-Week3-Progress-Report.docx", progress_report))
+    for name, builder in builders:
         builder().save(OUT / name)
         print("wrote", OUT / name)

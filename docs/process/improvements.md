@@ -44,6 +44,8 @@ the observation that triggered it and the artefact that shows the change.
 - **Result:** the queue wait disappeared once work arrived one item at a time; the remaining long wait (#29)
   is rework after review, so the next improvement target is "fewer review rounds" (smaller PRs, run
   `mvnw verify` and `tools/tdd-run.sh` before opening the PR).
+- **At the end (19 Dec 2026, 37 merged PRs):** median review wait 1.9 h (`flow-metrics.md`). New finding:
+  four PRs (#23, #30, #33, #34) were merged without a prior member review – speed must not skip the review.
 
 ## P-5 – Independent review before a release (after DEF-07…DEF-09)
 - **Before:** requirements were marked "verified" when our own tests passed. 87 → 121 green tests, coverage
@@ -57,4 +59,5 @@ the observation that triggered it and the artefact that shows the change.
   requests accepted in 5/5 runs) and fixed; plus DEF-10 (script injection) and DEF-11 (a test that could not
   fail) were found and fixed. Evidence: `../requirements/validation-review.md`,
   `reviews/ai-review-NOOK-2-to-15.md`, `defect-log.md`, release v0.3.0.
-- **Still to do:** the course asks for a human independent review (instructor / another team) – Review 2.
+- **Done 19 Dec 2026:** the human independent review (Review 2) by Berra Söyler, a classmate outside the team;
+  her seven answers led to SRS 1.7 (`../requirements/validation-review.md`, PR #37).

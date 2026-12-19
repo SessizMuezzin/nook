@@ -16,7 +16,7 @@ are not the members' own work and must not be presented as such. Use them as wor
 | M-3 | Closed room cannot be booked (SR-23, DEF-04) | NOOK-19-inactive-room | `BookingPolicyRoomOpenTest` |
 | M-4 | One student, one place at a time (SR-24) | NOOK-20-own-overlap | `OwnOverlapApiIT` (and DEF-05) |
 
-## Kits for the members' own cycles (K-5…K-8) – K-5 and K-6 done, K-7…K-8 in progress
+## Kits for the members' own cycles (K-5…K-8) – all done
 
 Each is a small, real rule that does **not** exist in the code yet (checked on 10 Dec 2026).
 
@@ -25,7 +25,7 @@ Each is a small, real rule that does **not** exist in the code yet (checked on 1
 | K-5 | Muhammet Gülden | NOOK-22 | A maintenance block may start at most 14 days ahead (like bookings) – **done 12 Dec 2026 with AI assistance** (`ai-usage.md`), SR-28 / CR-08, evidence `evidence/tdd/kit-K5` |
 | K-6 | Sinem Işık | NOOK-23 | A student may have at most 2 pending lab requests at a time – **done 12 Dec 2026 with AI assistance** (`ai-usage.md`), SR-25 / CR-05, evidence `evidence/tdd/kit-K6` |
 | K-7 | Sema Çakıcı | NOOK-24 | Staff must give a reason when rejecting a lab request – **written code-first, not counted as a TDD cycle** (`ai-usage.md`), SR-29 / CR-09; follow-up cycle by Claude in `evidence/tdd/kit-K7-reason-view`; own cycle: **NOOK-37** (SR-30 / CR-10, `evidence/tdd/kit-K7b`, AI-assisted) |
-| K-8 | Umut Türk | NOOK-25 | A block that has already started cannot be deleted |
+| K-8 | Umut Türk | NOOK-25 | A block that has already started cannot be deleted – **done 13 Dec 2026 with AI assistance (Gemini)** (`ai-usage.md`), SR-27 / CR-07, evidence `evidence/tdd/kit-K8` |
 
 ---
 

@@ -1,0 +1,553 @@
+# Rollback drill – GitHub Actions run 50542949852 (19 Dec 2026, 21:38 UTC), previous sha-2ad7368 -> current v1.0.0, raw log as downloaded from GitHub
+﻿2026-12-19T21:38:31.1998388Z Current runner version: '2.338.2'
+2026-12-19T21:38:31.2079262Z ##[group]Runner Image Provisioner
+2026-12-19T21:38:31.2080677Z Hosted Compute Agent
+2026-12-19T21:38:31.2081776Z Version: 20261207.648
+2026-12-19T21:38:31.2082885Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T21:38:31.2084144Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T21:38:31.2085362Z Worker ID: {58a2c037-61c5-4b55-aaf7-19a0dc2eb86a}
+2026-12-19T21:38:31.2086562Z Region: eastus
+2026-12-19T21:38:31.2087509Z Cloud: Azure
+2026-12-19T21:38:31.2090660Z ##[endgroup]
+2026-12-19T21:38:31.2092912Z ##[group]Operating System
+2026-12-19T21:38:31.2093650Z Ubuntu
+2026-12-19T21:38:31.2094165Z 26.04.1
+2026-12-19T21:38:31.2106758Z LTS
+2026-12-19T21:38:31.2107740Z ##[endgroup]
+2026-12-19T21:38:31.2109137Z ##[group]Runner Image
+2026-12-19T21:38:31.2110206Z Image: ubuntu-26.04
+2026-12-19T21:38:31.2111225Z Version: 20261214.36.1
+2026-12-19T21:38:31.2113467Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-19T21:38:31.2116360Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-19T21:38:31.2121778Z ##[endgroup]
+2026-12-19T21:38:31.2124152Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T21:38:31.2127515Z Contents: read
+2026-12-19T21:38:31.2153943Z Metadata: read
+2026-12-19T21:38:31.2154993Z Packages: read
+2026-12-19T21:38:31.2155943Z ##[endgroup]
+2026-12-19T21:38:31.2159509Z Secret source: Actions
+2026-12-19T21:38:31.2161050Z Cache mode: write
+2026-12-19T21:38:31.2162794Z Prepare workflow directory
+2026-12-19T21:38:31.3505114Z Prepare all required actions
+2026-12-19T21:38:31.3614415Z Getting action download info
+2026-12-19T21:38:31.6576871Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-19T21:38:31.7960581Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-19T21:38:31.9970500Z Complete job name: drill
+2026-12-19T21:38:32.0963915Z ##[group]Run actions/checkout@v4
+2026-12-19T21:38:32.0965316Z with:
+2026-12-19T21:38:32.0966052Z   repository: SessizMuezzin/nook
+2026-12-19T21:38:32.0970759Z   token: ***
+2026-12-19T21:38:32.0971231Z   ssh-strict: true
+2026-12-19T21:38:32.0971689Z   ssh-user: git
+2026-12-19T21:38:32.0972148Z   persist-credentials: true
+2026-12-19T21:38:32.0972644Z   clean: true
+2026-12-19T21:38:32.0973099Z   sparse-checkout-cone-mode: true
+2026-12-19T21:38:32.0973628Z   fetch-depth: 1
+2026-12-19T21:38:32.0974059Z   fetch-tags: false
+2026-12-19T21:38:32.0974509Z   show-progress: true
+2026-12-19T21:38:32.0974961Z   lfs: false
+2026-12-19T21:38:32.0975563Z   submodules: false
+2026-12-19T21:38:32.0976063Z   set-safe-directory: true
+2026-12-19T21:38:32.0976580Z   allow-unsafe-pr-checkout: false
+2026-12-19T21:38:32.0977456Z ##[endgroup]
+2026-12-19T21:38:32.2747287Z Syncing repository: SessizMuezzin/nook
+2026-12-19T21:38:32.2750686Z ##[group]Getting Git version info
+2026-12-19T21:38:32.2752046Z Working directory is '/home/runner/work/nook/nook'
+2026-12-19T21:38:32.2766694Z [command]/usr/bin/git version
+2026-12-19T21:38:32.2859513Z git version 2.56.1
+2026-12-19T21:38:32.2916721Z ##[endgroup]
+2026-12-19T21:38:32.2957978Z Temporarily overriding HOME='/home/runner/work/_temp/dacea943-4729-4cd8-8106-4ac4f85cdc0d' before making global git config changes
+2026-12-19T21:38:32.2960818Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T21:38:32.2962825Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nook/nook
+2026-12-19T21:38:32.3046961Z Deleting the contents of '/home/runner/work/nook/nook'
+2026-12-19T21:38:32.3049713Z ##[group]Initializing the repository
+2026-12-19T21:38:32.3050998Z [command]/usr/bin/git init /home/runner/work/nook/nook
+2026-12-19T21:38:32.3240580Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T21:38:32.3250027Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T21:38:32.3252861Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T21:38:32.3254741Z hint: call:
+2026-12-19T21:38:32.3255598Z hint:
+2026-12-19T21:38:32.3276675Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T21:38:32.3290346Z hint:
+2026-12-19T21:38:32.3291639Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T21:38:32.3293412Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T21:38:32.3294853Z hint:
+2026-12-19T21:38:32.3295716Z hint: 	git branch -m <name>
+2026-12-19T21:38:32.3296684Z hint:
+2026-12-19T21:38:32.3297879Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T21:38:32.3300258Z Initialized empty Git repository in /home/runner/work/nook/nook/.git/
+2026-12-19T21:38:32.3303494Z [command]/usr/bin/git remote add origin https://github.com/SessizMuezzin/nook
+2026-12-19T21:38:32.3449416Z ##[endgroup]
+2026-12-19T21:38:32.3470839Z ##[group]Disabling automatic garbage collection
+2026-12-19T21:38:32.3489790Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T21:38:32.3587710Z ##[endgroup]
+2026-12-19T21:38:32.3619853Z ##[group]Setting up auth
+2026-12-19T21:38:32.3630263Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T21:38:32.3634860Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T21:38:32.4199065Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T21:38:32.4222463Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T21:38:32.4532035Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T21:38:32.4575963Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T21:38:32.4894759Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T21:38:32.4949844Z ##[endgroup]
+2026-12-19T21:38:32.4951857Z ##[group]Fetching the repository
+2026-12-19T21:38:32.4957530Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fed27be591e30cdfd79571a31a33744a65cd5c69:refs/remotes/origin/main
+2026-12-19T21:38:32.9404970Z From https://github.com/SessizMuezzin/nook
+2026-12-19T21:38:32.9408327Z  * [new ref]         fed27be591e30cdfd79571a31a33744a65cd5c69 -> origin/main
+2026-12-19T21:38:32.9414950Z ##[endgroup]
+2026-12-19T21:38:32.9417427Z ##[group]Determining the checkout info
+2026-12-19T21:38:32.9420343Z ##[endgroup]
+2026-12-19T21:38:32.9423023Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T21:38:32.9486266Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T21:38:32.9529082Z ##[group]Checking out the ref
+2026-12-19T21:38:32.9532725Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-19T21:38:32.9986705Z Switched to a new branch 'main'
+2026-12-19T21:38:32.9990179Z branch 'main' set up to track 'origin/main'.
+2026-12-19T21:38:33.0014900Z ##[endgroup]
+2026-12-19T21:38:33.0074054Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T21:38:33.0106740Z fed27be591e30cdfd79571a31a33744a65cd5c69
+2026-12-19T21:38:33.0438304Z ##[group]Run echo "***" | docker login ghcr.io -u "SessizMuezzin" --password-stdin
+2026-12-19T21:38:33.0450591Z [36;1mecho "***" | docker login ghcr.io -u "SessizMuezzin" --password-stdin[0m
+2026-12-19T21:38:33.0452547Z [36;1mrepo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/nook"[0m
+2026-12-19T21:38:33.0454169Z [36;1mecho "PREV=$repo:sha-2ad7368" >> "$GITHUB_ENV"[0m
+2026-12-19T21:38:33.0455683Z [36;1mecho "CURR=$repo:v1.0.0" >> "$GITHUB_ENV"[0m
+2026-12-19T21:38:33.0457350Z [36;1mdocker pull "$repo:sha-2ad7368"[0m
+2026-12-19T21:38:33.0458755Z [36;1mdocker pull "$repo:v1.0.0"[0m
+2026-12-19T21:38:33.0501768Z shell: /usr/bin/bash -e {0}
+2026-12-19T21:38:33.0502881Z ##[endgroup]
+2026-12-19T21:38:33.4144019Z 
+2026-12-19T21:38:33.4145524Z Login Succeeded
+2026-12-19T21:38:33.4146715Z WARNING! Your credentials are stored unencrypted in '/home/runner/.docker/config.json'.
+2026-12-19T21:38:33.4149705Z Configure a credential helper to remove this warning. See
+2026-12-19T21:38:33.4151377Z https://docs.docker.com/go/credential-store/
+2026-12-19T21:38:33.4152274Z 
+2026-12-19T21:38:34.1672147Z sha-2ad7368: Pulling from sessizmuezzin/nook
+2026-12-19T21:38:34.9165051Z 567e8461a656: Pulling fs layer
+2026-12-19T21:38:34.9166394Z c2d34507a29a: Pulling fs layer
+2026-12-19T21:38:34.9177275Z 8b57624ddccb: Pulling fs layer
+2026-12-19T21:38:34.9182149Z 7665f818ddd2: Pulling fs layer
+2026-12-19T21:38:34.9188925Z e47a06f485bb: Pulling fs layer
+2026-12-19T21:38:34.9194172Z 79cdccb52d7d: Pulling fs layer
+2026-12-19T21:38:34.9197529Z 0698f24ba2b1: Pulling fs layer
+2026-12-19T21:38:35.2392989Z e47a06f485bb: Download complete
+2026-12-19T21:38:35.2439247Z 79cdccb52d7d: Download complete
+2026-12-19T21:38:35.2483992Z 0698f24ba2b1: Download complete
+2026-12-19T21:38:35.2501456Z 9450d90d4b99: Download complete
+2026-12-19T21:38:35.2532042Z 8b57624ddccb: Download complete
+2026-12-19T21:38:35.3422041Z c2d34507a29a: Download complete
+2026-12-19T21:38:35.7405703Z 7665f818ddd2: Download complete
+2026-12-19T21:38:35.9360811Z 567e8461a656: Download complete
+2026-12-19T21:38:36.2477470Z c2d34507a29a: Pull complete
+2026-12-19T21:38:37.7384795Z e47a06f485bb: Pull complete
+2026-12-19T21:38:37.7408300Z 79cdccb52d7d: Pull complete
+2026-12-19T21:38:37.7469160Z 0698f24ba2b1: Pull complete
+2026-12-19T21:38:37.7503658Z 8b57624ddccb: Pull complete
+2026-12-19T21:38:37.7523848Z 7665f818ddd2: Pull complete
+2026-12-19T21:38:38.0773849Z 567e8461a656: Pull complete
+2026-12-19T21:38:38.0779373Z Digest: sha256:47340282d9eff4c787484ea4ada510496af367c156af380532939b753abd61d0
+2026-12-19T21:38:38.0780679Z Status: Downloaded newer image for ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:38:38.0800119Z ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:38:38.8409445Z v1.0.0: Pulling from sessizmuezzin/nook
+2026-12-19T21:38:40.3821876Z 21d06aa54e54: Pulling fs layer
+2026-12-19T21:38:40.3823419Z 335dffd2aaa9: Pulling fs layer
+2026-12-19T21:38:40.3824547Z eaac6fd47335: Pulling fs layer
+2026-12-19T21:38:40.7165383Z eaac6fd47335: Download complete
+2026-12-19T21:38:40.7219050Z 05acba990a2f: Download complete
+2026-12-19T21:38:40.7219887Z 21d06aa54e54: Download complete
+2026-12-19T21:38:40.7375642Z 21d06aa54e54: Pull complete
+2026-12-19T21:38:40.8181038Z eaac6fd47335: Pull complete
+2026-12-19T21:38:40.9160538Z 335dffd2aaa9: Download complete
+2026-12-19T21:38:41.3124093Z 335dffd2aaa9: Pull complete
+2026-12-19T21:38:41.3125149Z Digest: sha256:30d9c53129c67df6d2e04ef23b1aa97bdd018db6d8a2949876811edc415f3698
+2026-12-19T21:38:41.3126549Z Status: Downloaded newer image for ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:38:41.3175759Z ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:38:41.4809393Z ##[group]Run tools/rollback_drill.sh "$PREV" "$CURR" | tee drill.log
+2026-12-19T21:38:41.4810105Z [36;1mtools/rollback_drill.sh "$PREV" "$CURR" | tee drill.log[0m
+2026-12-19T21:38:41.4863467Z shell: /usr/bin/bash -e {0}
+2026-12-19T21:38:41.4863741Z env:
+2026-12-19T21:38:41.4863983Z   PREV: ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:38:41.4864469Z   CURR: ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:38:41.4864753Z ##[endgroup]
+2026-12-19T21:38:41.7774191Z 
+2026-12-19T21:38:41.7809552Z === 1. deploy previous release ghcr.io/sessizmuezzin/nook:sha-2ad7368 (21:38:41)
+2026-12-19T21:38:41.7946353Z [deploy 21:38:41] deploying ghcr.io/sessizmuezzin/nook:sha-2ad7368 (previous: none)
+2026-12-19T21:38:42.0206130Z  Image postgres:17 Pulling 
+2026-12-19T21:38:42.3720591Z  2189c7097eed Pulling fs layer 0B
+2026-12-19T21:38:42.3722065Z  95e67d9a68c4 Pulling fs layer 0B
+2026-12-19T21:38:42.3722603Z  1782b809e72d Pulling fs layer 0B
+2026-12-19T21:38:42.3723252Z  7d197462993f Pulling fs layer 0B
+2026-12-19T21:38:42.3723744Z  0f1f6d062cef Pulling fs layer 0B
+2026-12-19T21:38:42.3724372Z  94de3baf1e1d Pulling fs layer 0B
+2026-12-19T21:38:42.3724854Z  a7fa6ac99ccd Pulling fs layer 0B
+2026-12-19T21:38:42.3731646Z  3383318ae9c4 Pulling fs layer 0B
+2026-12-19T21:38:42.3732341Z  b9658c7bf477 Pulling fs layer 0B
+2026-12-19T21:38:42.3732806Z  216fad743633 Pulling fs layer 0B
+2026-12-19T21:38:42.3733241Z  090254e1d214 Pulling fs layer 0B
+2026-12-19T21:38:42.3733662Z  c70626a1460f Pulling fs layer 0B
+2026-12-19T21:38:42.3734084Z  1e12a0b73871 Pulling fs layer 0B
+2026-12-19T21:38:42.4385029Z  1e12a0b73871 Downloading 1.049MB
+2026-12-19T21:38:42.4439959Z  c70626a1460f Download complete 0B
+2026-12-19T21:38:42.4442879Z  2189c7097eed Downloading 186B
+2026-12-19T21:38:42.4443914Z  7d197462993f Downloading 1.33kB
+2026-12-19T21:38:42.5301581Z  0f1f6d062cef Downloading 116B
+2026-12-19T21:38:42.5312550Z  94de3baf1e1d Downloading 3.146MB
+2026-12-19T21:38:42.5313694Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:42.5331178Z  216fad743633 Downloading 168B
+2026-12-19T21:38:42.5333205Z  090254e1d214 Downloading 6.171kB
+2026-12-19T21:38:42.5335326Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:42.5336271Z  95e67d9a68c4 Downloading 3.146MB
+2026-12-19T21:38:42.5379885Z  7d197462993f Download complete 0B
+2026-12-19T21:38:42.5381504Z  a7fa6ac99ccd Downloading 3.142kB
+2026-12-19T21:38:42.5388258Z  b9658c7bf477 Downloading 3.146MB
+2026-12-19T21:38:42.5390157Z  1e12a0b73871 Downloading 6.291MB
+2026-12-19T21:38:42.5390638Z  2189c7097eed Downloading 186B
+2026-12-19T21:38:42.6254959Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:42.6255816Z  95e67d9a68c4 Downloading 14.68MB
+2026-12-19T21:38:42.6260971Z  a7fa6ac99ccd Download complete 0B
+2026-12-19T21:38:42.6262017Z  b9658c7bf477 Downloading 13.63MB
+2026-12-19T21:38:42.6262808Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:42.6323732Z  2189c7097eed Download complete 0B
+2026-12-19T21:38:42.6327211Z  0f1f6d062cef Downloading 116B
+2026-12-19T21:38:42.6329197Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:42.6330133Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:42.6331010Z  216fad743633 Downloading 168B
+2026-12-19T21:38:42.6333122Z  090254e1d214 Downloading 6.171kB
+2026-12-19T21:38:42.7248031Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:42.7260235Z  95e67d9a68c4 Downloading 14.68MB
+2026-12-19T21:38:42.7261199Z  b9658c7bf477 Downloading 14.68MB
+2026-12-19T21:38:42.7261960Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:42.7318718Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:42.7319549Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:42.7320323Z  216fad743633 Downloading 168B
+2026-12-19T21:38:42.7321035Z  090254e1d214 Downloading 6.171kB
+2026-12-19T21:38:42.8245800Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:42.8246858Z  0f1f6d062cef Download complete 0B
+2026-12-19T21:38:42.8249421Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:42.8250966Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:42.8254909Z  216fad743633 Downloading 168B
+2026-12-19T21:38:42.8255433Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:42.8256016Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:42.8261605Z  b9658c7bf477 Downloading 16.78MB
+2026-12-19T21:38:42.9239228Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:43.0282369Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.0321495Z  b9658c7bf477 Downloading 16.78MB
+2026-12-19T21:38:43.0322238Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.0322819Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.0323372Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:43.0323908Z  216fad743633 Downloading 168B
+2026-12-19T21:38:43.0324418Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.0324929Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.0325440Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:43.0325944Z  216fad743633 Downloading 168B
+2026-12-19T21:38:43.0326837Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:43.0327360Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.0327892Z  b9658c7bf477 Downloading 16.78MB
+2026-12-19T21:38:43.1232255Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:43.1234452Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.1243251Z  b9658c7bf477 Downloading 38.8MB
+2026-12-19T21:38:43.1244250Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.1248817Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.1249576Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:43.1250069Z  090254e1d214 Download complete 0B
+2026-12-19T21:38:43.2243394Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.2246801Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:43.2247809Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:43.2248734Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.2249436Z  b9658c7bf477 Downloading 38.8MB
+2026-12-19T21:38:43.2250102Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.3246857Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.3247757Z  3383318ae9c4 Downloading 1.262MB
+2026-12-19T21:38:43.3248552Z  1782b809e72d Downloading 1.312MB
+2026-12-19T21:38:43.3249107Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.3249514Z  b9658c7bf477 Downloading 38.8MB
+2026-12-19T21:38:43.3250728Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.4239702Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.4262521Z  216fad743633 Download complete 0B
+2026-12-19T21:38:43.4271956Z  1782b809e72d Download complete 0B
+2026-12-19T21:38:43.4273447Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.4274198Z  b9658c7bf477 Downloading 49.28MB
+2026-12-19T21:38:43.4274641Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.5247714Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.5248642Z  b9658c7bf477 Downloading 72.35MB
+2026-12-19T21:38:43.5249136Z  1e12a0b73871 Downloading 8.208MB
+2026-12-19T21:38:43.5249674Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.5254064Z  3383318ae9c4 Download complete 0B
+2026-12-19T21:38:43.6242882Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.6244025Z  b9658c7bf477 Downloading 73.4MB
+2026-12-19T21:38:43.6246300Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.7244869Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.7246969Z  b9658c7bf477 Downloading 96.47MB
+2026-12-19T21:38:43.7275130Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.8241361Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.8242619Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.8243084Z  b9658c7bf477 Downloading 113.2MB
+2026-12-19T21:38:43.9260601Z  94de3baf1e1d Downloading 6.443MB
+2026-12-19T21:38:43.9268655Z  95e67d9a68c4 Downloading 29.93MB
+2026-12-19T21:38:43.9269485Z  b9658c7bf477 Downloading 114.3MB
+2026-12-19T21:38:43.9283639Z  1e12a0b73871 Download complete 0B
+2026-12-19T21:38:44.0242018Z  53f7c8696829 Downloading 6.125MB
+2026-12-19T21:38:44.0246684Z  94de3baf1e1d Download complete 0B
+2026-12-19T21:38:44.0247579Z  0b6832846e5f Downloading 52.15kB
+2026-12-19T21:38:44.0252664Z  95e67d9a68c4 Download complete 0B
+2026-12-19T21:38:44.0254021Z  b9658c7bf477 Downloading 120.3MB
+2026-12-19T21:38:44.0443781Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.1237604Z  b9658c7bf477 Downloading 120.3MB
+2026-12-19T21:38:44.1240409Z  53f7c8696829 Downloading 6.125MB
+2026-12-19T21:38:44.1241312Z  0b6832846e5f Downloading 52.15kB
+2026-12-19T21:38:44.1409832Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.2234293Z  b9658c7bf477 Downloading 120.3MB
+2026-12-19T21:38:44.2234959Z  53f7c8696829 Downloading 6.125MB
+2026-12-19T21:38:44.2235537Z  0b6832846e5f Downloading 52.15kB
+2026-12-19T21:38:44.2450726Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.3240222Z  0b6832846e5f Downloading 52.15kB
+2026-12-19T21:38:44.3240914Z  b9658c7bf477 Downloading 120.3MB
+2026-12-19T21:38:44.3241517Z  53f7c8696829 Downloading 6.125MB
+2026-12-19T21:38:44.3507743Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.4250796Z  53f7c8696829 Downloading 6.125MB
+2026-12-19T21:38:44.4755987Z  b9658c7bf477 Downloading 120.3MB
+2026-12-19T21:38:44.4756367Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.5243263Z  b9658c7bf477 Downloading 120.3MB
+2026-12-19T21:38:44.5246683Z  53f7c8696829 Downloading 6.125MB
+2026-12-19T21:38:44.5252933Z  0b6832846e5f Download complete 0B
+2026-12-19T21:38:44.5589106Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.6230030Z  b9658c7bf477 Download complete 0B
+2026-12-19T21:38:44.6235615Z  53f7c8696829 Download complete 0B
+2026-12-19T21:38:44.6464244Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.7473554Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.8491313Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:44.9509138Z  95e67d9a68c4 Extracting 1B
+2026-12-19T21:38:45.0532994Z  95e67d9a68c4 Extracting 2B
+2026-12-19T21:38:45.1510116Z  95e67d9a68c4 Extracting 2B
+2026-12-19T21:38:45.2519123Z  95e67d9a68c4 Extracting 2B
+2026-12-19T21:38:45.3531211Z  95e67d9a68c4 Extracting 2B
+2026-12-19T21:38:45.4271555Z  7d197462993f Pull complete 0B
+2026-12-19T21:38:45.4463202Z  94de3baf1e1d Extracting 1B
+2026-12-19T21:38:45.4493157Z  95e67d9a68c4 Pull complete 0B
+2026-12-19T21:38:45.5417657Z  94de3baf1e1d Pull complete 0B
+2026-12-19T21:38:45.6391719Z  3383318ae9c4 Pull complete 0B
+2026-12-19T21:38:45.6411252Z  1e12a0b73871 Extracting 1B
+2026-12-19T21:38:45.7442222Z  1e12a0b73871 Extracting 1B
+2026-12-19T21:38:45.8403747Z  1782b809e72d Extracting 1B
+2026-12-19T21:38:45.8428534Z  1e12a0b73871 Pull complete 0B
+2026-12-19T21:38:45.9271076Z  a7fa6ac99ccd Pull complete 0B
+2026-12-19T21:38:45.9344758Z  0f1f6d062cef Pull complete 0B
+2026-12-19T21:38:45.9392996Z  1782b809e72d Pull complete 0B
+2026-12-19T21:38:45.9413981Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.0376442Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.1360847Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.2368024Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.3352575Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.4400023Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.5414856Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.6341842Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.7388644Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.8334980Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:46.9363403Z  b9658c7bf477 Extracting 1B
+2026-12-19T21:38:47.0337717Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.1342461Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.2398582Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.3359697Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.4343905Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.5355404Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.6373978Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.7333334Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.8366193Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:47.9355891Z  b9658c7bf477 Extracting 2B
+2026-12-19T21:38:48.0368732Z  b9658c7bf477 Extracting 3B
+2026-12-19T21:38:48.1390057Z  b9658c7bf477 Extracting 3B
+2026-12-19T21:38:48.2343231Z  b9658c7bf477 Extracting 3B
+2026-12-19T21:38:48.3374233Z  b9658c7bf477 Extracting 3B
+2026-12-19T21:38:48.4369860Z  b9658c7bf477 Extracting 3B
+2026-12-19T21:38:48.5353546Z  b9658c7bf477 Extracting 3B
+2026-12-19T21:38:48.6146045Z  c70626a1460f Pull complete 0B
+2026-12-19T21:38:48.6158965Z  2189c7097eed Pull complete 0B
+2026-12-19T21:38:48.6180505Z  090254e1d214 Pull complete 0B
+2026-12-19T21:38:48.6201050Z  216fad743633 Pull complete 0B
+2026-12-19T21:38:48.6219903Z  b9658c7bf477 Pull complete 0B
+2026-12-19T21:38:48.6233655Z  Image postgres:17 Pulled 
+2026-12-19T21:38:48.6912889Z  Network nook_default Creating 
+2026-12-19T21:38:48.7438614Z  Network nook_default Created 
+2026-12-19T21:38:48.7443040Z  Volume nook_nook-db Creating 
+2026-12-19T21:38:48.7458560Z  Volume nook_nook-db Created 
+2026-12-19T21:38:48.7469350Z  Container nook-db-1 Creating 
+2026-12-19T21:38:51.5955814Z  Container nook-db-1 Created 
+2026-12-19T21:38:51.5956733Z  Container nook-app-1 Creating 
+2026-12-19T21:38:51.6431002Z  Container nook-app-1 Created 
+2026-12-19T21:38:51.6744444Z  Container nook-db-1 Starting 
+2026-12-19T21:38:51.8899388Z  Container nook-db-1 Started 
+2026-12-19T21:38:51.8899927Z  Container nook-db-1 Waiting 
+2026-12-19T21:38:55.3923096Z  Container nook-db-1 Healthy 
+2026-12-19T21:38:55.3924082Z  Container nook-app-1 Starting 
+2026-12-19T21:38:55.5923269Z  Container nook-app-1 Started 
+2026-12-19T21:39:08.1150553Z [deploy 21:39:08] healthy: ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:39:08.1169131Z OK
+2026-12-19T21:39:08.1547610Z {"app":{"revision":"2ad7368b9e9dc67cadc774a678b8b2459a2d4944","version":"sha-2ad7368"},"build":{"artifact":"nook","name":"nook","time":"1980-02-01T00:00:00Z","version":"0.3.0","group":"edu.cbu.swe"}}
+2026-12-19T21:39:08.7624603Z {"id":1,"roomCode":"A-2","owner":"ayse","start":"2026-12-23T10:00:00","end":"2026-12-23T11:00:00","status":"ACTIVE","closedAt":null,"closedBy":null,"closedReason":null,"decidedBy":null}
+2026-12-19T21:39:08.9158840Z OK
+2026-12-19T21:39:08.9159102Z 
+2026-12-19T21:39:08.9198896Z === 2. upgrade to current release ghcr.io/sessizmuezzin/nook:v1.0.0 (data must survive) (21:39:08)
+2026-12-19T21:39:08.9333724Z [deploy 21:39:08] deploying ghcr.io/sessizmuezzin/nook:v1.0.0 (previous: ghcr.io/sessizmuezzin/nook:sha-2ad7368)
+2026-12-19T21:39:09.0876727Z  Container nook-db-1 Running 
+2026-12-19T21:39:09.0879589Z  Container nook-app-1 Recreate 
+2026-12-19T21:39:09.3625286Z  Container nook-app-1 Recreated 
+2026-12-19T21:39:09.3903059Z  Container nook-db-1 Waiting 
+2026-12-19T21:39:09.8923775Z  Container nook-db-1 Healthy 
+2026-12-19T21:39:09.8930007Z  Container nook-app-1 Starting 
+2026-12-19T21:39:10.0746238Z  Container nook-app-1 Started 
+2026-12-19T21:39:22.7804022Z [deploy 21:39:22] healthy: ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:39:22.7896792Z OK
+2026-12-19T21:39:22.8286400Z {"app":{"revision":"fed27be591e30cdfd79571a31a33744a65cd5c69","version":"v1.0.0"},"build":{"artifact":"nook","name":"nook","time":"1980-02-01T00:00:00Z","version":"0.3.0","group":"edu.cbu.swe"}}
+2026-12-19T21:39:23.7442590Z OK
+2026-12-19T21:39:23.7447651Z 
+2026-12-19T21:39:23.7520368Z === 3. CONTROLLED FAILURE: deploy current release with a broken database URL (21:39:23)
+2026-12-19T21:39:23.7790377Z [deploy 21:39:23] deploying ghcr.io/sessizmuezzin/nook:v1.0.0 (previous: ghcr.io/sessizmuezzin/nook:v1.0.0)
+2026-12-19T21:39:23.9970699Z  Container nook-db-1 Running 
+2026-12-19T21:39:23.9976235Z  Container nook-app-1 Recreate 
+2026-12-19T21:39:24.3212284Z  Container nook-app-1 Recreated 
+2026-12-19T21:39:24.3494352Z  Container nook-db-1 Waiting 
+2026-12-19T21:39:24.8512275Z  Container nook-db-1 Healthy 
+2026-12-19T21:39:24.8513080Z  Container nook-app-1 Starting 
+2026-12-19T21:39:25.0163249Z  Container nook-app-1 Started 
+2026-12-19T21:40:25.7889636Z [deploy 21:40:25] health check FAILED for ghcr.io/sessizmuezzin/nook:v1.0.0; app log tail:
+2026-12-19T21:40:25.8682032Z app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8690155Z app-1  | 	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8693338Z app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8695890Z app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8698467Z app-1  | 	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:309) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8699804Z app-1  | 	... 15 common frames omitted
+2026-12-19T21:40:25.8701413Z app-1  | Caused by: org.flywaydb.core.internal.exception.sqlExceptions.FlywaySqlUnableToConnectToDbException: Unable to obtain connection from database: FATAL: database "does_not_exist" does not exist
+2026-12-19T21:40:25.8703289Z app-1  | ------------------------------------------------------------------------------------------
+2026-12-19T21:40:25.8704512Z app-1  | SQL State  : 3D000
+2026-12-19T21:40:25.8705096Z app-1  | Error Code : 0
+2026-12-19T21:40:25.8705779Z app-1  | Message    : FATAL: database "does_not_exist" does not exist
+2026-12-19T21:40:25.8706532Z app-1  | 
+2026-12-19T21:40:25.8707535Z app-1  | 	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:78) ~[flyway-core-12.4.0.jar!/:na]
+2026-12-19T21:40:25.8709748Z app-1  | 	at org.flywaydb.core.internal.jdbc.JdbcConnectionFactory.<init>(JdbcConnectionFactory.java:76) ~[flyway-core-12.4.0.jar!/:na]
+2026-12-19T21:40:25.8718876Z app-1  | 	at org.flywaydb.core.FlywayExecutor.init(FlywayExecutor.java:275) ~[flyway-core-12.4.0.jar!/:na]
+2026-12-19T21:40:25.8726048Z app-1  | 	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:120) ~[flyway-core-12.4.0.jar!/:na]
+2026-12-19T21:40:25.8729229Z app-1  | 	at org.flywaydb.core.Flyway.migrate(Flyway.java:181) ~[flyway-core-12.4.0.jar!/:na]
+2026-12-19T21:40:25.8732362Z app-1  | 	at org.springframework.boot.flyway.autoconfigure.FlywayMigrationInitializer.afterPropertiesSet(FlywayMigrationInitializer.java:55) ~[spring-boot-flyway-4.1.3.jar!/:4.1.3]
+2026-12-19T21:40:25.8735310Z app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1862) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8737987Z app-1  | 	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1811) ~[spring-beans-7.0.11.jar!/:7.0.11]
+2026-12-19T21:40:25.8739816Z app-1  | 	... 22 common frames omitted
+2026-12-19T21:40:25.8740797Z app-1  | Caused by: org.postgresql.util.PSQLException: FATAL: database "does_not_exist" does not exist
+2026-12-19T21:40:25.8742428Z app-1  | 	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2993) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8744260Z app-1  | 	at org.postgresql.core.v3.QueryExecutorImpl.readStartupMessages(QueryExecutorImpl.java:3118) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8745998Z app-1  | 	at org.postgresql.core.v3.QueryExecutorImpl.<init>(QueryExecutorImpl.java:251) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8747706Z app-1  | 	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:398) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8750252Z app-1  | 	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8752090Z app-1  | 	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8753465Z app-1  | 	at org.postgresql.Driver.makeConnection(Driver.java:437) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8754723Z app-1  | 	at org.postgresql.Driver.connect(Driver.java:305) ~[postgresql-42.7.14.jar!/:42.7.14]
+2026-12-19T21:40:25.8756286Z app-1  | 	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8757693Z app-1  | 	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8759309Z app-1  | 	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8760930Z app-1  | 	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8762425Z app-1  | 	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8763835Z app-1  | 	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8765391Z app-1  | 	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111) ~[HikariCP-7.0.2.jar!/:na]
+2026-12-19T21:40:25.8767255Z app-1  | 	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:73) ~[flyway-core-12.4.0.jar!/:na]
+2026-12-19T21:40:25.8768897Z app-1  | 	... 29 common frames omitted
+2026-12-19T21:40:25.8769541Z app-1  | 
+2026-12-19T21:40:25.8790790Z [deploy 21:40:25] rolling back to ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:40:26.0323955Z  Container nook-db-1 Running 
+2026-12-19T21:40:26.0324914Z  Container nook-app-1 Recreate 
+2026-12-19T21:40:26.0949144Z  Container nook-app-1 Recreated 
+2026-12-19T21:40:26.1209278Z  Container nook-db-1 Waiting 
+2026-12-19T21:40:26.6228415Z  Container nook-db-1 Healthy 
+2026-12-19T21:40:26.6231159Z  Container nook-app-1 Starting 
+2026-12-19T21:40:26.7909153Z  Container nook-app-1 Started 
+2026-12-19T21:40:38.3049643Z [deploy 21:40:38] rollback healthy: ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:40:38.3099287Z deploy.sh reported the failure and rolled back after 75 s
+2026-12-19T21:40:38.3319927Z {"groups":["liveness","readiness"],"status":"UP"}OK
+2026-12-19T21:40:38.3348814Z 
+2026-12-19T21:40:38.8190162Z OK
+2026-12-19T21:40:38.8218893Z 
+2026-12-19T21:40:38.8249457Z === 4. manual rollback to previous release ghcr.io/sessizmuezzin/nook:sha-2ad7368 (older code on the newer schema) (21:40:38)
+2026-12-19T21:40:38.8420241Z [deploy 21:40:38] deploying ghcr.io/sessizmuezzin/nook:sha-2ad7368 (previous: ghcr.io/sessizmuezzin/nook:v1.0.0)
+2026-12-19T21:40:39.0666110Z  Container nook-db-1 Running 
+2026-12-19T21:40:39.0679374Z  Container nook-app-1 Recreate 
+2026-12-19T21:40:39.3690991Z  Container nook-app-1 Recreated 
+2026-12-19T21:40:39.3953659Z  Container nook-db-1 Waiting 
+2026-12-19T21:40:39.8972682Z  Container nook-db-1 Healthy 
+2026-12-19T21:40:39.8973912Z  Container nook-app-1 Starting 
+2026-12-19T21:40:40.0624526Z  Container nook-app-1 Started 
+2026-12-19T21:40:52.6052644Z [deploy 21:40:52] healthy: ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:40:52.6069636Z OK
+2026-12-19T21:40:52.6399003Z {"app":{"revision":"2ad7368b9e9dc67cadc774a678b8b2459a2d4944","version":"sha-2ad7368"},"build":{"artifact":"nook","name":"nook","time":"1980-02-01T00:00:00Z","version":"0.3.0","group":"edu.cbu.swe"}}
+2026-12-19T21:40:53.0729596Z OK
+2026-12-19T21:40:53.0747526Z 
+2026-12-19T21:40:53.0748433Z ROLLBACK DRILL PASSED
+2026-12-19T21:40:53.0807478Z ##[group]Run { echo '```'; cat drill.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+2026-12-19T21:40:53.0808940Z [36;1m{ echo '```'; cat drill.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-19T21:40:53.0809805Z [36;1mdocker compose logs --no-color > drill-app-logs.txt 2>&1 || true[0m
+2026-12-19T21:40:53.0864525Z shell: /usr/bin/bash -e {0}
+2026-12-19T21:40:53.0864951Z env:
+2026-12-19T21:40:53.0865355Z   PREV: ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:40:53.0865919Z   CURR: ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:40:53.0866395Z ##[endgroup]
+2026-12-19T21:40:53.2111015Z ##[group]Run actions/upload-artifact@v4
+2026-12-19T21:40:53.2111324Z with:
+2026-12-19T21:40:53.2111529Z   name: rollback-drill
+2026-12-19T21:40:53.2111790Z   path: drill.log
+drill-app-logs.txt
+
+2026-12-19T21:40:53.2112074Z   if-no-files-found: warn
+2026-12-19T21:40:53.2112308Z   compression-level: 6
+2026-12-19T21:40:53.2112521Z   overwrite: false
+2026-12-19T21:40:53.2112735Z   include-hidden-files: false
+2026-12-19T21:40:53.2112972Z env:
+2026-12-19T21:40:53.2113199Z   PREV: ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:40:53.2113521Z   CURR: ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:40:53.2113794Z ##[endgroup]
+2026-12-19T21:40:53.4400361Z (node:4706) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-19T21:40:53.4419388Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-19T21:40:53.4700143Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-19T21:40:53.4739618Z The least common ancestor is /home/runner/work/nook/nook. This will be the root directory of the artifact
+2026-12-19T21:40:53.4758904Z With the provided path, there will be 2 files uploaded
+2026-12-19T21:40:53.4799387Z Artifact name is valid!
+2026-12-19T21:40:53.4800074Z Root directory input is valid!
+2026-12-19T21:40:53.6794383Z Beginning upload of artifact content to blob storage
+2026-12-19T21:40:53.7114342Z (node:4706) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-19T21:40:53.7520926Z Uploaded bytes 5040
+2026-12-19T21:40:53.7726325Z Finished uploading artifact content to blob storage!
+2026-12-19T21:40:53.7741608Z SHA256 digest of uploaded artifact zip is 04bd44f106b3e164e93cf5fe8a9b452878c0f2de4e45c27107e4b8d3b4557713
+2026-12-19T21:40:53.7749200Z Finalizing artifact upload
+2026-12-19T21:40:54.0822176Z Artifact rollback-drill.zip successfully finalized. Artifact ID 17332021750
+2026-12-19T21:40:54.0823745Z Artifact rollback-drill has been successfully uploaded! Final size is 5040 bytes. Artifact ID is 17332021750
+2026-12-19T21:40:54.0832006Z Artifact download URL: https://github.com/SessizMuezzin/nook/actions/runs/50542949852/artifacts/17332021750
+2026-12-19T21:40:54.0972249Z ##[group]Run docker compose down -v
+2026-12-19T21:40:54.0972603Z [36;1mdocker compose down -v[0m
+2026-12-19T21:40:54.1010264Z shell: /usr/bin/bash -e {0}
+2026-12-19T21:40:54.1010595Z env:
+2026-12-19T21:40:54.1010843Z   PREV: ghcr.io/sessizmuezzin/nook:sha-2ad7368
+2026-12-19T21:40:54.1011196Z   CURR: ghcr.io/sessizmuezzin/nook:v1.0.0
+2026-12-19T21:40:54.1011487Z ##[endgroup]
+2026-12-19T21:40:54.1892962Z  Container nook-app-1 Stopping 
+2026-12-19T21:40:54.3964968Z  Container nook-app-1 Stopped 
+2026-12-19T21:40:54.3971205Z  Container nook-app-1 Removing 
+2026-12-19T21:40:54.4126446Z  Container nook-app-1 Removed 
+2026-12-19T21:40:54.4126981Z  Container nook-db-1 Stopping 
+2026-12-19T21:40:54.5437788Z  Container nook-db-1 Stopped 
+2026-12-19T21:40:54.5440618Z  Container nook-db-1 Removing 
+2026-12-19T21:40:54.5691912Z  Container nook-db-1 Removed 
+2026-12-19T21:40:54.5702663Z  Volume nook_nook-db Removing 
+2026-12-19T21:40:54.5703864Z  Network nook_default Removing 
+2026-12-19T21:40:54.6372104Z  Network nook_default Removed 
+2026-12-19T21:40:54.7379868Z  Volume nook_nook-db Removed 
+2026-12-19T21:40:54.7590939Z Post job cleanup.
+2026-12-19T21:40:54.8639048Z [command]/usr/bin/git version
+2026-12-19T21:40:54.8684737Z git version 2.56.1
+2026-12-19T21:40:54.8757289Z Temporarily overriding HOME='/home/runner/work/_temp/74bea588-9b91-475c-93c9-864d71fae066' before making global git config changes
+2026-12-19T21:40:54.8761126Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T21:40:54.8777216Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nook/nook
+2026-12-19T21:40:54.8831520Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T21:40:54.8902436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T21:40:54.9359721Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T21:40:54.9384524Z http.https://github.com/.extraheader
+2026-12-19T21:40:54.9423661Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-19T21:40:54.9430502Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T21:40:55.0086089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T21:40:55.0191253Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T21:40:55.0886441Z Cleaning up orphan processes
+2026-12-19T21:40:55.1373991Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
