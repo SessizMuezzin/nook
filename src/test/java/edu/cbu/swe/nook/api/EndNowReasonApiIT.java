@@ -27,4 +27,34 @@ class EndNowReasonApiIT extends IntegrationTestBase {
                 .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.code").value("REASON_REQUIRED"));
     }
+
+    @Test
+    void ownerCanEndOwnBookingWithoutReason() throws Exception {
+        long id = api.bookId("ayse", "A-1", "2026-12-15T10:00", "2026-12-15T12:00");
+        CLOCK.set(LocalDateTime.parse("2026-12-15T11:00"));
+        api.endNow("ayse", id)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ENDED_EARLY"));
+    }
+
+    @Test
+    void staffReasonOf200CharactersIsAcceptedAndStored() throws Exception {
+        long id = api.bookId("ayse", "A-1", "2026-12-15T10:00", "2026-12-15T12:00");
+        CLOCK.set(LocalDateTime.parse("2026-12-15T11:00"));
+        String reason = "r".repeat(200);
+        api.postJson("desk", "/api/reservations/" + id + "/end-now", "{\"reason\":\"" + reason + "\"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ENDED_EARLY"))
+                .andExpect(jsonPath("$.closedReason").value(reason));
+    }
+
+    @Test
+    void staffReasonOf201CharactersReturns422() throws Exception {
+        long id = api.bookId("ayse", "A-1", "2026-12-15T10:00", "2026-12-15T12:00");
+        CLOCK.set(LocalDateTime.parse("2026-12-15T11:00"));
+        String reason = "r".repeat(201);
+        api.postJson("desk", "/api/reservations/" + id + "/end-now", "{\"reason\":\"" + reason + "\"}")
+                .andExpect(status().isUnprocessableContent())
+                .andExpect(jsonPath("$.code").value("REASON_REQUIRED"));
+    }
 }
