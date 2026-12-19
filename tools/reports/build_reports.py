@@ -1,6 +1,7 @@
 """Builds the week-3 progress report and the final report (Word) from the repository.
 
-    python tools/reports/build_reports.py            -> docs/reports/Nook-Final-Report.docx
+    python tools/reports/build_full_report.py        -> docs/reports/Nook-Final-Report.docx (+ -TR.docx)
+    python tools/reports/build_reports.py short      -> the earlier short final report
     python tools/reports/build_reports.py all        -> also the week-3 progress report
 
 Yellow boxes are placeholders the team fills in (meeting screenshots, client answers, CI run links).
@@ -490,7 +491,8 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     import sys
     # The week-3 report was handed in already; rebuild it only on request ("all").
-    builders = [("Nook-Final-Report.docx", final_report)]
+    # The detailed final report (EN + TR) is built by build_full_report.py; this short version is kept for reference.
+    builders = [("Nook-Final-Report-short.docx", final_report)] if "short" in sys.argv[1:] else []
     if "all" in sys.argv[1:]:
         builders.insert(0, ("Nook-Week3-Progress-Report.docx", progress_report))
     for name, builder in builders:

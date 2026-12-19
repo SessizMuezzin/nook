@@ -38,3 +38,6 @@ build/
 
 ### Deployment state ###
 .deploy/
+
+# Office lock files
+~$*

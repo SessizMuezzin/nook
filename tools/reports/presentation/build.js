@@ -73,21 +73,23 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: C.accent4 }, line: { color: C.accent4 }, objectName: name + " circle" });
     s.addImage({ data: img, x: x + d * 0.22, y: y + d * 0.22, w: d * 0.56, h: d * 0.56, objectName: name + " icon", altText: name });
   };
+  const who = (s, name, dark) => s.addText("Speaker: " + name, { isTextBox: true, margin: 0, x: 0.6, y: 7.0, w: 4, h: 0.3, fontSize: 10, color: dark ? C.accent4 : "7A8A8F", objectName: "speaker" });
   const txt = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontSize: 15, color: C.text1, valign: "top" }, o));
 
   // 1 Title -----------------------------------------------------------------
-  pres.addSection({ title: "Opening" });
-  let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
+  pres.addSection({ title: "Muhammet (0:00–1:15)" });
+  let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Muhammet (0:00–1:15)" });
   s.addText("Nook", { placeholder: "title" });
+  who(s, "Muhammet", true);
   s.addText("Study room and computer-lab reservation · final release v1.0.0", { placeholder: "body" });
   txt(s, "Muhammet Gülden · Sinem Işık · Sema Çakıcı · Umut Türk", { x: 0.8, y: 5.6, w: 11.7, h: 0.4, fontSize: 16, color: C.background1, objectName: "team" });
   txt(s, "Software Engineering – Semester Project 2026 Fall · Topic 1 · Kanban", { x: 0.8, y: 6.05, w: 11.7, h: 0.4, fontSize: 13, color: C.accent4, objectName: "course" });
-  s.addNotes("Introduce the team and the topic: a reservation system for the library's study rooms and computer labs, built with Kanban and test-first development. We will show the problem, the product, how we worked and what we learned, then a short live demo.");
+  s.addNotes("[Muhammet, ~20 s] Good morning. We are team Nook: Sinem, Sema, Umut and I, Muhammet. Nook is a reservation system for the library's study rooms and computer labs. We built it in six weeks with Kanban and test-first development.");
 
   // 2 Problem ---------------------------------------------------------------
-  pres.addSection({ title: "Product" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Product" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Muhammet (0:00–1:15)" });
   s.addText("A paper list could not keep up with the desk", { placeholder: "title" });
+  who(s, "Muhammet", false);
   const stats = [["6 + 2", "study rooms + computer labs"], ["08–22", "opening hours, every day"], ["30 min–3 h", "booking length, 14 days ahead"]];
   stats.forEach(([n, l], i) => {
     const x = 0.6 + i * 4.1;
@@ -101,11 +103,12 @@ async function icon(Comp, color, size = 256) {
     { text: "Queues at the desk at peak hours; nobody knew who did not show up.", options: { bullet: true, breakLine: true } },
     { text: "Labs are scarce, so the desk must approve them.", options: { bullet: true } },
   ], { x: 0.6, y: 4.1, w: 12.1, h: 2.4, paraSpaceAfter: 6, objectName: "client pains" });
-  s.addNotes("The client is the desk of the library, role-played by Sinem. Her answers are in GitHub issue #32. They gave us the rules: opening hours, durations, the 14-day horizon and the need for lab approval.");
+  s.addNotes("[Muhammet, ~30 s] Today the desk uses a paper list. Our client told us what goes wrong: two groups are written into the same slot, entries get erased, there are queues at peak hours, and labs need approval because they are scarce. The library has six study rooms and two labs, open from eight to ten, with bookings of thirty minutes to three hours, up to fourteen days ahead.");
 
   // 3 What Nook does --------------------------------------------------------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Product" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Muhammet (0:00–1:15)" });
   s.addText("Book in seconds, run the desk from one screen", { placeholder: "title" });
+  who(s, "Muhammet", false);
   const feats = [
     [I.book, "Book and cancel", "free-room grid, clash-free booking, cancel until the start, end early"],
     [I.desk, "Desk day view", "who is in which room, reasons for staff actions"],
@@ -119,12 +122,13 @@ async function icon(Comp, color, size = 256) {
     txt(s, b, { x: 1.65, y: y + 0.4, w: 4.3, h: 0.75, fontSize: 14, objectName: "feature text " + i });
   });
   s.addImage({ path: path.join(SHOTS, "ui-2-student.png"), x: 6.3, y: 1.5, w: 6.4, h: 5.0, sizing: { type: "contain", w: 6.4, h: 5.0 }, objectName: "student screen", altText: "Student view with the availability grid" });
-  s.addNotes("Four parts. Students see a grid of free rooms and book by clicking a start and an end slot. The desk sees the whole day, approves or rejects lab requests and blocks rooms. Every staff action on someone else's booking needs a reason – that came from client change requests.");
+  s.addNotes("[Muhammet, ~25 s] Nook has four parts. Students see a grid of free rooms and book in a few clicks. The desk sees the whole day on one screen. Lab requests wait for approval, and a rejection needs a reason. And the desk can close a room for maintenance. Now Umut will talk about the requirements.");
 
   // 4 Requirements ----------------------------------------------------------
-  pres.addSection({ title: "Engineering" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Engineering" });
+  pres.addSection({ title: "Umut (1:15–2:30)" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Umut (1:15–2:30)" });
   s.addText("Ten requirement changes, each one traced", { placeholder: "title" });
+  who(s, "Umut", false);
   [["11", "user requirements"], ["29", "system requirements"], ["6", "measurable NFRs"]].forEach(([n, l], i) => {
     const y = 1.55 + i * 1.6;
     card(s, 0.6, y, 3.3, 1.35, "req stat " + i);
@@ -144,11 +148,24 @@ async function icon(Comp, color, size = 256) {
   });
   txt(s, "Every SR links to a UR or a CR, to its tests and its commits (traceability.md). Independent review 2 by a classmate led to SRS 1.7.",
     { x: 4.3, y: 4.6, w: 8.4, h: 1.0, fontSize: 15, objectName: "trace note" });
-  s.addNotes("SRS with user requirements, system requirements and non-functional requirements with numbers. Ten change requests are logged with requester, reason, impact and regression evidence. CR-02 changed a rule that was already implemented and tested. Berra Söyler, a classmate, reviewed the SRS on 19 Dec.");
+  s.addNotes("[Umut, ~30 s] We wrote eleven user requirements, twenty-nine system requirements and six measurable non-functional requirements. The requirements changed ten times: from the instructor, from the client, after reviews and from our own team. Every change is logged and traced to its tests and its commits. Let me show you the product.");
 
+  // Demo (Umut) -------------------------------------------------------------
+  s = pres.addSlide({ masterName: "DARK", sectionTitle: "Umut (1:15–2:30)" });
+  s.addText("Live demo", { placeholder: "title" });
+  s.addText("Three steps, about 40 seconds", { placeholder: "body" });
+  who(s, "Umut", true);
+  txt(s, [
+    { text: "1  Student ayse books A-1 tomorrow 14:00–16:00", options: { breakLine: true } },
+    { text: "2  ayse requests LAB-1 – it waits for approval", options: { breakLine: true } },
+    { text: "3  Desk rejects it with a reason – the student sees the reason" },
+  ], { x: 0.8, y: 5.0, w: 11.7, h: 1.4, fontSize: 18, color: C.background1, paraSpaceAfter: 6, objectName: "demo steps" });
+  s.addNotes("[Umut, ~40 s] Switch to the browser (Nook already running, signed in as ayse, password nook-demo). 1) Pick tomorrow, click 14:00 and 16:00 on A-1, press Book: 'Booked'. 2) Click two slots on LAB-1, Book: status 'pending approval'. 3) Sign in as desk, Pending list, Reject with the reason 'Lab reserved for a course'. Say: 'The student now sees why the lab was rejected.' If the demo fails, open backup slide B6 with the screenshots. Then: 'Sema will explain how we tested it.'");
   // 5 TDD ------------------------------------------------------------------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Engineering" });
+  pres.addSection({ title: "Sema (2:30–3:45)" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sema (2:30–3:45)" });
   s.addText("22 test-first cycles, each with its red run on record", { placeholder: "title" });
+  who(s, "Sema", false);
   txt(s, "22", { x: 0.6, y: 1.5, w: 3.5, h: 1.4, fontSize: 72, bold: true, color: C.text2, fontFace: THEME.headFontFace, objectName: "cycles value" });
   txt(s, "RED → GREEN (→ REFACTOR) cycles; raw Maven output committed with the code", { x: 0.6, y: 2.95, w: 3.5, h: 1.0, fontSize: 14, objectName: "cycles label" });
   card(s, 4.5, 1.55, 8.2, 1.6, "red example");
@@ -167,11 +184,12 @@ async function icon(Comp, color, size = 256) {
   });
   txt(s, "Every member owns one cycle. Most code was written with AI help – this is stated per cycle in ai-usage.md.",
     { x: 0.6, y: 5.7, w: 12.1, h: 0.6, fontSize: 14, color: "5C8D89", italic: true, objectName: "tdd note" });
-  s.addNotes("Each cycle starts with a test that fails for the right reason. tools/tdd-run.sh stores the raw output with branch and parent commit, so the red run can be checked in git. K-7 was written code-first and we do not count it; Sema did K-7b as a real cycle.");
+  s.addNotes("[Sema, ~30 s] Every rule started with a failing test. We have twenty-two test-first cycles, and the red run of each one is stored in the repository, so you can check it. Every member owns one cycle. In mine, the test first failed with 'expected 422 but was 200': staff could end someone's booking without a reason. Then I wrote the code that made it pass.");
 
   // 6 Tests chart ------------------------------------------------------------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Engineering" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sema (2:30–3:45)" });
   s.addText("183 automated tests guard the rules", { placeholder: "title" });
+  who(s, "Sema", false);
   s.addChart(pres.charts.BAR, [{ name: "Tests", labels: ["Unit", "Integration + acceptance"], values: [D.unit, D.it] }], {
     x: 0.6, y: 1.5, w: 6.4, h: 4.6, barDir: "bar", chartColors: [HEX.dk2], showValue: true, dataLabelPosition: "outEnd",
     dataLabelColor: HEX.dk1, dataLabelFontSize: 14, dataLabelFontFace: "+mn-lt",
@@ -184,11 +202,12 @@ async function icon(Comp, color, size = 256) {
     txt(s, n, { x: 7.5, y, w: 5.2, h: 0.75, fontSize: 32, bold: true, color: C.text2, fontFace: THEME.headFontFace, objectName: "test stat " + i });
     txt(s, l, { x: 7.5, y: y + 0.72, w: 5.2, h: 0.6, fontSize: 14, objectName: "test stat label " + i });
   });
-  s.addNotes("89 unit tests on the rule core, 94 integration and acceptance tests through the HTTP API and the database, including concurrency tests. Fault injection proves the tests can fail: removing the room lock made the concurrency test fail in 5 of 5 runs.");
+  s.addNotes("[Sema, ~20 s] In total, 183 automated tests guard the rules. Line coverage of the rule core is ninety-nine and ninety-eight percent. We also proved that the tests can fail: when we removed the room lock, the concurrency test failed five times out of five.");
 
   // 7 Pipeline -------------------------------------------------------------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Engineering" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sema (2:30–3:45)" });
   s.addText("Every push is built, tested, deployed and checked", { placeholder: "title" });
+  who(s, "Sema", false);
   const steps = [[I.git, "Build + test", "mvnw verify, coverage gate"], [I.box, "Image", "GitHub Container Registry"], [I.server, "Deploy", D.deployShort], [I.vial, "Acceptance", "smoke + tests on the deployed system"], [I.undo, "Rollback drill", D.drillShort]];
   steps.forEach(([img, h, b], i) => {
     const x = 0.6 + i * 2.5;
@@ -205,12 +224,13 @@ async function icon(Comp, color, size = 256) {
     { text: "Release v1.0.0: ", options: { bold: true, color: C.text2 } },
     { text: D.runShort },
   ], { x: 0.9, y: 4.9, w: 11.5, h: 1.35, fontSize: 14, paraSpaceAfter: 4, objectName: "pipeline facts text" });
-  s.addNotes("The pipeline in .github/workflows/ci.yml. Main and release tags are deployed to a test environment with PostgreSQL and checked with the acceptance tests. The rollback drill upgrades, simulates a broken release, rolls back automatically and checks that the booking survives.");
+  s.addNotes("[Sema, ~25 s] Every push goes through our pipeline: build and test, a Docker image, deployment to a test environment with PostgreSQL, and acceptance tests against the running system. Version 1.0.0 was healthy after twenty-nine seconds. In the rollback drill a broken release was rolled back automatically in seventy-five seconds, and no data was lost.");
 
   // 8 Kanban ---------------------------------------------------------------
-  pres.addSection({ title: "Process" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Process" });
+  pres.addSection({ title: "Sinem (3:45–5:00)" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sinem (3:45–5:00)" });
   s.addText("Kanban showed us our bottleneck: the review queue", { placeholder: "title" });
+  who(s, "Sinem", false);
   s.addChart(pres.charts.BAR, [{ name: "Review wait (h)", labels: ["Stacked PRs #9–#20 (avg)", "Member kits #26–#28 (avg)", "All 37 PRs (median)"], values: [39.0, 1.5, 1.9] }], {
     x: 0.6, y: 1.5, w: 7.0, h: 4.8, barDir: "col", chartColors: [HEX.dk2], showValue: true, dataLabelPosition: "outEnd",
     dataLabelColor: HEX.dk1, dataLabelFontSize: 14, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0.0\" h\"",
@@ -228,11 +248,12 @@ async function icon(Comp, color, size = 256) {
     { text: "What we still got wrong", options: { bold: true, color: "B4523A", breakLine: true, fontSize: 17 } },
     { text: "four PRs were merged before their review" },
   ], { x: 8.1, y: 1.7, w: 4.6, h: 4.4, fontSize: 15, objectName: "kanban notes" });
-  s.addNotes("The stack of twelve PRs opened on 10 Dec waited 38 to 40 hours each. After we moved to one item at a time, the member kits waited 0.2 to 3.3 hours; the median over all 37 merged PRs is 1.9 hours. Numbers from tools/flow_metrics.py. Honest finding: speed led to four merges without a prior review.");
+  s.addNotes("[Sinem, ~25 s] We used Kanban with WIP limits. Our flow metrics showed the bottleneck: twelve stacked pull requests waited about forty hours for review. After we moved to one item per pull request, the median wait fell to under two hours. To be honest, four pull requests were still merged before their review.");
 
   // 9 Findings / usability --------------------------------------------------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Process" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sinem (3:45–5:00)" });
   s.addText("We measured what users do – and reported it", { placeholder: "title" });
+  who(s, "Sinem", false);
   card(s, 0.6, 1.55, 5.9, 4.8, "usability");
   iconDot(s, I.warn, 0.9, 1.8, 0.8, "usability warning");
   txt(s, "Usability test (NFR-06)", { x: 1.9, y: 1.9, w: 4.4, h: 0.5, fontSize: 18, bold: true, color: C.text2, objectName: "usability title" });
@@ -248,11 +269,44 @@ async function icon(Comp, color, size = 256) {
     { text: "Review 2 by a classmate: 7 questions → SRS 1.7", options: { bullet: true, breakLine: true } },
     { text: "Independent setup from the guide: ~67 s", options: { bullet: true } },
   ], { x: 7.1, y: 2.85, w: 5.3, h: 3.3, fontSize: 14, paraSpaceAfter: 6, objectName: "reviews list" });
-  s.addNotes("We did not hide the usability result: NFR-06 is not met. The reviews found real defects after our own tests were green – for example an undecided lab request blocking the lab forever. Each was reproduced by a failing test first and then fixed.");
+  s.addNotes("[Sinem, ~25 s] I played the client and organised the usability test. Only one of three new users booked and cancelled within two minutes, so NFR-06 is not met, and we report that openly. Independent reviews found real defects behind green tests; each one was first reproduced with a failing test and then fixed.");
 
+  // 11 Lessons -------------------------------------------------------------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sinem (3:45–5:00)" });
+  s.addText("What we would do differently", { placeholder: "title" });
+  who(s, "Sinem", false);
+  const lessons = [
+    ["Talk to the client in week 1", "Our client answers came in writing on 17 Dec, after the rules were built."],
+    ["Never merge before the review", "Four PRs skipped it; the policy was right, we did not follow it."],
+    ["Test with users earlier", "One usability test at the end left no time to fix the cancel step."],
+  ];
+  lessons.forEach(([h, b], i) => {
+    const y = 1.6 + i * 1.6;
+    s.addShape(pres.shapes.OVAL, { x: 0.6, y, w: 0.9, h: 0.9, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: "lesson circle " + i });
+    txt(s, String(i + 1), { x: 0.6, y: y + 0.12, w: 0.9, h: 0.66, fontSize: 28, bold: true, color: C.background1, align: "center", valign: "middle", objectName: "lesson number " + i });
+    txt(s, h, { x: 1.8, y: y + 0.02, w: 10.9, h: 0.45, fontSize: 20, bold: true, color: C.text2, objectName: "lesson title " + i });
+    txt(s, b, { x: 1.8, y: y + 0.5, w: 10.9, h: 0.6, fontSize: 15, objectName: "lesson text " + i });
+  });
+  txt(s, "Open limitations: NFR-06 not met · quota per student, not per group · HTTPS needed in production · no-show tracking deferred",
+    { x: 0.6, y: 6.35, w: 12.1, h: 0.45, fontSize: 13, color: "5C8D89", italic: true, objectName: "limitations" });
+  s.addNotes("[Sinem, ~15 s] Three lessons: talk to the client in week one, never merge before the review, and test with users early.");
+
+  // Thanks -----------------------------------------------------------------
+  s = pres.addSlide({ masterName: "DARK", sectionTitle: "Sinem (3:45–5:00)" });
+  s.addText("Thank you", { placeholder: "title" });
+  s.addText("Questions welcome", { placeholder: "body" });
+  who(s, "Sinem", true);
+  txt(s, "github.com/SessizMuezzin/nook (public) · release v1.0.0 · Jira project NOOK", { x: 0.8, y: 5.9, w: 11.7, h: 0.4, fontSize: 14, color: C.accent4, objectName: "closing links" });
+  s.addNotes("[Sinem, ~5 s] Thank you. We are happy to answer your questions. (For questions, the backup slides follow.)");
+  // Backup divider -------------------------------------------------------------
+  pres.addSection({ title: "Backup" });
+  s = pres.addSlide({ masterName: "DARK", sectionTitle: "Backup" });
+  s.addText("Backup slides", { placeholder: "title" });
+  s.addText("Only for questions – not part of the 5-minute talk", { placeholder: "body" });
+  s.addNotes("Backup slides: open the one that answers the question.");
   // 10 Team ----------------------------------------------------------------
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Process" });
-  s.addText("Who did what", { placeholder: "title" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
+  s.addText("B1 · Who did what", { placeholder: "title" });
   const team = [
     ["Muhammet Gülden", "Flow keeper", "K-5 cycle · meetings, Jira, merges · most code with Claude · reviewed #27–#29, #36"],
     ["Sinem Işık", "Client liaison", "K-6 cycle · client role and written session · usability test · reviewed 15 PRs"],
@@ -269,33 +323,73 @@ async function icon(Comp, color, size = 256) {
   });
   s.addNotes("Contributions counted from GitHub: pull requests and reviews. AI use is declared per work item in docs/process/ai-usage.md: Claude for most code and documents, Gemini for Umut's and Sema's cycles.");
 
-  // 11 Lessons -------------------------------------------------------------
-  pres.addSection({ title: "Closing" });
-  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Closing" });
-  s.addText("What we would do differently", { placeholder: "title" });
-  const lessons = [
-    ["Talk to the client in week 1", "Our client answers came in writing on 17 Dec, after the rules were built."],
-    ["Never merge before the review", "Four PRs skipped it; the policy was right, we did not follow it."],
-    ["Test with users earlier", "One usability test at the end left no time to fix the cancel step."],
-  ];
-  lessons.forEach(([h, b], i) => {
-    const y = 1.6 + i * 1.6;
-    s.addShape(pres.shapes.OVAL, { x: 0.6, y, w: 0.9, h: 0.9, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: "lesson circle " + i });
-    txt(s, String(i + 1), { x: 0.6, y: y + 0.12, w: 0.9, h: 0.66, fontSize: 28, bold: true, color: C.background1, align: "center", valign: "middle", objectName: "lesson number " + i });
-    txt(s, h, { x: 1.8, y: y + 0.02, w: 10.9, h: 0.45, fontSize: 20, bold: true, color: C.text2, objectName: "lesson title " + i });
-    txt(s, b, { x: 1.8, y: y + 0.5, w: 10.9, h: 0.6, fontSize: 15, objectName: "lesson text " + i });
+  // B2 Architecture ----------------------------------------------------------
+  const tbl = (s, head, rows, colW, y = 1.55, fs = 13) => s.addTable(
+    [head.map((h) => ({ text: h, options: { bold: true, color: C.background1, fill: { color: C.text2 } } })), ...rows.map((r) => r.map((c) => ({ text: c })))],
+    { x: 0.6, y, w: 12.1, colW, fontSize: fs, color: C.text1, border: { type: "solid", pt: 0.75, color: "C2DCD6" }, valign: "middle", objectName: "backup table" });
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
+  s.addText("B2 · Architecture and decisions", { placeholder: "title" });
+  tbl(s, ["Layer", "Responsibility"], [
+    ["web", "HTTP mapping, input validation, errors as problem details"],
+    ["service", "transactions, row locks, loading what the rules need"],
+    ["domain", "all business rules in plain Java (BookingPolicy, Reservation, TimeSlot)"],
+    ["persistence", "Spring Data JPA, Flyway migrations V1–V5, PostgreSQL 17"],
+  ], [2.4, 9.7]);
+  tbl(s, ["ADR", "Decision", "Why"], [
+    ["001", "framework-free domain", "fast, precise unit tests"],
+    ["002", "row lock per room", "correct on H2 and PostgreSQL (FI-01)"],
+    ["003", "HTTP Basic, bcrypt", "simple; needs HTTPS in production"],
+    ["004", "injected clock", "exact time-boundary tests"],
+    ["005", "expand-only migrations", "rollback keeps the data"],
+  ], [1.2, 4.6, 6.3], 4.1);
+  s.addNotes("Spring Boot 4, Java 21, one layered application. Rules are in the domain package without Spring, so they are tested fast.");
+
+  // B3 Rollback drill --------------------------------------------------------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
+  s.addText("B3 · Rollback drill with v1.0.0 (run 50542949852)", { placeholder: "title" });
+  tbl(s, ["Step", "Result"], [
+    ["1 deploy previous release sha-2ad7368", "healthy after 27 s; a booking is created"],
+    ["2 upgrade to v1.0.0", "healthy after 14 s; booking still there"],
+    ["3 broken release (wrong database URL)", "health check failed → automatic rollback after 75 s"],
+    ["4 manual rollback to sha-2ad7368", "older code starts on the newer schema; booking kept – PASSED"],
+  ], [5.6, 6.5], 1.55, 15);
+  txt(s, "Why it works: expand-only migrations (ADR-005). Raw log: evidence/operations/rollback-drill-v1.0.0.txt", { x: 0.6, y: 5.3, w: 12.1, h: 0.6, fontSize: 14, color: "5C8D89", objectName: "drill note" });
+  s.addNotes("tools/rollback_drill.sh, GitHub workflow rollback-drill.yml.");
+
+  // B4 Defects ---------------------------------------------------------------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
+  s.addText("B4 · Defects found behind green tests", { placeholder: "title" });
+  tbl(s, ["ID", "Defect", "Found by", "Fix"], [
+    ["DEF-07", "undecided lab request blocked the lab forever", "review 1 + code review", "lapse rule SR-22 (cycle 14)"],
+    ["DEF-08", "ending early gave quota back", "review 1 + code review", "ENDED_EARLY counts (cycle 15)"],
+    ["DEF-09", "4 parallel requests: 720 min > 240 quota", "code review, RED 5/5", "lock the user row (cycle 16)"],
+    ["DEF-10", "script injection in the desk view", "code review", "escape all server text"],
+    ["DEF-14", "acceptance check green with no test run", "PR review (Sinem)", "fail without test reports"],
+  ], [1.4, 4.8, 2.9, 3.0]);
+  s.addNotes("All 14 defects with cause and fix: docs/process/defect-log.md.");
+
+  // B5 NFR ------------------------------------------------------------------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
+  s.addText("B5 · Non-functional requirements in v1.0.0", { placeholder: "title" });
+  tbl(s, ["NFR", "Target", "Measured", "Status"], [
+    ["01 performance", "p95 ≤ 1 s (200 bookings, 100 requests)", "p95 92 ms on the deployed release", "met"],
+    ["02 concurrency", "8 parallel → exactly 1 stored, 5/5", "5/5 on H2 and PostgreSQL", "met"],
+    ["03 security", "401 anonymous, 403 student on admin", "12/12 and 6/6 endpoints", "met"],
+    ["04 deploy / recovery", "≤ 90 s; automatic rollback", "29 s; rollback 75 s", "met"],
+    ["05 maintainability", "core coverage ≥ 80 %", "99.2 % / 98.0 %", "met"],
+    ["06 usability", "3 of 3 within 2 min", "1 of 3 (1:30, 2:30, 4:00)", "NOT met"],
+  ], [2.6, 4.2, 3.9, 1.4]);
+  s.addNotes("Sources: CI run 50542493818, usability-test.md.");
+
+  // B6 Demo screenshots -------------------------------------------------------
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
+  s.addText("B6 · Demo screenshots (if the live demo fails)", { placeholder: "title" });
+  [["ui-2-student.png", "Student books"], ["ui-4-lab-pending.png", "Lab request pending"], ["ui-5-desk-approve.png", "Desk approves or rejects"]].forEach(([f, c], i) => {
+    const x = 0.6 + i * 4.1;
+    s.addImage({ path: path.join(SHOTS, f), x, y: 1.6, w: 3.8, h: 4.2, sizing: { type: "contain", w: 3.8, h: 4.2 }, objectName: "shot " + i, altText: c });
+    txt(s, c, { x, y: 5.95, w: 3.8, h: 0.4, fontSize: 14, align: "center", objectName: "shot caption " + i });
   });
-  txt(s, "Open limitations: NFR-06 not met · quota per student, not per group · HTTPS needed in production · no-show tracking deferred",
-    { x: 0.6, y: 6.35, w: 12.1, h: 0.45, fontSize: 13, color: "5C8D89", italic: true, objectName: "limitations" });
-  s.addNotes("Three lessons, all visible in our records. Limitations are listed in the final report, section 7.");
-
-  // 12 Demo ----------------------------------------------------------------
-  s = pres.addSlide({ masterName: "DARK", sectionTitle: "Closing" });
-  s.addText("Live demo", { placeholder: "title" });
-  s.addText("Student books and cancels · desk rejects a lab request with a reason · a clash is refused", { placeholder: "body" });
-  txt(s, "Questions welcome · repository github.com/SessizMuezzin/nook · board: Jira project NOOK", { x: 0.8, y: 5.9, w: 11.7, h: 0.4, fontSize: 14, color: C.accent4, objectName: "closing links" });
-  s.addNotes("Demo script: sign in as ayse, book a study room tomorrow 14:00–16:00, cancel it. Book LAB-1 – it waits for approval. Sign in as desk, reject it with a reason; sign in as ayse again and show the reason. Try to book a slot that is taken – the clash message names the room.");
-
+  s.addNotes("Use these if the live demo does not work.");
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("wrote", OUT);
