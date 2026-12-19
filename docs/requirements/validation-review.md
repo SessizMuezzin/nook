@@ -56,7 +56,7 @@ real behaviour defects hidden behind "verified" statuses. → Lesson L-05 in `..
 | Field | Value |
 |---|---|
 | Date | 19 Dec 2026 |
-| Reviewer (name, role) – not a Nook team member | Berra Söyler – external reviewer (outside the Nook team) |
+| Reviewer (name, role) – not a Nook team member | Berra Söyler – classmate (outside the Nook team) |
 | Version reviewed | SRS 1.6 |
 
 ## Checklist given to the reviewer
