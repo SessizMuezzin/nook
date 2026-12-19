@@ -178,12 +178,14 @@ def cover(d, title, subtitle, final=False):
     table(d, ["Member", "Student no.", "Kanban role"], [list(m) for m in TEAM], [6, 4, 5])
     para(d, "Method: Kanban (with XP practices: test-first, pairing on the rule core).")
     if final:
-        para(d, "Repository: https://github.com/SessizMuezzin/nook (private)")
+        para(d, "Repository: https://github.com/SessizMuezzin/nook (public)")
         para(d, "Board: Jira project NOOK, https://nook-swe.atlassian.net")
+        para(d, "Instructor access: the repository is public since 20 Dec 2026, so no account is needed; "
+                "access to the Jira board is given on request.")
     else:
         para(d, "Repository: ", None).add_run("[FILL: GitHub URL]").font.highlight_color = WD_COLOR_INDEX.YELLOW
         para(d, "Board: ", None).add_run("[FILL: GitHub Projects / Jira URL]").font.highlight_color = WD_COLOR_INDEX.YELLOW
-    para(d, "Instructor access to repository and board: ", None).add_run("[FILL: granted on … / not requested]").font.highlight_color = WD_COLOR_INDEX.YELLOW
+        para(d, "Instructor access to repository and board: ", None).add_run("[FILL: granted on … / not requested]").font.highlight_color = WD_COLOR_INDEX.YELLOW
 
 
 def ai_statement(d):
