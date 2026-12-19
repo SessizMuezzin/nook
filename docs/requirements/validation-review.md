@@ -47,18 +47,6 @@ real behaviour defects hidden behind "verified" statuses. → Lesson L-05 in `..
 | A-9 | V-5 | `NFR-01`/`NFR-02`/`NFR-04` still lacked updated CI timings/results; `NFR-03` endpoint counts and `NFR-05` date pre-date NOOK-24 | Left unchanged (no fresh CI/Docker run performed in this session) |
 | A-10 | V-6 | `CR-10` (accepted in issue #32, tracked as `NOOK-37`) is not yet in `srs.md` | Left for `NOOK-37` implementation PR |
 
-### Additional labelled AI check (Gemini, 19 Dec 2026 – SRS 1.6)
-> Provided by Sema Çakıcı from a separate Gemini review of `srs.md` (v1.6) and `client-brief.md` (v1.0).
-> **Explicitly recorded as AI output — NOT the required human Review 2.** Overlapping findings with A-1…A-10 above were already handled; new items are listed below.
-
-| # | Check area | Finding | Action taken in SRS 1.7 |
-|---|---|---|---|
-| G-1 | V-1 / V-6 | `SR-29` did not name the JSON field `rejectionReason` or state whether it is returned in `GET /api/reservations/mine` (verified in `ReservationView` and `app.js`) | Updated `SR-29` to specify `rejectionReason` in `ReservationView` (incl. `/mine`) |
-| G-2 | V-1 | `SR-01`/`SR-13` do not explicitly state empty-day response behaviour | Noted (`AdminService.day` returns empty lists; `AvailabilityService.day` returns 28 `PAST`/`FREE` steps per active room) |
-| G-3 | V-2 / V-7 | `A-02` said "start minute" while `SR-11` checks `now ≤ start` to the second (`14:00:00` vs `14:00:01`) | Aligned `A-02` wording with `SR-11` |
-| G-4 | V-4 | `SR-23` cited `BR-13, DEF-04` without a `UR` link; `SR-26` number is skipped | Added `UR-02` to `SR-23`; skipped ID `SR-26` noted here |
-| G-5 | V-6 | Maintenance blocks use free-text reasons rather than a `CLEANING`/`EVENT` enum | Noted as acceptable design choice for MVP |
-
 ## Review 2 – human reviewer (required)
 > **To be completed with the real reviewer.** Do not fill in findings that were not given.
 
