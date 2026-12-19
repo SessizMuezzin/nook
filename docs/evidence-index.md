@@ -24,5 +24,5 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | | Rollback drill | [run 49411962294](https://github.com/SessizMuezzin/nook/actions/runs/49411962294) passed (15 Dec 2026), log `../evidence/operations/rollback-drill-2026-12-15.log`; `operations/runbook.md` |
 | **Git & reviews (10 %)** | Branch per item, RED/GREEN commits, PRs with reviews | GitHub history; `process/git-workflow.md`, `process/review-guide.md` |
 | | Code review of NOOK-2…15 (AI agent) and resulting fixes | `process/reviews/ai-review-NOOK-2-to-15.md`, NOOK-21 |
-| **Delivery (5 %)** | Setup guide + independent attempts (1: AI agent, 203 s, guide fixed; 2: human, to do), runbook, releases v0.1.0 / v0.2.0 / v0.3.0 | `operations/setup-guide.md`, `operations/runbook.md`, git tags |
+| **Delivery (5 %)** | Setup guide + independent attempts (1: AI agent, 203 s, guide fixed to v1.1; 2: 3rd party on 19 Dec 2026, ~67 s on JDK 27.0.1 without issues, guide updated to v1.2), runbook, releases v0.1.0 / v0.2.0 / v0.3.0 | `operations/setup-guide.md`, `operations/runbook.md`, git tags |
 | **Product (5 %)** | Working page, screenshots | `screenshots/ui-1…ui-5`, `README.md` |

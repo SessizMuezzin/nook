@@ -5,7 +5,7 @@ Team: Muhammet Gülden, Sinem Işık, Sema Çakıcı, Umut Türk. Method: Kanban
 
 ## Quick start (developer)
 
-Requirements: JDK 21. Maven is downloaded automatically by the wrapper.
+Requirements: JDK 21+ (tested on JDK 21 and JDK 27). Maven is downloaded automatically by the wrapper.
 
 ```bash
 ./mvnw verify            # build + all tests + coverage gate
