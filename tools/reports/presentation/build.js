@@ -84,7 +84,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("Study room and computer-lab reservation · final release v1.0.0", { placeholder: "body" });
   txt(s, "Muhammet Gülden · Sinem Işık · Sema Çakıcı · Umut Türk", { x: 0.8, y: 5.6, w: 11.7, h: 0.4, fontSize: 16, color: C.background1, objectName: "team" });
   txt(s, "Software Engineering – Semester Project 2026 Fall · Topic 1 · Kanban", { x: 0.8, y: 6.05, w: 11.7, h: 0.4, fontSize: 13, color: C.accent4, objectName: "course" });
-  s.addNotes("[Muhammet, ~20 s] Good morning. We are team Nook: Sinem, Sema, Umut and I, Muhammet. Nook is a reservation system for the library's study rooms and computer labs. We built it in six weeks with Kanban and test-first development.");
+  s.addNotes("[Muhammet, ~20 s] Good morning. We are team Nook: Sinem, Sema, Umut and I, Muhammet. Nook is a reservation system for the library's study rooms and computer labs. We built it in six weeks with Kanban and test-first development.\n\nTürkçe: Günaydın. Biz Nook ekibiyiz: Sinem, Sema, Umut ve ben Muhammet. Nook, kütüphanenin çalışma odaları ve bilgisayar laboratuvarları için bir rezervasyon sistemi. Altı haftada Kanban ve test önce geliştirmeyle yaptık.");
 
   // 2 Problem ---------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Muhammet (0:00–1:15)" });
@@ -103,7 +103,7 @@ async function icon(Comp, color, size = 256) {
     { text: "Queues at the desk at peak hours; nobody knew who did not show up.", options: { bullet: true, breakLine: true } },
     { text: "Labs are scarce, so the desk must approve them.", options: { bullet: true } },
   ], { x: 0.6, y: 4.1, w: 12.1, h: 2.4, paraSpaceAfter: 6, objectName: "client pains" });
-  s.addNotes("[Muhammet, ~30 s] Today the desk uses a paper list. Our client told us what goes wrong: two groups are written into the same slot, entries get erased, there are queues at peak hours, and labs need approval because they are scarce. The library has six study rooms and two labs, open from eight to ten, with bookings of thirty minutes to three hours, up to fourteen days ahead.");
+  s.addNotes("[Muhammet, ~30 s] Today the desk uses a paper list. Our client told us what goes wrong: two groups are written into the same slot, entries get erased, there are queues at peak hours, and labs need approval because they are scarce. The library has six study rooms and two labs, open from eight to ten, with bookings of thirty minutes to three hours, up to fourteen days ahead.\n\nTürkçe: Bugün masa kâğıt liste kullanıyor. Müşterimiz neyin ters gittiğini anlattı: aynı saate iki grup yazılıyor, kayıtlar siliniyor, yoğun saatlerde kuyruk oluyor ve laboratuvarlar az olduğu için onay gerekiyor. Kütüphanede altı çalışma odası ve iki lab var; sekizden ona kadar açık, rezervasyon otuz dakika ile üç saat arası, en çok on dört gün sonrası.");
 
   // 3 What Nook does --------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Muhammet (0:00–1:15)" });
@@ -122,7 +122,7 @@ async function icon(Comp, color, size = 256) {
     txt(s, b, { x: 1.65, y: y + 0.4, w: 4.3, h: 0.75, fontSize: 14, objectName: "feature text " + i });
   });
   s.addImage({ path: path.join(SHOTS, "ui-2-student.png"), x: 6.3, y: 1.5, w: 6.4, h: 5.0, sizing: { type: "contain", w: 6.4, h: 5.0 }, objectName: "student screen", altText: "Student view with the availability grid" });
-  s.addNotes("[Muhammet, ~25 s] Nook has four parts. Students see a grid of free rooms and book in a few clicks. The desk sees the whole day on one screen. Lab requests wait for approval, and a rejection needs a reason. And the desk can close a room for maintenance. Now Umut will talk about the requirements.");
+  s.addNotes("[Muhammet, ~25 s] Nook has four parts. Students see a grid of free rooms and book in a few clicks. The desk sees the whole day on one screen. Lab requests wait for approval, and a rejection needs a reason. And the desk can close a room for maintenance. Now Umut will talk about the requirements.\n\nTürkçe: Nook'un dört parçası var. Öğrenciler boş odaları tabloda görüp birkaç tıkla ayırtıyor. Masa günün tamamını tek ekranda görüyor. Lab istekleri onay bekliyor ve ret için gerekçe şart. Masa ayrıca odayı bakım için kapatabiliyor. Şimdi Umut gereksinimleri anlatacak.");
 
   // 4 Requirements ----------------------------------------------------------
   pres.addSection({ title: "Umut (1:15–2:30)" });
@@ -148,7 +148,7 @@ async function icon(Comp, color, size = 256) {
   });
   txt(s, "Every SR links to a UR or a CR, to its tests and its commits (traceability.md). Independent review 2 by a classmate led to SRS 1.7.",
     { x: 4.3, y: 4.6, w: 8.4, h: 1.0, fontSize: 15, objectName: "trace note" });
-  s.addNotes("[Umut, ~30 s] We wrote eleven user requirements, twenty-nine system requirements and six measurable non-functional requirements. The requirements changed ten times: from the instructor, from the client, after reviews and from our own team. Every change is logged and traced to its tests and its commits. Let me show you the product.");
+  s.addNotes("[Umut, ~30 s] We wrote eleven user requirements, twenty-nine system requirements and six measurable non-functional requirements. The requirements changed ten times: from the instructor, from the client, after reviews and from our own team. Every change is logged and traced to its tests and its commits. Let me show you the product.\n\nTürkçe: On bir kullanıcı gereksinimi, yirmi dokuz sistem gereksinimi ve ölçülebilir altı işlevsel olmayan gereksinim yazdık. Gereksinimler on kez değişti: hocadan, müşteriden, incelemelerden ve ekibimizden. Her değişiklik kayıtlı ve testlerine, commit'lerine bağlı. Size ürünü göstereyim.");
 
   // Demo (Umut) -------------------------------------------------------------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Umut (1:15–2:30)" });
@@ -160,7 +160,7 @@ async function icon(Comp, color, size = 256) {
     { text: "2  ayse requests LAB-1 – it waits for approval", options: { breakLine: true } },
     { text: "3  Desk rejects it with a reason – the student sees the reason" },
   ], { x: 0.8, y: 5.0, w: 11.7, h: 1.4, fontSize: 18, color: C.background1, paraSpaceAfter: 6, objectName: "demo steps" });
-  s.addNotes("[Umut, ~40 s] Switch to the browser (Nook already running, signed in as ayse, password nook-demo). 1) Pick tomorrow, click 14:00 and 16:00 on A-1, press Book: 'Booked'. 2) Click two slots on LAB-1, Book: status 'pending approval'. 3) Sign in as desk, Pending list, Reject with the reason 'Lab reserved for a course'. Say: 'The student now sees why the lab was rejected.' If the demo fails, open backup slide B6 with the screenshots. Then: 'Sema will explain how we tested it.'");
+  s.addNotes("[Umut, ~40 s] Switch to the browser (Nook already running, signed in as ayse, password nook-demo). 1) Pick tomorrow, click 14:00 and 16:00 on A-1, press Book: 'Booked'. 2) Click two slots on LAB-1, Book: status 'pending approval'. 3) Sign in as desk, Pending list, Reject with the reason 'Lab reserved for a course'. Say: 'The student now sees why the lab was rejected.' If the demo fails, open backup slide B6 with the screenshots. Then: 'Sema will explain how we tested it.'\n\nTürkçe: Tarayıcıya geç (Nook çalışıyor, ayse ile girilmiş, şifre nook-demo). 1) Yarını seç, A-1'de 14:00 ve 16:00'ya tıkla, Book: 'Booked'. 2) LAB-1'de iki aralık seç, Book: durum 'pending approval' (onay bekliyor). 3) desk ile gir, bekleyenler listesinde Reject, gerekçe 'Lab reserved for a course'. Şunu söyle: 'Öğrenci artık labın neden reddedildiğini görüyor.' Demo çalışmazsa B6 yedek slaytını aç. Sonra: 'Sema nasıl test ettiğimizi anlatacak.'");
   // 5 TDD ------------------------------------------------------------------
   pres.addSection({ title: "Sema (2:30–3:45)" });
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sema (2:30–3:45)" });
@@ -184,7 +184,7 @@ async function icon(Comp, color, size = 256) {
   });
   txt(s, "Every member owns one cycle. Most code was written with AI help – this is stated per cycle in ai-usage.md.",
     { x: 0.6, y: 5.7, w: 12.1, h: 0.6, fontSize: 14, color: "5C8D89", italic: true, objectName: "tdd note" });
-  s.addNotes("[Sema, ~30 s] Every rule started with a failing test. We have twenty-two test-first cycles, and the red run of each one is stored in the repository, so you can check it. Every member owns one cycle. In mine, the test first failed with 'expected 422 but was 200': staff could end someone's booking without a reason. Then I wrote the code that made it pass.");
+  s.addNotes("[Sema, ~30 s] Every rule started with a failing test. We have twenty-two test-first cycles, and the red run of each one is stored in the repository, so you can check it. Every member owns one cycle. In mine, the test first failed with 'expected 422 but was 200': staff could end someone's booking without a reason. Then I wrote the code that made it pass.\n\nTürkçe: Her kural başarısız bir testle başladı. Yirmi iki test önce döngümüz var ve her birinin kırmızı koşusu depoda kayıtlı, kontrol edilebilir. Her üyenin bir döngüsü var. Benimkinde test önce '422 bekleniyordu ama 200 geldi' diye düştü: görevli başkasının rezervasyonunu gerekçesiz bitirebiliyordu. Sonra testi geçiren kodu yazdım.");
 
   // 6 Tests chart ------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sema (2:30–3:45)" });
@@ -202,7 +202,7 @@ async function icon(Comp, color, size = 256) {
     txt(s, n, { x: 7.5, y, w: 5.2, h: 0.75, fontSize: 32, bold: true, color: C.text2, fontFace: THEME.headFontFace, objectName: "test stat " + i });
     txt(s, l, { x: 7.5, y: y + 0.72, w: 5.2, h: 0.6, fontSize: 14, objectName: "test stat label " + i });
   });
-  s.addNotes("[Sema, ~20 s] In total, 183 automated tests guard the rules. Line coverage of the rule core is ninety-nine and ninety-eight percent. We also proved that the tests can fail: when we removed the room lock, the concurrency test failed five times out of five.");
+  s.addNotes("[Sema, ~20 s] In total, 183 automated tests guard the rules. Line coverage of the rule core is ninety-nine and ninety-eight percent. We also proved that the tests can fail: when we removed the room lock, the concurrency test failed five times out of five.\n\nTürkçe: Toplam 183 otomatik test kuralları koruyor. Kural çekirdeğinin satır kapsamı yüzde doksan dokuz ve doksan sekiz. Testlerin gerçekten düşebildiğini de kanıtladık: oda kilidini kaldırınca eşzamanlılık testi beşte beş düştü.");
 
   // 7 Pipeline -------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sema (2:30–3:45)" });
@@ -224,7 +224,7 @@ async function icon(Comp, color, size = 256) {
     { text: "Release v1.0.0: ", options: { bold: true, color: C.text2 } },
     { text: D.runShort },
   ], { x: 0.9, y: 4.9, w: 11.5, h: 1.35, fontSize: 14, paraSpaceAfter: 4, objectName: "pipeline facts text" });
-  s.addNotes("[Sema, ~25 s] Every push goes through our pipeline: build and test, a Docker image, deployment to a test environment with PostgreSQL, and acceptance tests against the running system. Version 1.0.0 was healthy after twenty-nine seconds. In the rollback drill a broken release was rolled back automatically in seventy-five seconds, and no data was lost.");
+  s.addNotes("[Sema, ~25 s] Every push goes through our pipeline: build and test, a Docker image, deployment to a test environment with PostgreSQL, and acceptance tests against the running system. Version 1.0.0 was healthy after twenty-nine seconds. In the rollback drill a broken release was rolled back automatically in seventy-five seconds, and no data was lost.\n\nTürkçe: Her push hattımızdan geçiyor: derleme ve test, Docker imajı, PostgreSQL'li test ortamına dağıtım ve çalışan sisteme karşı kabul testleri. 1.0.0 sürümü yirmi dokuz saniyede sağlıklıydı. Geri alma tatbikatında bozuk sürüm yetmiş beş saniyede otomatik geri alındı ve veri kaybolmadı.");
 
   // 8 Kanban ---------------------------------------------------------------
   pres.addSection({ title: "Sinem (3:45–5:00)" });
@@ -248,7 +248,7 @@ async function icon(Comp, color, size = 256) {
     { text: "What we still got wrong", options: { bold: true, color: "B4523A", breakLine: true, fontSize: 17 } },
     { text: "four PRs were merged before their review" },
   ], { x: 8.1, y: 1.7, w: 4.6, h: 4.4, fontSize: 15, objectName: "kanban notes" });
-  s.addNotes("[Sinem, ~25 s] We used Kanban with WIP limits. Our flow metrics showed the bottleneck: twelve stacked pull requests waited about forty hours for review. After we moved to one item per pull request, the median wait fell to under two hours. To be honest, four pull requests were still merged before their review.");
+  s.addNotes("[Sinem, ~25 s] We used Kanban with WIP limits. Our flow metrics showed the bottleneck: twelve stacked pull requests waited about forty hours for review. After we moved to one item per pull request, the median wait fell to under two hours. To be honest, four pull requests were still merged before their review.\n\nTürkçe: WIP sınırlarıyla Kanban kullandık. Akış ölçümlerimiz darboğazı gösterdi: birbirine bağlı on iki PR incelemede yaklaşık kırk saat bekledi. PR başına tek işe geçince ortanca bekleme iki saatin altına indi. Dürüst olmak gerekirse dört PR yine de incelenmeden birleştirildi.");
 
   // 9 Findings / usability --------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sinem (3:45–5:00)" });
@@ -269,7 +269,7 @@ async function icon(Comp, color, size = 256) {
     { text: "Review 2 by a classmate: 7 questions → SRS 1.7", options: { bullet: true, breakLine: true } },
     { text: "Independent setup from the guide: ~67 s", options: { bullet: true } },
   ], { x: 7.1, y: 2.85, w: 5.3, h: 3.3, fontSize: 14, paraSpaceAfter: 6, objectName: "reviews list" });
-  s.addNotes("[Sinem, ~25 s] I played the client and organised the usability test. Only one of three new users booked and cancelled within two minutes, so NFR-06 is not met, and we report that openly. Independent reviews found real defects behind green tests; each one was first reproduced with a failing test and then fixed.");
+  s.addNotes("[Sinem, ~25 s] I played the client and organised the usability test. Only one of three new users booked and cancelled within two minutes, so NFR-06 is not met, and we report that openly. Independent reviews found real defects behind green tests; each one was first reproduced with a failing test and then fixed.\n\nTürkçe: Müşteriyi ben canlandırdım ve kullanılabilirlik testini düzenledim. Üç yeni kullanıcıdan yalnız biri iki dakikada ayırtıp iptal edebildi; yani NFR-06 karşılanmadı ve bunu açıkça raporluyoruz. Bağımsız incelemeler yeşil testlerin arkasında gerçek hatalar buldu; her biri önce başarısız bir testle gösterildi, sonra düzeltildi.");
 
   // 11 Lessons -------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Sinem (3:45–5:00)" });
@@ -289,7 +289,7 @@ async function icon(Comp, color, size = 256) {
   });
   txt(s, "Open limitations: NFR-06 not met · quota per student, not per group · HTTPS needed in production · no-show tracking deferred",
     { x: 0.6, y: 6.35, w: 12.1, h: 0.45, fontSize: 13, color: "5C8D89", italic: true, objectName: "limitations" });
-  s.addNotes("[Sinem, ~15 s] Three lessons: talk to the client in week one, never merge before the review, and test with users early.");
+  s.addNotes("[Sinem, ~15 s] Three lessons: talk to the client in week one, never merge before the review, and test with users early.\n\nTürkçe: Üç ders: müşteriyle ilk hafta konuşun, incelemeden önce asla birleştirmeyin ve kullanıcıyla erken test edin.");
 
   // Thanks -----------------------------------------------------------------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Sinem (3:45–5:00)" });
@@ -297,13 +297,13 @@ async function icon(Comp, color, size = 256) {
   s.addText("Questions welcome", { placeholder: "body" });
   who(s, "Sinem", true);
   txt(s, "github.com/SessizMuezzin/nook (public) · release v1.0.0 · Jira project NOOK", { x: 0.8, y: 5.9, w: 11.7, h: 0.4, fontSize: 14, color: C.accent4, objectName: "closing links" });
-  s.addNotes("[Sinem, ~5 s] Thank you. We are happy to answer your questions. (For questions, the backup slides follow.)");
+  s.addNotes("[Sinem, ~5 s] Thank you. We are happy to answer your questions. (For questions, the backup slides follow.)\n\nTürkçe: Teşekkürler. Sorularınızı memnuniyetle cevaplarız. (Sorular için arkada yedek slaytlar var.)");
   // Backup divider -------------------------------------------------------------
   pres.addSection({ title: "Backup" });
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Backup" });
   s.addText("Backup slides", { placeholder: "title" });
   s.addText("Only for questions – not part of the 5-minute talk", { placeholder: "body" });
-  s.addNotes("Backup slides: open the one that answers the question.");
+  s.addNotes("Backup slides: open the one that answers the question.\n\nTürkçe: Yedek slaytlar: soruyu cevaplayan slaytı açın.");
   // 10 Team ----------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
   s.addText("B1 · Who did what", { placeholder: "title" });
@@ -321,7 +321,7 @@ async function icon(Comp, color, size = 256) {
     txt(s, r, { x: x + 1.25, y: y + 0.72, w: 4.5, h: 0.35, fontSize: 13, color: "5C8D89", objectName: "member role " + i });
     txt(s, b, { x: x + 1.25, y: y + 1.12, w: 4.5, h: 0.95, fontSize: 13, objectName: "member work " + i });
   });
-  s.addNotes("Contributions counted from GitHub: pull requests and reviews. AI use is declared per work item in docs/process/ai-usage.md: Claude for most code and documents, Gemini for Umut's and Sema's cycles.");
+  s.addNotes("Contributions counted from GitHub: pull requests and reviews. AI use is declared per work item in docs/process/ai-usage.md: Claude for most code and documents, Gemini for Umut's and Sema's cycles.\n\nTürkçe: Katkılar GitHub'dan sayıldı: PR'lar ve incelemeler. Yapay zekâ kullanımı her iş için docs/process/ai-usage.md'de yazılı: kod ve belgelerin çoğu Claude ile, Umut'un ve Sema'nın döngüleri Gemini ile.");
 
   // B2 Architecture ----------------------------------------------------------
   const tbl = (s, head, rows, colW, y = 1.55, fs = 13) => s.addTable(
@@ -342,7 +342,7 @@ async function icon(Comp, color, size = 256) {
     ["004", "injected clock", "exact time-boundary tests"],
     ["005", "expand-only migrations", "rollback keeps the data"],
   ], [1.2, 4.6, 6.3], 4.1);
-  s.addNotes("Spring Boot 4, Java 21, one layered application. Rules are in the domain package without Spring, so they are tested fast.");
+  s.addNotes("Spring Boot 4, Java 21, one layered application. Rules are in the domain package without Spring, so they are tested fast.\n\nTürkçe: Spring Boot 4, Java 21, katmanlı tek uygulama. Kurallar Spring'siz domain paketinde, bu yüzden hızlı test ediliyor.");
 
   // B3 Rollback drill --------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
@@ -354,7 +354,7 @@ async function icon(Comp, color, size = 256) {
     ["4 manual rollback to sha-2ad7368", "older code starts on the newer schema; booking kept – PASSED"],
   ], [5.6, 6.5], 1.55, 15);
   txt(s, "Why it works: expand-only migrations (ADR-005). Raw log: evidence/operations/rollback-drill-v1.0.0.txt", { x: 0.6, y: 5.3, w: 12.1, h: 0.6, fontSize: 14, color: "5C8D89", objectName: "drill note" });
-  s.addNotes("tools/rollback_drill.sh, GitHub workflow rollback-drill.yml.");
+  s.addNotes("tools/rollback_drill.sh, GitHub workflow rollback-drill.yml.\n\nTürkçe: tools/rollback_drill.sh betiği ve GitHub'daki rollback-drill.yml iş akışı. Eski sürüme dönüş, göçler yalnız genişlettiği için veri kaybetmeden çalışıyor (ADR-005).");
 
   // B4 Defects ---------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
@@ -366,7 +366,7 @@ async function icon(Comp, color, size = 256) {
     ["DEF-10", "script injection in the desk view", "code review", "escape all server text"],
     ["DEF-14", "acceptance check green with no test run", "PR review (Sinem)", "fail without test reports"],
   ], [1.4, 4.8, 2.9, 3.0]);
-  s.addNotes("All 14 defects with cause and fix: docs/process/defect-log.md.");
+  s.addNotes("All 14 defects with cause and fix: docs/process/defect-log.md.\n\nTürkçe: 14 hatanın tamamı nedeni ve düzeltmesiyle docs/process/defect-log.md'de.");
 
   // B5 NFR ------------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
@@ -379,7 +379,7 @@ async function icon(Comp, color, size = 256) {
     ["05 maintainability", "core coverage ≥ 80 %", "99.2 % / 98.0 %", "met"],
     ["06 usability", "3 of 3 within 2 min", "1 of 3 (1:30, 2:30, 4:00)", "NOT met"],
   ], [2.6, 4.2, 3.9, 1.4]);
-  s.addNotes("Sources: CI run 50542493818, usability-test.md.");
+  s.addNotes("Sources: CI run 50542493818, usability-test.md.\n\nTürkçe: Kaynaklar: CI koşusu 50542493818 ve usability-test.md.");
 
   // B6 Demo screenshots -------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Backup" });
@@ -389,7 +389,7 @@ async function icon(Comp, color, size = 256) {
     s.addImage({ path: path.join(SHOTS, f), x, y: 1.6, w: 3.8, h: 4.2, sizing: { type: "contain", w: 3.8, h: 4.2 }, objectName: "shot " + i, altText: c });
     txt(s, c, { x, y: 5.95, w: 3.8, h: 0.4, fontSize: 14, align: "center", objectName: "shot caption " + i });
   });
-  s.addNotes("Use these if the live demo does not work.");
+  s.addNotes("Use these if the live demo does not work.\n\nTürkçe: Canlı demo çalışmazsa bu ekran görüntülerini kullanın: öğrenci ayırtıyor, lab isteği onay bekliyor, masa onaylıyor/reddediyor.");
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("wrote", OUT);
