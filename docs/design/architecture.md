@@ -16,7 +16,7 @@ flowchart TB
     PER["persistence<br/>Spring Data JPA repositories"]
     ACT["Actuator<br/>health · readiness · info"]
   end
-  DB[("PostgreSQL 17<br/>Flyway migrations V1–V3")]
+  DB[("PostgreSQL 17<br/>Flyway migrations V1–V5")]
   UI -- "JSON over HTTP /api" --> SEC --> WEB --> SVC --> DOM
   SVC --> PER --> DB
 ```

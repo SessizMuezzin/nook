@@ -20,7 +20,7 @@ substantial corrections are identified (§ Responsible use of assistance). This 
 | Client session and usability test (NOOK-28, NOOK-30) | On 17 Dec 2026, at Sinem Işık's request, Claude drafted her answers as the client (I1-1…I2-4, Q-01…Q-06, CR-05…CR-10, acceptance) from the implemented rules; Sinem posted them as a written client session in issue #32. Claude also wrote the usability results into `usability-test.md` from the times and notes Sinem and Umut recorded; Claude did not take part in or observe the test | Sinem confirms the answers as her own view as client; PR #33 was merged by Muhammet without a written review; Claude made small text corrections in PR #34 |
 | Member kit K-7b (NOOK-37) | On 19 Dec 2026, Sema Çakıcı used Antigravity (Gemini) to execute her real TDD cycle (`NOOK-37`, SR-30 / CR-10): the assistant wrote `EndNowReasonApiIT`, ran the real RED → GREEN → REFACTOR steps via `tools/tdd-run.sh kit-K7b` and full `./mvnw -B verify`, updated `Reservation`, `ReservationService`, `ReservationController`, `app.js`, `ReservationEndNowTest`, and the requirement/TDD docs | Reviewed by Muhammet Gülden in the pull request; Sema explains the cycle (RED failure, boundary tests, reuse of `requireReason`) in the defense |
 | Independent setup documentation (NOOK-31) | On 19 Dec 2026, Umut Türk used Antigravity (Gemini) to add the provided screenshots and update the markdown files (`setup-guide.md`, `evidence-index.md`, `README.md`) with the recorded Attempt 2 results | Umut reviews and verifies the markdown changes before opening the pull request |
-| Final package (NOOK-32) | On 19–20 Dec 2026 Claude (from Muhammet Gülden's account) tagged v1.0.0, started the rollback drill, regenerated the TDD index and flow metrics, rewrote the final report generator and built the slides (`tools/reports/presentation`); on 20 Dec it wrote the detailed report generator (`tools/reports/build_full_report.py`, English and Turkish) and the speaker notes. | Numbers come from the CI runs and scripts; the team checks the report and slides before handing them in. |
+| Final package (NOOK-32) | On 19–20 Dec 2026 Claude (from Muhammet Gülden's account) tagged v1.0.0, started the rollback drill, regenerated the TDD index and flow metrics, rewrote the final report generator and built the slides (`tools/reports/presentation`); on 20 Dec it wrote the detailed report generator (`tools/reports/build_full_report.py`, English and Turkish) and the speaker notes. On 28 Dec 2026 Claude corrected outdated statements in the documents (list prepared by Sinem Işık with an AI assistant) and removed the old reports. The final report v2 is Claude's text in a layout and with diagrams made by Codex (OpenAI); Claude corrected its wording on 28 Dec. | Numbers come from the CI runs and scripts; the team checks the report and slides before handing them in. |
 
 ## Corrections made during the work (examples)
 - A commit hash was written by hand into the change log and was wrong; it was replaced with real hashes and
@@ -34,8 +34,9 @@ substantial corrections are identified (§ Responsible use of assistance). This 
   own tests were green.
 
 ## What the AI did not do
-- No client sessions, meetings, member reviews, usability results or pipeline runs were invented. Sections that
-  need them are empty templates marked "fill in". The team asked the AI to do the client sessions, member
+- No meetings, member reviews, usability results or pipeline runs were invented; what nobody wrote down is marked
+  "not recorded". The client's written answers were drafted by Claude (row "Client session" above), so they are weaker
+  evidence than a live interview. The team asked the AI to do the client sessions, member
   reviews, independent setup and usability test as well; it declined to fabricate them (course rule) and did
   only what can honestly be done by an AI and labelled as such.
 - Commit dates were not changed; the history shows when the work was really done.
@@ -44,7 +45,8 @@ substantial corrections are identified (§ Responsible use of assistance). This 
 > We used an AI assistant (Claude) to write most of the code, tests and first drafts of the documents.
 > All tests, fault injections and pipeline runs are real runs. Changes were reviewed by a team
 > member before merging, except PR #23 (transfer of already
-> reviewed work, no separate review), PR #30 (reviewed by a member after the merge) and PR #33 (no separate review). Each member's own kit (K-5…K-8) and how much of it the AI did is listed above; K-7 was written
+> reviewed work, no separate review), PR #30 (reviewed by a member after the merge) and PRs #33 and #34 (no separate review). The client's written answers of 17 Dec 2026 were
+> drafted by Claude from the implemented rules and posted by Sinem as the client. Each member's own kit (K-5…K-8) and how much of it the AI did is listed above; K-7 was written
 > code-first. We can explain the
 > requirements, the tests and the pipeline in our own words.
 

@@ -265,14 +265,14 @@ def report(lang):
     h(d, L("1. Summary", "1. Özet"))
     para(d, L("Nook replaces the paper list at the library desk. Students see free study rooms and computer labs, book "
               "and cancel them; desk staff see the whole day, approve lab requests and close rooms for maintenance. "
-              "We built it in six weeks with Kanban and test-first development, changed the requirements ten times on "
-              "request, and delivered every change through an automated pipeline that tests, packages, deploys and "
+              "We built it with Kanban and test-first development, implemented nine requirement "
+              "changes, and released v1.0.0 through an automated pipeline that tests, packages, deploys and "
               "checks the release.",
               "Nook, kütüphane masasındaki kâğıt listenin yerini alır. Öğrenciler boş çalışma odalarını ve bilgisayar "
               "laboratuvarlarını görür, ayırtır ve iptal eder; masa görevlileri günün tamamını görür, lab isteklerini "
-              "onaylar ve odaları bakım için kapatır. Ürünü altı haftada Kanban ve test önce geliştirme ile yaptık; "
-              "gereksinimler istek üzerine on kez değişti ve her değişiklik test eden, paketleyen, dağıtan ve sürümü "
-              "kontrol eden otomatik bir hattan geçti."))
+              "onaylar ve odaları bakım için kapatır. Ürünü Kanban ve test önce geliştirme ile yaptık; "
+              "dokuz gereksinim değişikliği uyguladık ve v1.0.0'ı test eden, paketleyen, dağıtan ve sürümü "
+              "kontrol eden otomatik bir hatla yayımladık."))
     table(d, [L("Measure", "Ölçü"), L("Value", "Değer"), L("Source", "Kaynak")], [
         [L("Requirements", "Gereksinimler"), L("11 user, 29 system, 6 non-functional", "11 kullanıcı, 29 sistem, 6 işlevsel olmayan"), "srs.md (1.7)"],
         [L("Change requests", "Değişiklik istekleri"), "CR-01…CR-10", "change-log.md"],
@@ -346,11 +346,11 @@ def report(lang):
 
     # ---------------------------------------------------------------- 4 requirements
     h(d, L("4. Requirements", "4. Gereksinimler"))
-    para(d, L("The SRS (docs/requirements/srs.md, version 1.7) has three levels: user requirements (UR) in the "
+    para(d, L("The SRS (docs/requirements/srs.md, version 1.7) follows Sommerville [3] and ISO/IEC/IEEE 29148 [4]. It has three levels: user requirements (UR) in the "
               "client's language, system requirements (SR) with exact, testable criteria and error codes, and "
               "non-functional requirements (NFR) with numbers. traceability.md links every SR to its UR or CR, to "
               "its tests and to its commits.",
-              "SRS (docs/requirements/srs.md, sürüm 1.7) üç düzeydir: müşterinin diliyle kullanıcı gereksinimleri "
+              "SRS (docs/requirements/srs.md, sürüm 1.7) Sommerville [3] ve ISO/IEC/IEEE 29148 [4] yapısını izler ve üç düzeydir: müşterinin diliyle kullanıcı gereksinimleri "
               "(UR), kesin ve test edilebilir ölçütlü, hata kodlu sistem gereksinimleri (SR) ve sayılarla işlevsel "
               "olmayan gereksinimler (NFR). traceability.md her SR'yi UR veya CR'sine, testlerine ve commit'lerine bağlar."))
     h(d, L("4.1 User requirements", "4.1 Kullanıcı gereksinimleri"), 2)
@@ -415,16 +415,16 @@ def report(lang):
         ["ADR-005", L("expand-only migrations", "yalnız genişleten göçler"), L("no drop in one step vs. rollback keeps the data", "tek adımda silme yok, karşılığında geri almada veri korunur")],
     ], [2.2, 6.5, 8.3])
     para(d, L("Tools: GitHub (code, pull requests, reviews, tags), Jira (Kanban board NOOK), GitHub Actions (pipeline), "
-              "Maven + JUnit 5 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry.",
+              "Maven + JUnit 6 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry.",
               "Araçlar: GitHub (kod, PR, inceleme, etiket), Jira (Kanban panosu NOOK), GitHub Actions (hat), "
-              "Maven + JUnit 5 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry."))
+              "Maven + JUnit 6 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry."))
 
     # ---------------------------------------------------------------- 7 TDD
     h(d, L("7. Test-driven development", "7. Test güdümlü geliştirme (TDD)"))
-    para(d, L("Every business rule started with a test that failed for the right reason. tools/tdd-run.sh runs Maven "
+    para(d, L("Every business rule started with a test that failed for the right reason (red–green–refactor [5]). tools/tdd-run.sh runs Maven "
               "and stores the raw output with branch and parent commit in evidence/tdd/, so the RED run can be checked "
               "in git history. A cycle counts only if its RED commit comes before its GREEN commit.",
-              "Her iş kuralı, doğru nedenle başarısız olan bir testle başladı. tools/tdd-run.sh Maven'ı çalıştırır ve "
+              "Her iş kuralı, doğru nedenle başarısız olan bir testle başladı (kırmızı–yeşil–yeniden düzenleme [5]). tools/tdd-run.sh Maven'ı çalıştırır ve "
               "ham çıktıyı dal ve üst commit bilgisiyle evidence/tdd/ altına kaydeder; böylece RED koşusu git geçmişinde "
               "doğrulanabilir. Bir döngü ancak RED commit'i GREEN commit'inden önceyse sayılır."))
     table(d, ["#", L("Item", "İş"), L("Rule", "Kural"), "Test", L("RED (run/failed)", "RED (koşan/düşen)"), "GREEN", "REFACTOR",
@@ -521,6 +521,8 @@ def report(lang):
 
     # ---------------------------------------------------------------- 10 process
     h(d, L("10. Process (Kanban)", "10. Süreç (Kanban)"))
+    para(d, L("We followed Kanban [6] with the course rules [1]: a visible board, WIP limits and explicit policies per column.",
+              "Ders kurallarıyla [1] Kanban [6] uyguladık: görünür pano, WIP sınırları ve her sütun için açık kurallar."))
     table(d, [L("Column", "Sütun"), L("Leave when", "Çıkış koşulu"), L("WIP limit", "WIP sınırı")], [
         ["Backlog", L("acceptance criteria written, client has seen it", "kabul ölçütleri yazıldı, müşteri gördü"), "–"],
         [L("Ready", "Hazır"), L("someone pulls it and creates the branch NOOK-n-…", "biri çekip NOOK-n-… dalını açtı"), "–"],
@@ -575,7 +577,7 @@ def report(lang):
         ["R-5", L("one member does all the tests", "tüm testleri tek üye yazar"), L("reduced – every member owns one cycle; most code by one account with AI", "azaldı – her üyenin bir döngüsü var; kodun çoğu yapay zekâyla tek hesaptan")],
         ["R-6", L("scope creep", "kapsam kayması"), L("controlled – deferred list kept", "kontrolde – ertelenenler listesi korundu")],
         ["R-7", L("rollback breaks on migrations", "göçler yüzünden geri alma bozulur"), L("closed – two drills passed", "kapandı – iki tatbikat geçti")],
-        ["R-8", L("members cannot defend AI-written work", "üyeler yapay zekâyla yazılan işi savunamaz"), L("open – demo rehearsal and defense preparation", "açık – demo provası ve savunma hazırlığı")],
+        ["R-8", L("members cannot defend AI-written work", "üyeler yapay zekâyla yazılan işi savunamaz"), L("open – reduced by own cycles and pull request reviews", "açık – üyelerin kendi döngüleri ve PR incelemeleriyle azaldı")],
         ["R-9", L("defects hidden behind 'verified'", "'doğrulandı' arkasında gizli hata"), L("reduced – two independent reviews", "azaldı – iki bağımsız inceleme")],
     ], [1.2, 6.3, 9.5])
 
@@ -632,8 +634,8 @@ def report(lang):
     # ---------------------------------------------------------------- 15 lessons
     h(d, L("15. Lessons learned", "15. Öğrendiklerimiz"))
     bullets(d, [
-        L("Talk to the client in week 1. Our answers came after the rules were built; luckily they confirmed them.",
-          "Müşteriyle ilk hafta konuşun. Cevaplar kurallar yapıldıktan sonra geldi; şans eseri kuralları doğruladı."),
+        L("Talk to the client in week 1. Our answers came after the rules were built, so they could not shape them.",
+          "Müşteriyle ilk hafta konuşun. Cevaplar kurallar yapıldıktan sonra geldi, bu yüzden kuralları şekillendiremedi."),
         L("Green tests are not proof. Reviews found five defects behind green tests; fault injection showed which tests could fail at all.",
           "Yeşil test kanıt değildir. İncelemeler yeşil testlerin arkasında beş hata buldu; hata enjeksiyonu hangi testlerin gerçekten düşebildiğini gösterdi."),
         L("Small pull requests flow. Twelve stacked PRs waited 40 hours; single items waited about two.",
@@ -653,18 +655,63 @@ def report(lang):
               "http://localhost:8080 adresini açın. Docker modu: docker compose up -d. Hesaplar: ayse, mert, zeynep, "
               "emre (öğrenci), desk (görevli); şifre nook-demo. Tam rehber: docs/operations/setup-guide.md."))
 
+    # ---------------------------------------------------------------- references
+    h(d, L("References", "Kaynakça"))
+    refs = [
+        ("Software Engineering Semester Project 2026 Fall – course guide (§3 requirements, §6 reviews, §7–§8 testing "
+         "and delivery, §13 Topic 1 change challenge).",
+         "Software Engineering Semester Project 2026 Fall – ders rehberi (§3 gereksinimler, §6 incelemeler, §7–§8 test "
+         "ve teslim, §13 Konu 1 değişiklik görevi)."),
+        ("Nook team, “Nook – booking a study room without walking the corridors”, project proposal, Nov 2026.",
+         "Nook ekibi, “Nook – booking a study room without walking the corridors”, proje teklifi, Kas 2026."),
+        ("I. Sommerville, Software Engineering, 10th ed., Pearson, 2016 – Chapter 4, requirements engineering "
+         "(structure of our SRS).",
+         "I. Sommerville, Software Engineering, 10. baskı, Pearson, 2016 – 4. bölüm, gereksinim mühendisliği "
+         "(SRS'imizin yapısı)."),
+        ("ISO/IEC/IEEE 29148:2018, Systems and software engineering – Life cycle processes – Requirements engineering "
+         "(used as a checklist for requirement quality, not as a compliance claim).",
+         "ISO/IEC/IEEE 29148:2018, Systems and software engineering – Life cycle processes – Requirements engineering "
+         "(gereksinim kalitesi için kontrol listesi olarak kullanıldı; uyumluluk iddiası yoktur)."),
+        ("K. Beck, Test-Driven Development: By Example, Addison-Wesley, 2002 (red–green–refactor cycle).",
+         "K. Beck, Test-Driven Development: By Example, Addison-Wesley, 2002 (kırmızı–yeşil–yeniden düzenleme döngüsü)."),
+        ("D. J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010 "
+         "(WIP limits, explicit policies, flow metrics).",
+         "D. J. Anderson, Kanban: Successful Evolutionary Change for Your Technology Business, Blue Hole Press, 2010 "
+         "(WIP sınırları, açık kurallar, akış ölçümleri)."),
+        ("Spring Boot reference documentation, https://docs.spring.io/spring-boot/",
+         "Spring Boot başvuru belgeleri, https://docs.spring.io/spring-boot/"),
+        ("JUnit user guide, https://docs.junit.org/",
+         "JUnit kullanıcı rehberi, https://docs.junit.org/"),
+        ("Flyway documentation, https://documentation.red-gate.com/flyway", "Flyway belgeleri, https://documentation.red-gate.com/flyway"),
+        ("JaCoCo documentation, https://www.jacoco.org/jacoco/trunk/doc/", "JaCoCo belgeleri, https://www.jacoco.org/jacoco/trunk/doc/"),
+        ("GitHub Actions documentation, https://docs.github.com/actions", "GitHub Actions belgeleri, https://docs.github.com/actions"),
+        ("Docker Compose documentation, https://docs.docker.com/compose/", "Docker Compose belgeleri, https://docs.docker.com/compose/"),
+        ("Project repository (code, documents, evidence, CI runs): https://github.com/SessizMuezzin/nook; "
+         "board: Jira project NOOK, https://nook-swe.atlassian.net",
+         "Proje deposu (kod, belgeler, kanıtlar, CI koşuları): https://github.com/SessizMuezzin/nook; "
+         "pano: Jira NOOK projesi, https://nook-swe.atlassian.net"),
+    ]
+    for i, (en, tr) in enumerate(refs, 1):
+        q = d.add_paragraph()
+        q.paragraph_format.left_indent = Cm(0.8)
+        q.paragraph_format.first_line_indent = Cm(-0.8)
+        q.add_run(f"[{i}]  ").bold = True
+        q.add_run(L(en, tr))
+
     # ---------------------------------------------------------------- AI
     h(d, L("Use of AI assistance", "Yapay zekâ kullanımı"))
     para(d, L("We used AI assistants: Claude (Anthropic) wrote most of the code, tests and first drafts of the documents; "
               "Umut Türk and Sema Çakıcı used Gemini for their own cycles. Every test, fault injection and pipeline run "
               "reported here is a real run whose raw output is in the repository; commits made with Claude carry a "
-              "Co-Authored-By trailer. Meetings, client answers, the usability test, review 2 and the setup attempts "
-              "were done by people; nothing was invented. Details per work item: docs/process/ai-usage.md.",
+              "Co-Authored-By trailer. Meetings, the usability test, "
+              "review 2 and the second setup attempt were done by people. The client's written answers were drafted by Claude from "
+              "the implemented rules and posted by Sinem Işık as the client. Details per work item: docs/process/ai-usage.md.",
               "Yapay zekâ asistanları kullandık: kodun, testlerin ve belgelerin ilk taslaklarının çoğunu Claude "
               "(Anthropic) yazdı; Umut Türk ve Sema Çakıcı kendi döngüleri için Gemini kullandı. Burada anlatılan her "
               "test, hata enjeksiyonu ve hat koşusu gerçektir ve ham çıktısı depodadır; Claude ile yapılan commit'lerde "
-              "Co-Authored-By satırı vardır. Toplantılar, müşteri cevapları, kullanılabilirlik testi, inceleme 2 ve "
-              "kurulum denemeleri insanlar tarafından yapıldı; hiçbir şey uydurulmadı. İş bazında ayrıntı: "
+              "Co-Authored-By satırı vardır. Toplantılar, kullanılabilirlik testi, inceleme 2 ve "
+              "ikinci kurulum denemesi insanlar tarafından yapıldı. Müşterinin yazılı cevaplarını Claude uygulanmış kurallardan "
+              "taslak olarak yazdı, Sinem Işık müşteri olarak yayımladı. İş bazında ayrıntı: "
               "docs/process/ai-usage.md."))
     h(d, L("Appendix: where to find the evidence", "Ek: kanıtlar nerede"), 1)
     para(d, L("docs/evidence-index.md maps every grading item to its file, commit or run.",
