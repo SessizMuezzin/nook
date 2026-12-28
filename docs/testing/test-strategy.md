@@ -29,13 +29,13 @@ and move it when a scenario needs it (e.g. 15:10 for end-now).
 - **Excluded from the gate (still reported):** `web`, `config`, `persistence` (interfaces), the main class.
   They are thin wiring whose behaviour is covered by the integration tests; a gate on them would reward
   testing framework code.
-- **Last measured** (10 Dec 2026, v0.3.0): domain 99.1 % lines (98.9 % branches), service 98.6 % (90.9 %),
-  web 90 %, config 100 %
+- **Last measured** (19 Dec 2026, v1.0.0): domain 99.2 % lines, service 98.0 %; v0.3.0 (10 Dec 2026): domain 99.1 %,
+  service 98.6 %, web 90 %, config 100 %
   (`target/site/jacoco/index.html`, summary printed by `tools/coverage_summary.py`).
 
-## Test count (v0.3.0, `./mvnw verify` on 10 Dec 2026)
-81 unit tests + 70 integration/acceptance tests (1 skipped locally: PostgreSQL without Docker); all green.
-History: v0.1.0 52 + 41 · v0.2.0 67 + 54 (`evidence/changes/CR-02/regression.txt`) · v0.3.0 81 + 70.
+## Test count (v1.0.0, 19 Dec 2026, [run 50542493818](https://github.com/SessizMuezzin/nook/actions/runs/50542493818))
+89 unit tests + 94 integration/acceptance tests; all green in CI (1 skipped locally: PostgreSQL without Docker).
+History: v0.1.0 52 + 41 · v0.2.0 67 + 54 (`evidence/changes/CR-02/regression.txt`) · v0.3.0 81 + 70 · v1.0.0 89 + 94.
 
 ## Concurrency tests
 `ConcurrentBookingIT` (8 requests, one room), `ConcurrentQuotaIT` (one student, four rooms – added after
@@ -44,9 +44,9 @@ DEF-09) and `PostgresPersistenceIT` (8 requests on PostgreSQL 17; made truly con
 ## NFR verification
 | NFR | Test | Result |
 |---|---|---|
-| NFR-01 performance | `PerformanceNfrAcceptanceIT` | build/H2: p95 138 ms < 1000 ms; deployed/PostgreSQL: in CI artifact `nfr/performance-deployed.json` |
-| NFR-02 concurrency | `ConcurrentBookingIT`, `PostgresPersistenceIT` | 5/5 exactly one winner (H2); FI-01 shows sensitivity |
+| NFR-01 performance | `PerformanceNfrAcceptanceIT` | build/H2: p95 138 ms < 1000 ms; deployed v1.0.0/PostgreSQL: p95 92 ms ([run 50542493818](https://github.com/SessizMuezzin/nook/actions/runs/50542493818)) |
+| NFR-02 concurrency | `ConcurrentBookingIT`, `PostgresPersistenceIT` | 5/5 exactly one winner (H2); PostgreSQL test green in CI; FI-01 shows sensitivity |
 | NFR-03 security | `SecurityNfrIT`, `tools/ui_walkthrough_desk.py` | 12/12 endpoints 401 anonymous, 6/6 staff endpoints 403 for students, all passwords bcrypt; HTML in a block reason shown as text, script not run |
-| NFR-04 deploy/recovery | `deploy-test` job, `rollback-drill` workflow | to be read from the first CI runs |
+| NFR-04 deploy/recovery | `deploy-test` job, `rollback-drill` workflow | met – v1.0.0 healthy after 29 s ([run 50542493818](https://github.com/SessizMuezzin/nook/actions/runs/50542493818)); automatic rollback after 75 s, booking kept ([run 50542949852](https://github.com/SessizMuezzin/nook/actions/runs/50542949852)) |
 | NFR-05 coverage | JaCoCo gate | met |
 | NFR-06 usability | `usability-test.md` | **not met** – 1 of 3 within target (17 Dec 2026) |

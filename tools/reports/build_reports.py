@@ -482,8 +482,8 @@ def final_report():
     para(d, "We used AI assistants: Claude (Anthropic) wrote most of the code, tests and first drafts of the documents; "
             "Umut Türk and Sema Çakıcı used Gemini for their own cycles. Every test, fault injection and pipeline run "
             "reported here is a real run whose raw output is in the repository; commits made with Claude carry a "
-            "Co-Authored-By trailer. Meetings, client answers, the usability test, review 2 and the setup attempts "
-            "were done by people; nothing was invented. Details per work item: docs/process/ai-usage.md.")
+            "Co-Authored-By trailer. Meetings, the usability test, review 2 and the second setup "
+            "attempt were done by people; the client's written answers were drafted by Claude and posted by Sinem Işık. Details per work item: docs/process/ai-usage.md.")
     return d
 
 

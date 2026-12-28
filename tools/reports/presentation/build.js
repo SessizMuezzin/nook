@@ -84,7 +84,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("Study room and computer-lab reservation · final release v1.0.0", { placeholder: "body" });
   txt(s, "Muhammet Gülden · Sinem Işık · Sema Çakıcı · Umut Türk", { x: 0.8, y: 5.6, w: 11.7, h: 0.4, fontSize: 16, color: C.background1, objectName: "team" });
   txt(s, "Software Engineering – Semester Project 2026 Fall · Topic 1 · Kanban", { x: 0.8, y: 6.05, w: 11.7, h: 0.4, fontSize: 13, color: C.accent4, objectName: "course" });
-  s.addNotes("[Muhammet, ~20 s] Good morning. We are team Nook: Sinem, Sema, Umut and I, Muhammet. Nook is a reservation system for the library's study rooms and computer labs. We built it in six weeks with Kanban and test-first development.\n\nTürkçe: Günaydın. Biz Nook ekibiyiz: Sinem, Sema, Umut ve ben Muhammet. Nook, kütüphanenin çalışma odaları ve bilgisayar laboratuvarları için bir rezervasyon sistemi. Altı haftada Kanban ve test önce geliştirmeyle yaptık.");
+  s.addNotes("[Muhammet, ~20 s] Good morning. We are team Nook: Sinem, Sema, Umut and I, Muhammet. Nook is a reservation system for the library's study rooms and computer labs. We built it with Kanban and test-first development.\n\nTürkçe: Günaydın. Biz Nook ekibiyiz: Sinem, Sema, Umut ve ben Muhammet. Nook, kütüphanenin çalışma odaları ve bilgisayar laboratuvarları için bir rezervasyon sistemi. Kanban ve test önce geliştirmeyle yaptık.");
 
   // 2 Problem ---------------------------------------------------------------
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Muhammet (0:00–1:15)" });

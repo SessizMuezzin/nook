@@ -1,6 +1,8 @@
 # Evidence index
 
-Where each graded item is shown. "CI" items appear after the repository is pushed and the pipeline runs.
+Where each graded item is shown.
+
+**Assessed release: `v1.0.0`, source revision `fed27be`.** Later commits on `main` change no application code and no tests (only documents, slides, evidence logs and report scripts).
 
 | Course item (weight) | Evidence | Location |
 |---|---|---|
@@ -28,4 +30,4 @@ Where each graded item is shown. "CI" items appear after the repository is pushe
 | **Delivery (5 %)** | Setup guide + independent attempts (1: AI agent, 203 s, guide fixed to v1.1; 2: 3rd party on 19 Dec 2026, ~67 s on JDK 27.0.1 without issues, guide updated to v1.2), runbook, releases v0.1.0 / v0.2.0 / v0.3.0 / **v1.0.0** (final) | `operations/setup-guide.md`, `operations/runbook.md`, git tags |
 | | Usability test (NFR-06): 1 of 3 within target, 17 Dec 2026 | `testing/usability-test.md` |
 | **Product (5 %)** | Working page, screenshots | `screenshots/ui-1…ui-6`, `README.md` |
-| **Reports and presentation** | Final report (English and Turkish), week-3 report, slides with speaker notes | `reports/Nook-Final-Report.docx`, `reports/Nook-Final-Report-TR.docx`, `reports/Nook-Week3-Progress-Report.docx`, `reports/Nook-Presentation.pptx` |
+| **Presentation** | Slides with speaker notes | `reports/Nook-Presentation.pptx` |

@@ -1,8 +1,7 @@
 # Meetings, client sessions and flow reviews
 
-> **Fill in by the team.** One block per two weeks. Put the meeting screenshot(s) in
-> `docs/meetings/` and link them here (or paste them into the Word reports – the reports have the same
-> placeholders). Only record meetings that actually took place, with the real date and participants.
+Only meetings that took place are listed, with the real date and participants. "not recorded" means that nobody
+wrote it down at the time.
 
 ---
 
@@ -12,15 +11,15 @@
 
 ![Meeting 28 Nov 2026, 12:45 – participants](../meetings/weeks-1-2-meeting-2026-11-28.png)
 
-| Field | Fill in |
+| Field | Record |
 |---|---|
 | Date(s) | 28 Nov 2026, 12:45 (online, Google Meet) |
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting |
-| What we looked at | |
+| What we looked at | not recorded |
 | Decisions | no written notes were kept |
-| Flow review: WIP, oldest item, bottleneck | |
-| Action items (owner, due) | |
+| Flow review: WIP, oldest item, bottleneck | not recorded |
+| Action items (owner, due) | not recorded |
 
 ## Weeks 3–4
 
@@ -28,15 +27,15 @@
 
 ![Meeting 10 Dec 2026 – 20:25](../meetings/weeks-3-4-meeting-2026-12-10.jpeg)
 
-| Field | Fill in |
+| Field | Record |
 |---|---|
 | Date(s) | 10 Dec 2026, 20:25 (online, Google Meet) |
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting |
-| What we looked at | CR-01 / CR-02 with the client, prototype walk-through (interview 2) |
+| What we looked at | not recorded |
 | Decisions | no written notes were kept |
-| Flow review: WIP, oldest item, bottleneck | |
-| Action items (owner, due) | |
+| Flow review: WIP, oldest item, bottleneck | not recorded |
+| Action items (owner, due) | not recorded |
 
 ## Weeks 5–6
 
@@ -48,7 +47,7 @@
 
 ![Jira board, 16 Dec 2026, 21:58](../meetings/weeks-5-6-board-2026-12-16.png)
 
-| Field | Fill in |
+| Field | Record |
 |---|---|
 | Date(s) | 16 Dec 2026; screenshots at 21:31 and 21:32 (online, Google Meet) |
 | Participants | Muhammet Gülden (shown as "Sessiz Müezzin"), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 (Meet counts 6 because it adds the two shared screens) |
