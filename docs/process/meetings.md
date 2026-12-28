@@ -32,7 +32,7 @@ wrote it down at the time.
 | Date(s) | 10 Dec 2026, 20:25 (online, Google Meet) |
 | Participants | Muhammet Gülden (host), Sinem Işık, Sema Çakıcı, Umut Türk – 4 of 4 |
 | Type | team meeting |
-| What we looked at | not recorded |
+| What we looked at | Distribution of tasks among the members |
 | Decisions | no written notes were kept |
 | Flow review: WIP, oldest item, bottleneck | not recorded |
 | Action items (owner, due) | not recorded |
