@@ -148,7 +148,7 @@ async function icon(Comp, color, size = 256) {
   });
   txt(s, "Every SR links to a UR or a CR, to its tests and its commits (traceability.md). Independent review 2 by a classmate led to SRS 1.7.",
     { x: 4.3, y: 4.6, w: 8.4, h: 1.0, fontSize: 15, objectName: "trace note" });
-  s.addNotes("[Umut, ~30 s] We wrote eleven user requirements, twenty-nine system requirements and six measurable non-functional requirements. The requirements changed ten times: from the instructor, from the client, after reviews and from our own team. Every change is logged and traced to its tests and its commits. Let me show you the product.\n\nTürkçe: On bir kullanıcı gereksinimi, yirmi dokuz sistem gereksinimi ve ölçülebilir altı işlevsel olmayan gereksinim yazdık. Gereksinimler on kez değişti: hocadan, müşteriden, incelemelerden ve ekibimizden. Her değişiklik kayıtlı ve testlerine, commit'lerine bağlı. Size ürünü göstereyim.");
+  s.addNotes("[Umut, ~30 s] We wrote eleven user requirements, twenty-nine system requirements and six measurable non-functional requirements. We implemented nine requirement changes: from the instructor, from the client, after reviews and from our own team. Every change is logged and traced to its tests and its commits. Let me show you the product.\n\nTürkçe: On bir kullanıcı gereksinimi, yirmi dokuz sistem gereksinimi ve ölçülebilir altı işlevsel olmayan gereksinim yazdık. Dokuz gereksinim değişikliği uyguladık: hocadan, müşteriden, incelemelerden ve ekibimizden. Her değişiklik kayıtlı ve testlerine, commit'lerine bağlı. Size ürünü göstereyim.");
 
   // Demo (Umut) -------------------------------------------------------------
   s = pres.addSlide({ masterName: "DARK", sectionTitle: "Umut (1:15–2:30)" });

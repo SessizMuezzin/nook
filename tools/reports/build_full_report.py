@@ -265,14 +265,14 @@ def report(lang):
     h(d, L("1. Summary", "1. Özet"))
     para(d, L("Nook replaces the paper list at the library desk. Students see free study rooms and computer labs, book "
               "and cancel them; desk staff see the whole day, approve lab requests and close rooms for maintenance. "
-              "We built it with Kanban and test-first development, changed the requirements ten times on "
-              "request, and delivered every change through an automated pipeline that tests, packages, deploys and "
+              "We built it with Kanban and test-first development, implemented nine requirement "
+              "changes, and released v1.0.0 through an automated pipeline that tests, packages, deploys and "
               "checks the release.",
               "Nook, kütüphane masasındaki kâğıt listenin yerini alır. Öğrenciler boş çalışma odalarını ve bilgisayar "
               "laboratuvarlarını görür, ayırtır ve iptal eder; masa görevlileri günün tamamını görür, lab isteklerini "
               "onaylar ve odaları bakım için kapatır. Ürünü Kanban ve test önce geliştirme ile yaptık; "
-              "gereksinimler istek üzerine on kez değişti ve her değişiklik test eden, paketleyen, dağıtan ve sürümü "
-              "kontrol eden otomatik bir hattan geçti."))
+              "dokuz gereksinim değişikliği uyguladık ve v1.0.0'ı test eden, paketleyen, dağıtan ve sürümü "
+              "kontrol eden otomatik bir hatla yayımladık."))
     table(d, [L("Measure", "Ölçü"), L("Value", "Değer"), L("Source", "Kaynak")], [
         [L("Requirements", "Gereksinimler"), L("11 user, 29 system, 6 non-functional", "11 kullanıcı, 29 sistem, 6 işlevsel olmayan"), "srs.md (1.7)"],
         [L("Change requests", "Değişiklik istekleri"), "CR-01…CR-10", "change-log.md"],
@@ -415,9 +415,9 @@ def report(lang):
         ["ADR-005", L("expand-only migrations", "yalnız genişleten göçler"), L("no drop in one step vs. rollback keeps the data", "tek adımda silme yok, karşılığında geri almada veri korunur")],
     ], [2.2, 6.5, 8.3])
     para(d, L("Tools: GitHub (code, pull requests, reviews, tags), Jira (Kanban board NOOK), GitHub Actions (pipeline), "
-              "Maven + JUnit 5 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry.",
+              "Maven + JUnit 6 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry.",
               "Araçlar: GitHub (kod, PR, inceleme, etiket), Jira (Kanban panosu NOOK), GitHub Actions (hat), "
-              "Maven + JUnit 5 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry."))
+              "Maven + JUnit 6 + AssertJ + MockMvc + Testcontainers, JaCoCo, Docker Compose, GitHub Container Registry."))
 
     # ---------------------------------------------------------------- 7 TDD
     h(d, L("7. Test-driven development", "7. Test güdümlü geliştirme (TDD)"))
@@ -577,7 +577,7 @@ def report(lang):
         ["R-5", L("one member does all the tests", "tüm testleri tek üye yazar"), L("reduced – every member owns one cycle; most code by one account with AI", "azaldı – her üyenin bir döngüsü var; kodun çoğu yapay zekâyla tek hesaptan")],
         ["R-6", L("scope creep", "kapsam kayması"), L("controlled – deferred list kept", "kontrolde – ertelenenler listesi korundu")],
         ["R-7", L("rollback breaks on migrations", "göçler yüzünden geri alma bozulur"), L("closed – two drills passed", "kapandı – iki tatbikat geçti")],
-        ["R-8", L("members cannot defend AI-written work", "üyeler yapay zekâyla yazılan işi savunamaz"), L("open – demo rehearsal and defense preparation", "açık – demo provası ve savunma hazırlığı")],
+        ["R-8", L("members cannot defend AI-written work", "üyeler yapay zekâyla yazılan işi savunamaz"), L("open – reduced by own cycles and pull request reviews", "açık – üyelerin kendi döngüleri ve PR incelemeleriyle azaldı")],
         ["R-9", L("defects hidden behind 'verified'", "'doğrulandı' arkasında gizli hata"), L("reduced – two independent reviews", "azaldı – iki bağımsız inceleme")],
     ], [1.2, 6.3, 9.5])
 
@@ -680,8 +680,8 @@ def report(lang):
          "(WIP sınırları, açık kurallar, akış ölçümleri)."),
         ("Spring Boot reference documentation, https://docs.spring.io/spring-boot/",
          "Spring Boot başvuru belgeleri, https://docs.spring.io/spring-boot/"),
-        ("JUnit 5 user guide, https://junit.org/junit5/docs/current/user-guide/",
-         "JUnit 5 kullanıcı rehberi, https://junit.org/junit5/docs/current/user-guide/"),
+        ("JUnit user guide, https://docs.junit.org/",
+         "JUnit kullanıcı rehberi, https://docs.junit.org/"),
         ("Flyway documentation, https://documentation.red-gate.com/flyway", "Flyway belgeleri, https://documentation.red-gate.com/flyway"),
         ("JaCoCo documentation, https://www.jacoco.org/jacoco/trunk/doc/", "JaCoCo belgeleri, https://www.jacoco.org/jacoco/trunk/doc/"),
         ("GitHub Actions documentation, https://docs.github.com/actions", "GitHub Actions belgeleri, https://docs.github.com/actions"),
